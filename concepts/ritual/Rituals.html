@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ritual — Ritual menu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F8F2EC}
+a{color:#7A4E31}a:hover{color:#3B2618}
+.s{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.08}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;text-decoration:none;font-size:14px;letter-spacing:.08em;text-transform:uppercase;transition:transform .2s}
+.pill:hover{transform:translateY(-2px)}
+.tab{min-height:52px;padding:0 28px;border-radius:999px;border:0;font:inherit;font-size:15px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
+.rc{background:#FFFBF7;border-radius:200px 200px 24px 24px;padding:56px 28px 28px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;border:1px solid #EAD8CA;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.rc:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(122,78,49,.12)}
+.ln{display:flex;align-items:baseline;gap:8px;font-size:16px;padding:10px 0}
+.ln i{flex:1;border-bottom:1px dotted #A5765A;transform:translateY(-4px)}
+</style>
+</helmet>
+<div style="font-family: 'Jost', sans-serif; color: #3B2618; background: #F8F2EC; min-height: 100vh">
+<nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 4vw, 56px)">
+<a href="Home.html" class="s" style="font-size: 26px; text-decoration: none; color: #3B2618; letter-spacing: .12em">Mobile Glow</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: 15px">
+<a href="Rituals.html" style="text-decoration: underline; text-underline-offset: 6px">Rituals</a>
+<a href="Club.html" style="text-decoration: none">Glow Club</a>
+<a href="Bridal.html" style="text-decoration: none">Bridal</a>
+<a href="Book.html" class="pill" style="background: #7A4E31; color: #FFF8F2; min-height: 44px; padding: 0 22px">Book</a>
+</div>
+</nav>
+<header style="text-align: center; padding: 56px 20px 32px; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C12 8 16 12 24 12 C16 12 12 16 12 24 C12 16 8 12 0 12 C8 12 12 8 12 0 Z" fill="#7A4E31"></path></svg>
+<h1 class="s" style="margin: 0; font-size: clamp(48px, 7vw, 88px); color: #7A4E31">The ritual menu</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; max-width: 560px; color: #5B3F2E">Our favourite pairings, priced as the sum of their parts. Or go à la carte — every service, per person.</p>
+<div style="display: flex; gap: 6px; background: #F0E2D6; padding: 6px; border-radius: 999px; margin-top: 12px" role="tablist">
+<button class="tab" role="tab" aria-selected="{{a}}" onClick="{{showA}}" style="background: {{aBg}}; color: {{aFg}}">Rituals</button>
+<button class="tab" role="tab" aria-selected="{{b}}" onClick="{{showB}}" style="background: {{bBg}}; color: {{bFg}}">À la carte</button>
+</div>
+</header>
+<sc-if value="{{a}}" hint-placeholder-val="{{true}}">
+<section style="max-width: 1180px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 56px) 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px">
+<sc-for list="{{rituals}}" as="r" hint-placeholder-count="8">
+<div class="rc">
+<span style="font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #A5765A">{{r.mood}}</span>
+<span class="s" style="font-size: 32px; color: #7A4E31">{{r.name}}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #5B3F2E; min-height: 48px">{{r.items}}</span>
+<span class="s" style="font-size: 34px">{{r.total}}</span>
+<a href="Book.html" class="pill" style="background: #7A4E31; color: #FFF8F2; width: 100%; box-sizing: border-box">Book ritual</a>
+</div>
+</sc-for>
+</section>
+</sc-if>
+<sc-if value="{{b}}" hint-placeholder-val="{{false}}">
+<section style="max-width: 1100px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 56px) 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px 64px">
+<sc-for list="{{menu}}" as="g" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column">
+<h2 class="s" style="margin: 0 0 8px; font-size: 34px; color: #7A4E31">{{g.name}}</h2>
+<sc-for list="{{g.items}}" as="i" hint-placeholder-count="3"><div class="ln"><span>{{i.n}}</span><i></i><span>{{i.p}}</span></div></sc-for>
+</div>
+</sc-for>
+<div style="display: flex; flex-direction: column; background: #F3E4D8; border-radius: 24px; padding: 28px">
+<h2 class="s" style="margin: 0 0 8px; font-size: 34px; color: #7A4E31">Little extras</h2>
+<div class="ln"><span>Shellac · hand massage · nail design</span><i></i><span>+$10</span></div>
+<div class="ln"><span>Gel removal</span><i></i><span>+$7</span></div>
+<div class="ln"><span>Foot massage · long hair</span><i></i><span>+$15</span></div>
+<div class="ln"><span>Hot tool · false lashes</span><i></i><span>+$25</span></div>
+<div class="ln"><span>Massage +15 / +30 min</span><i></i><span>+$30 / $40</span></div>
+</div>
+</section>
+</sc-if>
+<section style="background: #3B2618; color: #F8F2EC; padding: 72px clamp(20px, 4vw, 56px)">
+<div style="max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 560px">
+<span class="s" style="font-size: clamp(30px, 3.6vw, 44px); color: #F3CDB4">Make it monthly.</span>
+<span style="font-size: 16px; line-height: 1.6; color: #D9C3B3">Glow Club members keep a standing time, get member pricing and a free extra each visit.</span>
+</div>
+<a href="Club.html" class="pill" style="background: #F3CDB4; color: #3B2618">Explore Glow Club</a>
+</div>
+</section>
+<section style="text-align: center; padding: 56px 20px; font-size: 15px; line-height: 1.6; color: #5B3F2E">Not sure? Describe your occasion when you book and we'll suggest a ritual. · 48 hours' notice · reply within 24 hours</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1800}}'>
+class Component extends DCLogic {
+  state = { tab: 'a' };
+  renderVals() {
+    const R = [
+      ['Polished', 'Sunday Reset', [['Mani + Pedi', 120], ['Foot massage', 15], ['Hand massage', 10]]],
+      ['Rested', 'Deep Calm', [['Deep tissue', 135], ['Scalp massage', 20]]],
+      ['Radiant', 'Skin Reset', [['Classic facial', 190], ['Scalp massage', 20]]],
+      ['Celebrated', 'Night Out', [['Blowout', 90], ['Special occasion makeup', 130]]],
+      ['Bright-eyed', 'Brighten', [['Chemical peel', 140], ['Lash lift', 120]]],
+      ['Unhurried', 'The Long Exhale', [['Relaxing massage', 125], ['+30 minutes', 40], ['Scalp massage', 20]]],
+      ['Head to toe', 'Full Glow', [['Classic facial', 190], ['Mani + Pedi', 120]]],
+      ['Fresh', 'Fresh Cut', [['Haircut & blow', 110], ['Manicure', 70]]]
+    ];
+    const M = [
+      ['Nails', [['Manicure', 70], ['Pedicure', 80], ['Mani + Pedi', 120]]],
+      ['Hair', [['Blowout', 90], ['Haircut & blow', 110], ['Updo / bridal', 140]]],
+      ['Makeup', [['Trial glam', 120], ['Special occasion', 130], ['Bridal glam', 150]]],
+      ['Massage', [['Relaxing', 125], ['Deep tissue', 135], ['Scalp', 20]]],
+      ['Brows & PMU', [['Lash lift', 120], ['Powder brows', 650], ['Lip blush', 700]]],
+      ['Facials', [['Chemical peel', 140], ['Classic facial', 190], ['Microneedling', 350]]]
+    ];
+    const a = this.state.tab === 'a';
+    return {
+      a, b: !a,
+      aBg: a ? '#7A4E31' : 'transparent', aFg: a ? '#FFF8F2' : '#7A4E31', bBg: a ? 'transparent' : '#7A4E31', bFg: a ? '#7A4E31' : '#FFF8F2',
+      showA: () => this.setState({ tab: 'a' }), showB: () => this.setState({ tab: 'b' }),
+      rituals: R.map(([mood, name, it]) => ({ mood, name, items: it.map(x => x[0]).join(' · '), total: '$' + it.reduce((s, x) => s + x[1], 0) })),
+      menu: M.map(([name, it]) => ({ name, items: it.map(([n, p]) => ({ n, p: '$' + p })) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atelier — Services &amp; pricing</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&amp;display=swap">
+<style>
+body{margin:0;background:#EDE6DD}
+a{color:#16110E}a:hover{color:#8C6A52}
+.x{font-stretch:125%;font-weight:800;letter-spacing:-.035em;line-height:.92}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:0 22px;text-decoration:none;font-weight:600;font-size:15px}
+.chip{min-height:44px;padding:0 18px;border:1px solid #16110E;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.it{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:16px;align-items:center;padding:20px 0;border:0;border-top:1px solid #CDBDAD;background:none;font:inherit;text-align:left;cursor:pointer;color:#16110E;min-height:72px}
+.it:hover .bx{transform:scale(1.08)}.bx{transition:transform .2s,background .2s}
+</style>
+</helmet>
+<div style="font-family: 'Archivo', sans-serif; color: #16110E; background: #EDE6DD; min-height: 100vh">
+<nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px clamp(20px, 4vw, 56px); border-bottom: 1px solid #CDBDAD">
+<a href="Home.html" class="x" style="font-size: 22px; text-decoration: none; letter-spacing: .02em">MOBILE GLOW</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<a href="Services.html" style="text-decoration: underline; text-underline-offset: 6px">Menu</a>
+<a href="Treatment.html" style="text-decoration: none">Brows &amp; PMU</a>
+<a href="Bridal.html" style="text-decoration: none">Bridal</a>
+<a href="Book.html" class="btn" style="background: #16110E; color: #EDE6DD; min-height: 44px">Reserve <span aria-hidden="true">↗</span></a>
+</div>
+</nav>
+<header style="max-width: 1240px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 56px) 40px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #6E5242">Services &amp; pricing · per person</p>
+<h1 class="x" style="margin: 0; font-size: clamp(56px, 9vw, 128px)">The menu.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #4D3A2E; max-width: 620px">Tap anything to add it to your visit. Combine services and your artists arrive together — one appointment, one trip.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="8">
+<button class="chip" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button>
+</sc-for>
+</div>
+</header>
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px) 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 56px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<section style="display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 16px">
+<h2 class="x" style="margin: 0; font-size: 40px">{{g.label}}</h2>
+<span style="font-size: 14px; color: #6E5242">{{g.note}}</span>
+</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+<button class="it" onClick="{{it.toggle}}" aria-pressed="{{it.on}}">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 20px; font-weight: 600">{{it.name}}</span><span style="font-size: 14px; color: #6E5242">{{it.desc}}</span></span>
+<span style="font-size: 20px; font-weight: 600">{{it.priceTxt}}</span>
+<span class="bx" style="width: 40px; height: 40px; border: 1px solid #16110E; display: flex; align-items: center; justify-content: center; font-size: 20px; background: {{it.bg}}; color: {{it.fg}}" aria-hidden="true">{{it.mark}}</span>
+</button>
+</sc-for>
+</section>
+</sc-for>
+<section style="background: #E3D8CB; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h2 class="x" style="margin: 0; font-size: 32px">Add-ons</h2>
+<p style="margin: 0; font-size: 15px; color: #4D3A2E">Offered when you book — add any to a matching service.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 32px; font-size: 16px">
+<span style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #CDBDAD">Shellac <strong>+$10</strong></span>
+<span style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #CDBDAD">Hand massage <strong>+$10</strong></span>
+<span style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #CDBDAD">Gel removal <strong>+$7</strong></span>
+<span style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #CDBDAD">Nail design <strong>+$10</strong></span>
+<span style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #CDBDAD">Foot massage <strong>+$15</strong></span>
+<span style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #CDBDAD">Long hair <strong>+$15</strong></span>
+<span style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #CDBDAD">Hot tool <strong>+$25</strong></span>
+<span style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #CDBDAD">False lashes <strong>+$25</strong></span>
+<span style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #CDBDAD">Massage +15 min <strong>+$30</strong></span>
+<span style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #CDBDAD">Massage +30 min <strong>+$40</strong></span>
+</div>
+</section>
+</div>
+<aside style="flex: 1 1 300px; position: sticky; top: 24px; background: #16110E; color: #EDE6DD; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #C9AE98">Your visit</span>
+<sc-if value="{{empty}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #CDBDAD">Nothing yet. Tap a service to start building your appointment.</p>
+</sc-if>
+<sc-for list="{{chosen}}" as="c" hint-placeholder-count="0">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding-bottom: 10px; border-bottom: 1px solid #3A2C23"><span>{{c.name}}</span><span>{{c.priceTxt}}</span></div>
+</sc-for>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px">Estimated</span><span class="x" style="font-size: 44px">{{totalTxt}}</span></div>
+<sc-if value="{{hint}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #E2C7B0">{{hint}}</p></sc-if>
+<a href="Book.html" class="btn" style="background: #EDE6DD; color: #16110E">Reserve this visit <span aria-hidden="true">↗</span></a>
+<span style="font-size: 13px; color: #A8988A">Final price confirmed by email. Add-ons chosen at booking.</span>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":4100}}'>
+class Component extends DCLogic {
+  state = { cat: 'all', sel: ['n3'] };
+  renderVals() {
+    const M = [
+      ['nails','Nails','Shellac, gel removal and nail art as add-ons',[['n1','Manicure',70,'Shape, cuticle care, polish'],['n2','Pedicure',80,'Soak, exfoliate, polish'],['n3','Mani + Pedi',120,'Save $30 versus booking separately']]],
+      ['hair','Hair','Long hair +$15 · hot tool +$25',[['h1','Blowout',90,'Wash-and-style finish'],['h2','Haircut & blow',110,'Cut plus blowout'],['h3','Updo / bridal',140,'Event-ready styling']]],
+      ['makeup','Makeup','False lashes +$25',[['m1','Trial glam',120,'Test your look before the day'],['m2','Special occasion',130,'Events, shoots, nights out'],['m3','Bridal glam',150,'Long-wear bridal makeup']]],
+      ['massage','Massage','Extend +15 min $30 · +30 min $40',[['s1','Relaxing',125,'Full-body, unwind at home'],['s2','Deep tissue',135,'Firm pressure, targeted'],['s3','Scalp',20,'Add to any service']]],
+      ['brows','Brows & PMU','Semi-permanent results',[['b1','Lash lift',120,'Lifted, defined natural lashes'],['b2','Powder brows',650,'Soft, filled-in brow tattoo'],['b3','Lip blush',700,'Subtle, lasting lip colour']]],
+      ['facials','Facials','Skin treatments at home',[['f1','Chemical peel',140,'Brighter, smoother texture'],['f2','Classic facial',190,'Cleanse, treat, hydrate'],['f3','Microneedling',350,'Collagen-boosting treatment']]],
+      ['bridal','Bridal','Trial and day-of',[['r1','Styling trial',115,'Hair trial'],['r2','Styling + glam package',250,'Hair and makeup, day-of']]]
+    ];
+    const sel = this.state.sel;
+    const toggle = (id) => () => this.setState({ sel: sel.includes(id) ? sel.filter(x => x !== id) : [...sel, id] });
+    const all = [];
+    const groups = M.filter(g => this.state.cat === 'all' || g[0] === this.state.cat).map(([k, label, note, items]) => ({
+      label, note,
+      items: items.map(([id, name, price, desc]) => { const on = sel.includes(id); return { name, desc, priceTxt: '$' + price, on, mark: on ? '✓' : '+', bg: on ? '#16110E' : 'transparent', fg: on ? '#EDE6DD' : '#16110E', toggle: toggle(id) }; })
+    }));
+    M.forEach(g => g[3].forEach(([id, name, price]) => { if (sel.includes(id)) all.push({ name, price, priceTxt: '$' + price }); }));
+    const total = all.reduce((s, x) => s + x.price, 0);
+    const ids = sel.join(' ');
+    let hint = '';
+    if (/n1/.test(ids) && /n2/.test(ids)) hint = 'Tip: Mani + Pedi together is $120 — $30 less than booking both separately.';
+    else if (/h/.test(ids) && !/m/.test(ids)) hint = 'Going out? Add special-occasion makeup ($130) — same visit, no extra travel.';
+    else if (/m/.test(ids) && !/h/.test(ids)) hint = 'Pair it with a blowout ($90) for a full look in one appointment.';
+    else if (/[fb]/.test(ids) && !/s3/.test(ids)) hint = 'Add a scalp massage for $20.';
+    const cats = [['all','All'],['nails','Nails'],['hair','Hair'],['makeup','Makeup'],['massage','Massage'],['brows','Brows & PMU'],['facials','Facials'],['bridal','Bridal']].map(([k, l]) => ({ label: l, on: this.state.cat === k, bg: this.state.cat === k ? '#16110E' : 'transparent', fg: this.state.cat === k ? '#EDE6DD' : '#16110E', pick: () => this.setState({ cat: k }) }));
+    return { cats, groups, chosen: all, empty: all.length === 0, totalTxt: '$' + total, hint };
+  }
+}
+</script>
+</body>
+</html>

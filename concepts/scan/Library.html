@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Match — Service library</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F6EFE9}
+a{color:#4E3790}a:hover{color:#1F1612}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font:inherit;font-weight:600;font-size:14px;border:0;cursor:pointer}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #D8CBE9;font:inherit;font-size:14px;cursor:pointer;transition:background .2s,color .2s}
+.sc{background:#fff;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.sc:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(31,22,18,.08)}
+.srch{width:100%;box-sizing:border-box;min-height:58px;padding:0 22px 0 52px;border-radius:999px;border:1px solid #D8CBE9;font:inherit;font-size:16px;background:#fff}
+.srch:focus{outline:2px solid #CDB8F2}
+</style>
+</helmet>
+<div style="font-family: 'Sora', sans-serif; color: #1F1612; background: #F6EFE9; min-height: 100vh">
+<nav style="background: #1F1612"><div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 4vw, 48px)">
+<a href="Home.html" style="color: #F6EFE9; text-decoration: none; font-weight: 700; font-size: 20px; display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; border: 2px solid #CDB8F2; display: inline-block"></span>mobile glow</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 14px"><a href="Quiz.html" style="color: #F6EFE9; text-decoration: none">Glow Match</a><a href="Library.html" style="color: #CDB8F2; text-decoration: none">All services</a><a href="Book.html" class="btn" style="background: #CDB8F2; color: #1F1612; min-height: 44px; padding: 0 20px">Book</a></div>
+</div></nav>
+<main style="max-width: 1240px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 48px) 88px; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-size: clamp(36px, 5vw, 60px); letter-spacing: -.03em">Every service</h1>
+<div style="position: relative; max-width: 640px">
+<svg width="20" height="20" viewBox="0 0 24 24" style="position: absolute; left: 20px; top: 19px" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#6B5A4E" stroke-width="2"></circle><path d="M16 16 L21 21" stroke="#6B5A4E" stroke-width="2" stroke-linecap="round"></path></svg>
+<input class="srch" placeholder="Search — try 'brows', 'wedding', 'relax'" value="{{q}}" onChange="{{setQ}}" aria-label="Search services">
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="7"><button class="chip" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button></sc-for>
+<span style="flex: 1"></span>
+<button class="chip" onClick="{{flip}}" style="background: #fff">Price {{sortTxt}}</button>
+</div>
+<span style="font-size: 14px; color: #6B5A4E" aria-live="polite">{{countTxt}}</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px">
+<sc-for list="{{list}}" as="s" hint-placeholder-count="9">
+<div class="sc">
+<span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #F1EAFB; color: #4E3790; font-size: 12px; font-weight: 600">{{s.cat}}</span>
+<strong style="font-size: 19px">{{s.n}}</strong>
+<span style="font-size: 14px; line-height: 1.55; color: #5B4B40; flex: 1">{{s.d}}</span>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 22px; font-weight: 700">{{s.p}}</span><a href="Book.html" class="btn" style="background: #1F1612; color: #F6EFE9; min-height: 44px">Book</a></div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{none}}" hint-placeholder-val="{{false}}">
+<div style="background: #fff; border-radius: 24px; padding: 40px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center"><strong style="font-size: 20px">Nothing matches "{{q}}"</strong><span style="color: #5B4B40">Try another word, or let Glow Match pick for you.</span><a href="Quiz.html" class="btn" style="background: #CDB8F2; color: #1F1612">Take the Glow Match</a></div>
+</sc-if>
+<div style="background: #EDE3F7; border-radius: 24px; padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center"><span style="font-size: 15px; line-height: 1.6">Add-ons at booking: shellac, hand massage, nail design +$10 · gel removal +$7 · foot massage, long hair +$15 · hot tool, false lashes +$25 · massage +15/+30 min $30/$40.</span></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1800}}'>
+class Component extends DCLogic {
+  state = { q: '', cat: 'All', asc: true };
+  renderVals() {
+    const S = [
+      ['Nails', 'Manicure', 70, 'Shape, cuticle care and polish. hands'], ['Nails', 'Pedicure', 80, 'Soak, exfoliate and polish. feet'], ['Nails', 'Mani + Pedi', 120, 'Both together — $30 less than separately.'],
+      ['Hair', 'Blowout', 90, 'A smooth, bouncy finish. event'], ['Hair', 'Haircut & blow', 110, 'Cut plus blowout at home.'], ['Hair', 'Updo / bridal', 140, 'Event and wedding styling. wedding'],
+      ['Makeup', 'Trial glam', 120, 'Test your look before the day. wedding'], ['Makeup', 'Special occasion', 130, 'Parties, shoots, nights out. event'], ['Makeup', 'Bridal glam', 150, 'Long-wear bridal makeup. wedding'],
+      ['Massage', 'Relaxing', 125, 'Full-body massage to unwind. relax'], ['Massage', 'Deep tissue', 135, 'Firm, targeted pressure. tension'], ['Massage', 'Scalp', 20, 'Add to any service. relax'],
+      ['Brows & PMU', 'Lash lift', 120, 'Lifted natural lashes. eyes'], ['Brows & PMU', 'Powder brows', 650, 'Soft, filled-in brow tattoo. brows'], ['Brows & PMU', 'Lip blush', 700, 'Subtle, lasting lip colour. lips'],
+      ['Facials', 'Chemical peel', 140, 'Brighter, smoother texture. skin'], ['Facials', 'Classic facial', 190, 'Cleanse, treat and hydrate. skin'], ['Facials', 'Microneedling', 350, 'Collagen-boosting treatment. skin'],
+      ['Bridal', 'Styling trial', 115, 'Hair trial before the day. wedding'], ['Bridal', 'Styling + glam package', 250, 'Bridal hair and makeup on the morning. wedding']
+    ];
+    const s = this.state, q = s.q.trim().toLowerCase();
+    let L = S.filter(x => (s.cat === 'All' || x[0] === s.cat) && (!q || (x[0] + ' ' + x[1] + ' ' + x[3]).toLowerCase().includes(q)));
+    L = L.sort((a, b) => s.asc ? a[2] - b[2] : b[2] - a[2]);
+    const C = ['All', 'Nails', 'Hair', 'Makeup', 'Massage', 'Brows & PMU', 'Facials', 'Bridal'];
+    return {
+      q: s.q, setQ: e => this.setState({ q: e.target.value }),
+      cats: C.map(c => ({ label: c, on: c === s.cat, bg: c === s.cat ? '#1F1612' : '#fff', fg: c === s.cat ? '#F6EFE9' : '#1F1612', pick: () => this.setState({ cat: c }) })),
+      flip: () => this.setState({ asc: !s.asc }), sortTxt: s.asc ? '↑ low to high' : '↓ high to low',
+      list: L.map(x => ({ cat: x[0], n: x[1], p: '$' + x[2], d: x[3].replace(/\.\s\w+$/, '.') })),
+      none: L.length === 0, countTxt: L.length + ' service' + (L.length === 1 ? '' : 's')
+    };
+  }
+}
+</script>
+</body>
+</html>

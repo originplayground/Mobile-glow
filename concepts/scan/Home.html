@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Match — Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F6EFE9}
+a{color:#4E3790}a:hover{color:#1F1612}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,22,18,.18)}
+.mesh path{stroke-dasharray:600;stroke-dashoffset:600;animation:dr 2.6s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.pulse{animation:pl 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}@keyframes pl{50%{transform:scale(1.6);opacity:.4}}
+.chip{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid #D8CBE9;font:inherit;font-size:15px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.card{background:#fff;border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:#1F1612;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(31,22,18,.08);color:#1F1612}
+@media (prefers-reduced-motion:reduce){.mesh path{animation:none;stroke-dashoffset:0}.pulse{animation:none}}
+</style>
+</helmet>
+<div style="font-family: 'Sora', sans-serif; color: #1F1612; background: #F6EFE9">
+<div style="background: #1F1612; color: #F6EFE9">
+<nav style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 4vw, 48px)">
+<a href="Home.html" style="color: #F6EFE9; text-decoration: none; font-weight: 700; font-size: 20px; display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; border: 2px solid #CDB8F2; display: inline-block"></span>mobile glow</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 14px">
+<a href="Quiz.html" style="color: #F6EFE9; text-decoration: none">Glow Match</a>
+<a href="Library.html" style="color: #F6EFE9; text-decoration: none">All services</a>
+<a href="Book.html" class="btn" style="background: #CDB8F2; color: #1F1612; min-height: 44px; padding: 0 20px">Book</a>
+</div>
+</nav>
+<header style="max-width: 1240px; margin: 0 auto; padding: 40px clamp(20px, 4vw, 48px) 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 24px">
+<span style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: rgba(205,184,242,.14); color: #CDB8F2; font-size: 13px; font-weight: 600">60-second Glow Match</span>
+<h1 style="margin: 0; font-size: clamp(42px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -.03em; font-weight: 700">Discover what your glow needs most.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #D9CFC7; max-width: 480px; font-weight: 300">Answer four quick questions. We match you with the right mix of hair, makeup, nails, massage, brows or facials — then bring it to your door in Toronto and the GTA.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="Quiz.html" class="btn" style="background: #CDB8F2; color: #1F1612">Start my Glow Match <span aria-hidden="true">→</span></a>
+<a href="Library.html" class="btn" style="border: 1px solid #5A4A40; color: #F6EFE9">I know what I want</a>
+</div>
+</div>
+<div style="flex: 1 1 380px; display: flex; justify-content: center">
+<div style="position: relative; width: min(400px, 86vw); aspect-ratio: 4 / 5; border-radius: 32px; background: #2E221C; overflow: hidden">
+<img src="../../assets/photos/glam-lashes.jpg" alt="Client getting glam makeup" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #3A2C24;; display: block; object-fit: cover; filter: brightness(.7);">
+<svg class="mesh" viewBox="0 0 400 500" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+<path d="M200 60 C285 60 330 140 326 230 C322 330 270 430 200 440 C130 430 78 330 74 230 C70 140 115 60 200 60 Z" fill="none" stroke="#CDB8F2" stroke-width="1.4"></path>
+<path d="M120 210 L200 186 L280 210 M200 186 L184 300 L216 300 Z M140 360 L200 380 L260 360" fill="none" stroke="#CDB8F2" stroke-width="1.2"></path>
+<path d="M120 210 L140 360 M280 210 L260 360" fill="none" stroke="#CDB8F2" stroke-width=".8" opacity=".6"></path>
+<circle class="pulse" cx="120" cy="210" r="5" fill="#fff"></circle><circle class="pulse" cx="280" cy="210" r="5" fill="#fff" style="animation-delay: .6s"></circle><circle class="pulse" cx="200" cy="380" r="5" fill="#fff" style="animation-delay: 1.2s"></circle><circle class="pulse" cx="200" cy="186" r="5" fill="#fff" style="animation-delay: 1.8s"></circle>
+</svg>
+<div style="position: absolute; left: 16px; right: 16px; top: 16px; background: rgba(246,239,233,.92); border-radius: 18px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; color: #1F1612">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #6B5A4E">Your match</span><span style="font-weight: 700; font-size: 15px">Skin Reset + Lash lift</span></span>
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #1F1612; color: #CDB8F2; display: flex; align-items: center; justify-content: center" aria-hidden="true">↗</span>
+</div>
+</div>
+</div>
+</header>
+</div>
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -.02em; line-height: 1.1">What's on your mind?</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #5B4B40">Tap one for an instant suggestion. The full Glow Match goes deeper.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{concerns}}" as="c" hint-placeholder-count="8"><button class="chip" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="background: {{c.bg}}; color: {{c.fg}}; border-color: {{c.bd}}">{{c.label}}</button></sc-for>
+</div>
+</div>
+<div style="flex: 1 1 380px; background: #fff; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 600; color: #6B4FB0">Quick match</span>
+<span style="font-size: 30px; font-weight: 700; letter-spacing: -.02em">{{m.name}}</span>
+<span style="font-size: 15px; line-height: 1.6; color: #5B4B40">{{m.why}}</span>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><sc-for list="{{m.tags}}" as="t" hint-placeholder-count="2"><span style="padding: 8px 14px; border-radius: 999px; background: #F1EAFB; font-size: 13px; font-weight: 600; color: #4E3790">{{t}}</span></sc-for></div>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #EEE6DE; padding-top: 16px; gap: 12px; flex-wrap: wrap"><span style="font-size: 28px; font-weight: 700">{{m.price}}</span><a href="Quiz.html" class="btn" style="background: #1F1612; color: #F6EFE9">Refine with the quiz</a></div>
+</div>
+</section>
+<section style="background: #EDE3F7; padding: 88px clamp(20px, 4vw, 48px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -.02em">How Glow Match works</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div class="card"><span style="width: 48px; height: 48px; border-radius: 14px; background: #1F1612; color: #CDB8F2; display: flex; align-items: center; justify-content: center; font-weight: 700">1</span><strong style="font-size: 19px">Answer 4 questions</strong><span style="font-size: 15px; line-height: 1.6; color: #5B4B40">Occasion, focus, how much time you have, and how many people.</span></div>
+<div class="card"><span style="width: 48px; height: 48px; border-radius: 14px; background: #1F1612; color: #CDB8F2; display: flex; align-items: center; justify-content: center; font-weight: 700">2</span><strong style="font-size: 19px">Get your plan</strong><span style="font-size: 15px; line-height: 1.6; color: #5B4B40">A core service plus an optional boost, with real prices — no surprises.</span></div>
+<div class="card"><span style="width: 48px; height: 48px; border-radius: 14px; background: #1F1612; color: #CDB8F2; display: flex; align-items: center; justify-content: center; font-weight: 700">3</span><strong style="font-size: 19px">Book in one tap</strong><span style="font-size: 15px; line-height: 1.6; color: #5B4B40">Your answers prefill the request. We confirm within 24 hours, Mon–Sat.</span></div>
+</div>
+</div>
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px"><h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -.02em">Popular matches</h2><a href="Library.html" style="font-weight: 600">Browse all services →</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<a href="Plan.html" class="card"><img src="../../assets/photos/blowout-robe.jpg" alt="Blowout before an event" loading="lazy" style="aspect-ratio: 16 / 10; border-radius: 16px; background: #E6D9CE;   display: flex; align-items: center; justify-content: center; display: block; object-fit: cover; "><strong style="font-size: 18px">Event ready</strong><span style="font-size: 14px; color: #5B4B40">Blowout + special occasion makeup</span><span style="font-weight: 700; font-size: 20px">$220</span></a>
+<a href="Plan.html" class="card"><img src="../../assets/photos/facial-cleanse.jpg" alt="Facial at home" loading="lazy" style="aspect-ratio: 16 / 10; border-radius: 16px; background: #E3D7EE;   display: flex; align-items: center; justify-content: center; display: block; object-fit: cover; "><strong style="font-size: 18px">Skin reset</strong><span style="font-size: 14px; color: #5B4B40">Classic facial + lash lift</span><span style="font-weight: 700; font-size: 20px">$310</span></a>
+<a href="Plan.html" class="card"><img src="../../assets/photos/massage.jpg" alt="Massage at home" loading="lazy" style="aspect-ratio: 16 / 10; border-radius: 16px; background: #EAD9D0;   display: flex; align-items: center; justify-content: center; display: block; object-fit: cover; "><strong style="font-size: 18px">Total unwind</strong><span style="font-size: 14px; color: #5B4B40">Deep tissue + scalp massage</span><span style="font-weight: 700; font-size: 20px">$155</span></a>
+</div>
+</section>
+<footer style="background: #1F1612; color: #D9CFC7; padding: 48px clamp(20px, 4vw, 48px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 14px">
+<span style="font-weight: 700; color: #F6EFE9">mobile glow · Toronto &amp; GTA</span>
+<a href="mailto:info@mobileglow.ca" style="color: #CDB8F2">info@mobileglow.ca</a><a href="https://www.instagram.com/mobileglow.to/" style="color: #CDB8F2">@mobileglow.to</a><span>48 h notice · reply in 24 h, Mon–Sat</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2600}}'>
+class Component extends DCLogic {
+  state = { c: 0 };
+  renderVals() {
+    const C = [
+      ['A big night out', 'Event ready', 'Hair and makeup in one visit, finished before you need to leave.', ['Blowout $90', 'Special occasion $130'], '$220'],
+      ['Dull, tired skin', 'Skin reset', 'A classic facial to cleanse and hydrate, with a chemical peel as your next step.', ['Classic facial $190'], '$190'],
+      ['Tight shoulders', 'Total unwind', 'Firm, targeted pressure, finished with a scalp massage.', ['Deep tissue $135', 'Scalp $20'], '$155'],
+      ['Brows I can skip', 'Effortless brows', 'Powder brows for a soft, filled-in look — no pencil in the morning.', ['Powder brows $650'], '$650'],
+      ['Hands and feet', 'Fresh set', 'Mani + Pedi together saves $30 versus booking separately.', ['Mani + Pedi $120'], '$120'],
+      ['My wedding', 'Bridal package', 'Bridal styling and glam on the morning. Trials available.', ['Styling + glam $250'], '$250'],
+      ['A haircut', 'Cut & finish', 'Haircut and blowout at home — no salon commute.', ['Haircut & blow $110'], '$110'],
+      ['Lashes', 'Lifted lashes', 'A lash lift curls your natural lashes. No extensions.', ['Lash lift $120'], '$120']
+    ];
+    const m = C[this.state.c];
+    return {
+      concerns: C.map((x, i) => ({ label: x[0], on: i === this.state.c, bg: i === this.state.c ? '#1F1612' : '#fff', fg: i === this.state.c ? '#F6EFE9' : '#1F1612', bd: i === this.state.c ? '#1F1612' : '#D8CBE9', pick: () => this.setState({ c: i }) })),
+      m: { name: m[1], why: m[2], tags: m[3], price: m[4] }
+    };
+  }
+}
+</script>
+</body>
+</html>

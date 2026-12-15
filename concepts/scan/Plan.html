@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Match — Your plan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F6EFE9}
+a{color:#4E3790}a:hover{color:#1F1612}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;text-decoration:none;font:inherit;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.tg{width:100%;display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;border:1.5px solid #E5DAD0;background:#fff;font:inherit;text-align:left;cursor:pointer;min-height:64px;transition:border-color .2s}
+.sw{width:44px;height:26px;border-radius:999px;position:relative;flex:none;transition:background .25s}
+.sw i{position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .25s cubic-bezier(.2,.8,.2,1)}
+.f{flex:1 1 220px;min-height:52px;padding:0 20px;border-radius:999px;border:1px solid #D8CBE9;font:inherit;font-size:15px;background:#fff}
+</style>
+</helmet>
+<div style="font-family: 'Sora', sans-serif; color: #1F1612; background: #F6EFE9; min-height: 100vh">
+<nav style="background: #1F1612"><div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 4vw, 48px)">
+<a href="Home.html" style="color: #F6EFE9; text-decoration: none; font-weight: 700; font-size: 20px; display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; border: 2px solid #CDB8F2; display: inline-block"></span>mobile glow</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 14px"><a href="Quiz.html" style="color: #F6EFE9; text-decoration: none">Retake match</a><a href="Library.html" style="color: #F6EFE9; text-decoration: none">All services</a><a href="Book.html" class="btn" style="background: #CDB8F2; color: #1F1612; min-height: 44px; padding: 0 20px">Book</a></div>
+</div></nav>
+<main style="max-width: 1240px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 48px) 88px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; color: #6B5A4E">Hello, here is your</span><h1 style="margin: 0; font-size: clamp(36px, 5vw, 60px); letter-spacing: -.03em; line-height: 1.05">Glow plan: Skin Reset</h1></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #EDE3F7; border-radius: 28px; padding: 28px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 600; color: #4E3790">Today's visit</span><span style="font-size: 26px; font-weight: 700; letter-spacing: -.02em">Classic facial</span><span style="font-size: 15px; line-height: 1.6; color: #5B4B40">Cleanse, treat and hydrate — at home, no commute after. The base every other step builds on.</span></div>
+<img src="../../assets/photos/facial.jpg" alt="Facial at home" loading="lazy" style="flex: 0 0 180px; height: 180px; border-radius: 24px; background: #DCCDEE;   display: flex; align-items: center; justify-content: center; display: block; object-fit: cover; ">
+</div>
+<h2 style="margin: 8px 0 0; font-size: 22px">Add a boost</h2>
+<sc-for list="{{boosts}}" as="b" hint-placeholder-count="4">
+<button class="tg" onClick="{{b.toggle}}" aria-pressed="{{b.on}}" style="border-color: {{b.bd}}">
+<span class="sw" style="background: {{b.sw}}"><i style="left: {{b.knob}}"></i></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">{{b.n}}</span><span style="font-size: 13px; color: #6B5A4E">{{b.why}}</span></span>
+<span style="font-weight: 700">{{b.p}}</span>
+</button>
+</sc-for>
+<h2 style="margin: 16px 0 0; font-size: 22px">Your next steps</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<div style="background: #1F1612; color: #F6EFE9; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #CDB8F2; font-weight: 600">NOW</span><strong>Classic facial</strong><span style="font-size: 14px; color: #D9CFC7">$190</span></div>
+<div style="background: #fff; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #6B4FB0; font-weight: 600">NEXT VISIT</span><strong>Chemical peel</strong><span style="font-size: 14px; color: #5B4B40">$140 · brighter texture</span></div>
+<div style="background: #fff; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #6B4FB0; font-weight: 600">WHEN YOU ARE READY</span><strong>Microneedling</strong><span style="font-size: 14px; color: #5B4B40">$350 · collagen boost</span></div>
+</div>
+</div>
+<aside style="flex: 1 1 320px; position: sticky; top: 24px; background: #fff; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 600; color: #6B4FB0">Plan total</span>
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span>Classic facial</span><span>$190</span></div>
+<sc-for list="{{chosen}}" as="c" hint-placeholder-count="1"><div style="display: flex; justify-content: space-between; font-size: 15px"><span>{{c.n}}</span><span>{{c.p}}</span></div></sc-for>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid #EEE6DE; border-bottom: 1px solid #EEE6DE">
+<span style="font-size: 15px">People</span>
+<div style="display: flex; align-items: center; gap: 8px"><button class="btn" onClick="{{dec}}" aria-label="Fewer people" style="width: 44px; min-height: 44px; padding: 0; background: #F1EAFB; color: #1F1612">–</button><span style="min-width: 24px; text-align: center; font-weight: 700" aria-live="polite">{{ppl}}</span><button class="btn" onClick="{{inc}}" aria-label="More people" style="width: 44px; min-height: 44px; padding: 0; background: #F1EAFB; color: #1F1612">+</button></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span>Estimated</span><span style="font-size: 40px; font-weight: 700; letter-spacing: -.02em">{{totalTxt}}</span></div>
+<span style="font-size: 13px; color: #6B5A4E">{{note}}</span>
+<a href="Book.html" class="btn" style="background: #1F1612; color: #F6EFE9">Book my plan →</a>
+</aside>
+</div>
+<section style="background: #1F1612; color: #F6EFE9; border-radius: 28px; padding: clamp(24px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 22px">Not ready to book?</strong><span style="font-size: 15px; color: #D9CFC7">Email yourself this plan. We'll include the prices so you can decide later.</span></div>
+<sc-if value="{{notSaved}}" hint-placeholder-val="{{true}}"><div style="flex: 1 1 360px; display: flex; flex-wrap: wrap; gap: 10px"><input class="f" type="email" placeholder="you@email.com" value="{{email}}" onChange="{{setEmail}}" aria-label="Email"><button class="btn" onClick="{{save}}" style="background: #CDB8F2; color: #1F1612">Send my plan</button></div></sc-if>
+<sc-if value="{{saved}}" hint-placeholder-val="{{false}}"><span style="flex: 1 1 360px; font-size: 16px; color: #CDB8F2; font-weight: 600">✓ Plan sent to {{email}}.</span></sc-if>
+<sc-if value="{{err}}" hint-placeholder-val="{{false}}"><span role="alert" style="width: 100%; color: #F2A99A; font-size: 14px">{{err}}</span></sc-if>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+  state = { on: [1], ppl: 1, email: '', saved: false, err: '' };
+  renderVals() {
+    const B = [['Scalp massage', 20, 'Ten quiet minutes to finish'], ['Lash lift', 120, 'Wake-up eyes to match your skin'], ['Mani + Pedi', 120, 'Hands and feet in the same visit'], ['Hand massage', 10, 'A small extra, big difference']];
+    const s = this.state;
+    const chosen = B.filter((_, i) => s.on.includes(i));
+    const per = 190 + chosen.reduce((t, b) => t + b[1], 0);
+    return {
+      boosts: B.map(([n, p, why], i) => { const on = s.on.includes(i); return { n, why, p: '+$' + p, on, bd: on ? '#6B4FB0' : '#E5DAD0', sw: on ? '#6B4FB0' : '#D8CFC6', knob: on ? '21px' : '3px', toggle: () => this.setState({ on: on ? s.on.filter(x => x !== i) : [...s.on, i] }) }; }),
+      chosen: chosen.map(([n, p]) => ({ n, p: '$' + p })),
+      ppl: s.ppl, inc: () => this.setState({ ppl: Math.min(10, s.ppl + 1) }), dec: () => this.setState({ ppl: Math.max(1, s.ppl - 1) }),
+      totalTxt: '$' + (per * s.ppl).toLocaleString('en-CA'),
+      note: s.ppl > 1 ? '$' + per + ' per person · group rates often lower this — we confirm by email.' : 'Final price confirmed by email within 24 hours.',
+      email: s.email, setEmail: e => this.setState({ email: e.target.value, err: '' }),
+      save: () => /^\S+@\S+\.\S+$/.test(s.email) ? this.setState({ saved: true }) : this.setState({ err: 'Please enter a valid email.' }),
+      saved: s.saved, notSaved: !s.saved, err: s.err
+    };
+  }
+}
+</script>
+</body>
+</html>

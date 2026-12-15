@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Squad — Bridal party</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,500;1,9..144,700;1,9..144,900&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#2B1A14}
+a{color:#F6B9A0}a:hover{color:#FBF3EC}
+.d{font-family:'Fraunces',serif;font-style:italic;font-weight:700;letter-spacing:-.02em;line-height:.95}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;text-decoration:none;font:inherit;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:transform .2s cubic-bezier(.2,1.4,.4,1)}
+.btn:hover{transform:scale(1.03)}
+.sq{width:48px;height:48px;border-radius:50%;border:1.5px solid #F6B9A0;background:none;color:#F6B9A0;font:inherit;font-size:22px;cursor:pointer}
+.sel{min-height:52px;padding:0 18px;border-radius:999px;border:1.5px solid #6B4A3C;background:#3A2419;color:#FBF3EC;font:inherit;font-size:16px}
+.opt{min-height:48px;padding:0 18px;border-radius:999px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.slot{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid #4A2E24}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; color: #FBF3EC; background: #2B1A14; min-height: 100vh">
+<nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px clamp(20px, 4vw, 56px)">
+<a href="Home.html" class="d" style="font-size: 26px; color: #FBF3EC; text-decoration: none">mobile glow<span style="color: #F6B9A0">.</span></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
+<a href="Builder.html" style="color: #FBF3EC; text-decoration: none">Group builder</a><a href="Bridal.html" style="color: #F6B9A0; text-decoration: none">Bridal party</a><a href="Corporate.html" style="color: #FBF3EC; text-decoration: none">Offices</a><a href="Quote.html" class="btn" style="background: #F6B9A0; color: #2B1A14; min-height: 46px; padding: 0 22px">Get a quote</a>
+</div>
+</nav>
+<header style="max-width: 1240px; margin: 0 auto; padding: 32px clamp(20px, 4vw, 56px) 64px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end">
+<h1 class="d" style="flex: 2 1 520px; margin: 0; font-size: clamp(64px, 10vw, 140px)">Party<br>of <span style="color: #F6B9A0">{{total}}.</span></h1>
+<p style="flex: 1 1 300px; margin: 0; font-size: 19px; line-height: 1.55; color: #E5D3C6">Everyone glowing, nobody rushing. Plan the bridal morning, see the price and a sample timeline — then send it to us for a real quote.</p>
+</header>
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px) 72px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 1 1 420px; background: #3A2419; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 17px">The bride</strong><span style="font-size: 15px; color: #E5D3C6">Styling + glam package · $250 <span style="color: #A88A7A">(separately $290)</span></span>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; font-size: 15px"><input type="checkbox" checked="{{lashes}}" onChange="{{toggleLashes}}" style="width: 22px; height: 22px; accent-color: #F6B9A0"> False lashes +$25</label></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 17px">The party</strong>
+<div style="display: flex; align-items: center; gap: 16px"><button class="sq" onClick="{{dec}}" aria-label="Fewer people">–</button><span class="d" style="font-size: 52px; min-width: 56px; text-align: center" aria-live="polite">{{n}}</span><button class="sq" onClick="{{inc}}" aria-label="More people">+</button><span style="font-size: 14px; color: #C9A898">bridesmaids, moms, friends</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{opts}}" as="o" hint-placeholder-count="3"><button class="opt" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="background: {{o.bg}}; color: {{o.fg}}; border: 1.5px solid #F6B9A0">{{o.n}}</button></sc-for></div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 700">Everyone ready by
+<select class="sel" value="{{ready}}" onChange="{{setReady}}"><option value="540">9:00 am</option><option value="600">10:00 am</option><option value="660">11:00 am</option><option value="720">12:00 pm</option><option value="780">1:00 pm</option><option value="840">2:00 pm</option><option value="900">3:00 pm</option></select></label>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #4A2E24; padding-top: 16px"><span>Estimated, before group rate</span><span class="d" style="font-size: 46px; color: #F6B9A0">{{priceTxt}}</span></div>
+<a href="Quote.html" class="btn" style="background: #F6B9A0; color: #2B1A14">Send this plan for a quote →</a>
+</div>
+<div style="flex: 1 1 420px; background: #FBF3EC; color: #2B1A14; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 8px"><strong style="font-size: 17px">Sample morning</strong><span style="font-size: 13px; color: #7A5A4A">{{artists}} artists · example timing</span></div>
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="5"><div class="slot" style="border-color: #EBDDD1"><span class="d" style="font-size: 22px; color: #C76A4C">{{s.t}}</span><span style="font-size: 15px; line-height: 1.4">{{s.w}}</span></div></sc-for>
+<span style="font-size: 12px; color: #7A5A4A; padding-top: 10px">Timing is illustrative ({{mins}} min per service). We confirm your real schedule with your quote.</span>
+</div>
+</section>
+<section style="background: #F6B9A0; color: #2B1A14; padding: 64px clamp(20px, 4vw, 56px)">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="d" style="font-size: 32px">Do a trial</span><span style="font-size: 15px; line-height: 1.55">Styling trial $115 · trial glam $120. Lock the look weeks before.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="d" style="font-size: 32px">Hotel or venue</span><span style="font-size: 15px; line-height: 1.55">We come to the suite. Anywhere in Toronto and the GTA.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="d" style="font-size: 32px">Prep the room</span><span style="font-size: 15px; line-height: 1.55">Clear space, good light and outlets for hot tools.</span></div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"minsPerService":{"editor":"int","min":20,"max":120,"default":45},"artists":{"editor":"int","min":1,"max":6,"default":2},"$preview":{"width":1280,"height":1450}}'>
+class Component extends DCLogic {
+  state = { n: 4, o: 2, lashes: true, ready: '660' };
+  renderVals() {
+    const s = this.state, mins = this.props.minsPerService ?? 45, A = this.props.artists ?? 2;
+    const O = [['Makeup · $130', 130, 1, 'makeup'], ['Updo · $140', 140, 1, 'hair'], ['Hair + makeup · $270', 270, 2, 'hair + makeup']];
+    const o = O[s.o], price = 250 + (s.lashes ? 25 : 0) + s.n * o[1];
+    const blocks = s.n * o[2] + 2, rounds = Math.ceil(blocks / A), readyM = Number(s.ready), start = readyM - rounds * mins;
+    const fmt = m => { const h = Math.floor(m / 60), mm = m % 60, h12 = ((h + 11) % 12) + 1; return h12 + ':' + String(mm).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
+    const slots = [{ t: fmt(start - 15), w: 'Artists arrive and set up' }];
+    const partyRounds = Math.max(0, rounds - 1);
+    if (partyRounds > 0) slots.push({ t: fmt(start), w: 'Party begins — ' + s.n + ' × ' + o[3] + ', ' + A + ' chairs at a time' });
+    slots.push({ t: fmt(start + partyRounds * mins), w: 'Bride: styling and glam' + (s.lashes ? ', lashes last' : '') });
+    slots.push({ t: fmt(readyM), w: 'Everyone ready. Photos.' });
+    return {
+      n: s.n, total: s.n + 1, lashes: s.lashes, ready: s.ready, mins, artists: A,
+      inc: () => this.setState({ n: Math.min(12, s.n + 1) }), dec: () => this.setState({ n: Math.max(0, s.n - 1) }),
+      toggleLashes: () => this.setState({ lashes: !s.lashes }), setReady: e => this.setState({ ready: e.target.value }),
+      opts: O.map((x, i) => ({ n: x[0], on: i === s.o, bg: i === s.o ? '#F6B9A0' : 'transparent', fg: i === s.o ? '#2B1A14' : '#F6B9A0', pick: () => this.setState({ o: i }) })),
+      priceTxt: '$' + price.toLocaleString('en-CA'), slots
+    };
+  }
+}
+</script>
+</body>
+</html>

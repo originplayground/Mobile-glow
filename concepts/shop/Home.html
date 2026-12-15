@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Shop — Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#F3EEFB}
+a{color:#5A22CF}a:hover{color:#3D1590}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font:inherit;font-weight:700;font-size:14px;border:0;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.pc{background:#fff;border-radius:22px;padding:12px 12px 16px;display:flex;flex-direction:column;gap:10px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(90,34,207,.10)}
+.add{width:44px;height:44px;border-radius:50%;border:0;font-size:22px;cursor:pointer;transition:transform .2s,background .2s}
+.add:active{transform:scale(.85)}
+.cat{background:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:140px;text-decoration:none;color:#1B1530;transition:transform .2s}
+.cat:hover{transform:translateY(-3px);color:#1B1530}
+.toast{animation:ts .35s cubic-bezier(.2,1.2,.4,1)}@keyframes ts{from{opacity:0;transform:translate(-50%,16px)}}
+.bump{animation:bp .4s}@keyframes bp{40%{transform:scale(1.35)}}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; color: #1B1530; background: #F3EEFB; min-height: 100vh; padding-bottom: 120px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px); display: flex; flex-direction: column; gap: 28px">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #6E6487">We come to</span><span style="display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 16px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.4 7-12a7 7 0 1 0-14 0c0 4.6 7 12 7 12z" fill="none" stroke="#5A22CF" stroke-width="2"></path><circle cx="12" cy="10" r="2.5" fill="#5A22CF"></circle></svg>Toronto &amp; the GTA</span></div>
+<span style="font-weight: 800; font-size: 22px; letter-spacing: -.02em">mobile<span style="color: #5A22CF">glow</span></span>
+<a href="Cart.html" aria-label="Visit cart" style="position: relative; width: 48px; height: 48px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7zM9 7a3 3 0 0 1 6 0" fill="none" stroke="#1B1530" stroke-width="1.8"></path></svg><span class="{{bumpCls}}" style="position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; border-radius: 999px; background: #5A22CF; color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{count}}</span></a>
+</header>
+<div style="display: flex; gap: 10px">
+<a href="Menu.html" style="flex: 1; min-height: 54px; border-radius: 999px; background: #fff; display: flex; align-items: center; gap: 12px; padding: 0 20px; color: #6E6487; text-decoration: none; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#6E6487" stroke-width="2"></circle><path d="M16 16l5 5" stroke="#6E6487" stroke-width="2"></path></svg>Search nails, blowout, facial…</a>
+<a href="Menu.html" aria-label="Filters" style="width: 54px; height: 54px; border-radius: 16px; background: #5A22CF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="#fff" stroke-width="2" stroke-linecap="round"></path><circle cx="16" cy="7" r="2" fill="none" stroke="#fff" stroke-width="2"></circle><circle cx="10" cy="17" r="2" fill="none" stroke="#fff" stroke-width="2"></circle></svg></a>
+</div>
+<section style="background: #5A22CF; color: #fff; border-radius: 28px; padding: clamp(24px, 4vw, 44px); display: flex; flex-wrap: wrap; gap: 24px; align-items: center; overflow: hidden; position: relative">
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; position: relative">
+<span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.18); font-size: 12px; font-weight: 700; letter-spacing: .04em">HOLIDAY GIFTING</span>
+<h1 style="margin: 0; font-size: clamp(32px, 4.6vw, 54px); line-height: 1.04; letter-spacing: -.03em; font-weight: 800">Give a glow,<br>delivered.</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #E6DBFB; max-width: 400px">Gift certificates in any amount — redeemable on every service, from a $70 manicure to bridal.</p>
+<a href="Gifts.html" class="btn" style="background: #fff; color: #5A22CF; align-self: flex-start">Shop gift cards</a>
+</div>
+<div style="flex: 1 1 280px; display: flex; justify-content: center; position: relative">
+<div style="width: 260px; height: 164px; border-radius: 20px; background: #F3EEFB; color: #1B1530; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; transform: rotate(-6deg); box-shadow: 0 24px 40px rgba(0,0,0,.25)"><span style="font-weight: 800">mobile<span style="color: #5A22CF">glow</span></span><span style="font-size: 34px; font-weight: 800; letter-spacing: -.02em">$150</span><span style="font-size: 12px; color: #6E6487">Gift certificate</span></div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 20px">Explore categories</h2><a href="Menu.html" style="font-size: 14px; font-weight: 600">See all</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px">
+<a href="Menu.html" class="cat"><span style="width: 44px; height: 44px; border-radius: 50%; background: #E9DEFB; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="12" rx="4" fill="none" stroke="#5A22CF" stroke-width="2"></rect><path d="M8 15v5h8v-5" fill="none" stroke="#5A22CF" stroke-width="2"></path></svg></span><strong style="font-size: 15px">Nails</strong></a>
+<a href="Menu.html" class="cat"><span style="width: 44px; height: 44px; border-radius: 50%; background: #FDE3EC; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20c0-8 2-16 6-16s6 8 6 16" fill="none" stroke="#C2306A" stroke-width="2"></path></svg></span><strong style="font-size: 15px">Hair</strong></a>
+<a href="Menu.html" class="cat"><span style="width: 44px; height: 44px; border-radius: 50%; background: #FFEBD8; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 8h-4zM8 11h8v10H8z" fill="none" stroke="#B5620E" stroke-width="2"></path></svg></span><strong style="font-size: 15px">Makeup</strong></a>
+<a href="Menu.html" class="cat"><span style="width: 44px; height: 44px; border-radius: 50%; background: #DDF2E6; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16c4-6 12-6 16 0M7 12c3-3 7-3 10 0" fill="none" stroke="#1E7A4A" stroke-width="2"></path></svg></span><strong style="font-size: 15px">Massage</strong></a>
+<a href="Menu.html" class="cat"><span style="width: 44px; height: 44px; border-radius: 50%; background: #E2EAFD; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-4 6-5 9-5s6 1 9 5" fill="none" stroke="#2747A8" stroke-width="2"></path></svg></span><strong style="font-size: 15px">Brows &amp; PMU</strong></a>
+<a href="Menu.html" class="cat"><span style="width: 44px; height: 44px; border-radius: 50%; background: #F6E9FB; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#8A2BB0" stroke-width="2"></circle><circle cx="9" cy="11" r="1" fill="#8A2BB0"></circle><circle cx="15" cy="11" r="1" fill="#8A2BB0"></circle></svg></span><strong style="font-size: 15px">Facials</strong></a>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 20px">Good places to start</h2><a href="Menu.html" style="font-size: 14px; font-weight: 600">See all</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px">
+<sc-for list="{{pop}}" as="p" hint-placeholder-count="4">
+<div class="pc">
+<a href="Detail.html" aria-label="{{p.n}} details" style="aspect-ratio: 1 / 1; border-radius: 16px; background-color: {{p.tint}}; background-image: {{p.pic}}; background-size: cover; background-position: center; display: block"></a>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 2px"><a href="Detail.html" style="font-weight: 700; font-size: 15px; color: #1B1530; text-decoration: none">{{p.n}}</a><span style="font-weight: 800; color: #5A22CF">{{p.p}}</span></div>
+<button class="add" onClick="{{p.add}}" aria-label="{{p.label}}" style="background: {{p.bg}}; color: {{p.fg}}">{{p.mark}}</button>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+<section style="display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 1 1 340px; background: #fff; border-radius: 24px; padding: 24px; display: flex; gap: 18px; align-items: center"><span style="font-size: 40px; font-weight: 800; color: #5A22CF; letter-spacing: -.03em">-$30</span><span style="display: flex; flex-direction: column; gap: 4px"><strong>Mani + Pedi bundle</strong><span style="font-size: 14px; color: #6E6487">$120 instead of $150 when booked together.</span></span></div>
+<div style="flex: 1 1 340px; background: #fff; border-radius: 24px; padding: 24px; display: flex; gap: 18px; align-items: center"><span style="font-size: 40px; font-weight: 800; color: #5A22CF; letter-spacing: -.03em">-$40</span><span style="display: flex; flex-direction: column; gap: 4px"><strong>Bridal styling + glam</strong><span style="font-size: 14px; color: #6E6487">$250 package instead of $290 separately.</span></span></div>
+</section>
+<section style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: #4A4060">
+<span style="background: #fff; border-radius: 999px; padding: 12px 18px">48 h notice</span><span style="background: #fff; border-radius: 999px; padding: 12px 18px">Reply in 24 h, Mon–Sat</span><span style="background: #fff; border-radius: 999px; padding: 12px 18px">Homes, offices, hotels, venues</span><span style="background: #fff; border-radius: 999px; padding: 12px 18px"><a href="https://www.instagram.com/mobileglow.to/">@mobileglow.to</a></span>
+</section>
+</div>
+<sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><div class="toast" role="status" style="position: fixed; left: 50%; bottom: 104px; transform: translateX(-50%); background: #1B1530; color: #fff; padding: 14px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap">{{toast}} · <a href="Cart.html" style="color: #C9B4F7">View visit</a></div></sc-if>
+<nav style="position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #fff; border-radius: 999px; padding: 8px; display: flex; gap: 6px; box-shadow: 0 12px 32px rgba(27,21,48,.16)" aria-label="Main">
+<a href="Home.html" aria-label="Home" style="width: 52px; height: 52px; border-radius: 50%; background: #5A22CF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="#fff"></path></svg></a>
+<a href="Menu.html" aria-label="Menu" style="width: 52px; height: 52px; border-radius: 50%; background: #F3EEFB; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke="#1B1530" stroke-width="2"></rect><rect x="13" y="4" width="7" height="7" rx="2" fill="none" stroke="#1B1530" stroke-width="2"></rect><rect x="4" y="13" width="7" height="7" rx="2" fill="none" stroke="#1B1530" stroke-width="2"></rect><rect x="13" y="13" width="7" height="7" rx="2" fill="none" stroke="#1B1530" stroke-width="2"></rect></svg></a>
+<a href="Gifts.html" aria-label="Gift cards" style="width: 52px; height: 52px; border-radius: 50%; background: #F3EEFB; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2" fill="none" stroke="#1B1530" stroke-width="2"></rect><path d="M12 9v11M4 13h16M12 9c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z" fill="none" stroke="#1B1530" stroke-width="2"></path></svg></a>
+<a href="Cart.html" aria-label="Visit cart" style="width: 52px; height: 52px; border-radius: 50%; background: #F3EEFB; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7zM9 7a3 3 0 0 1 6 0" fill="none" stroke="#1B1530" stroke-width="2"></path></svg></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2000}}'>
+class Component extends DCLogic {
+  state = { cart: [], toast: '', bump: 0 };
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    const P = [['Mani + Pedi', 120, '#E9DEFB'], ['Blowout', 90, '#FDE3EC'], ['Classic facial', 190, '#F6E9FB'], ['Relaxing massage', 125, '#DDF2E6'], ['Special occasion makeup', 130, '#FFEBD8'], ['Lash lift', 120, '#E2EAFD'], ['Chemical peel', 140, '#EFE6FB'], ['Haircut & blow', 110, '#FBE6EE']];
+    const IMG = { 'Manicure': 'nails', 'Pedicure': 'nails', 'Mani + Pedi': 'nails', 'Blowout': 'blowout-robe', 'Haircut & blow': 'hair-waves', 'Updo / bridal': 'hair-and-makeup-duo', 'Trial glam': 'makeup-at-home', 'Special occasion': 'glam-lashes', 'Special occasion makeup': 'glam-lashes', 'Bridal glam': 'bride-soft-glam', 'Relaxing': 'massage', 'Relaxing massage': 'massage', 'Deep tissue': 'massage', 'Scalp': 'scalp-treatment', 'Lash lift': 'lash-treatment', 'Powder brows': 'brow-pmu-artist', 'Lip blush': 'lip-blush-closeup', 'Chemical peel': 'facial-cleanse', 'Classic facial': 'facial', 'Microneedling': 'skin-device', 'Styling trial': 'bridal-party-styling', 'Styling + glam package': 'bridal-red' };
+    const pic = n => IMG[n] ? "url('../../assets/photos/" + IMG[n] + ".jpg')" : 'none';
+    const s = this.state;
+    const add = (n) => () => {
+      const has = s.cart.includes(n);
+      clearTimeout(this.t);
+      this.setState({ cart: has ? s.cart.filter(x => x !== n) : [...s.cart, n], toast: has ? n + ' removed' : n + ' added to your visit', bump: s.bump + 1 });
+      this.t = setTimeout(() => this.setState({ toast: '' }), 2200);
+    };
+    return {
+      count: s.cart.length, toast: s.toast, bumpCls: s.bump % 2 ? 'bump' : '',
+      pop: P.map(([n, p, tint]) => { const on = s.cart.includes(n); return { n, p: '$' + p, tint, pic: pic(n), add: add(n), mark: on ? '✓' : '+', bg: on ? '#5A22CF' : '#F3EEFB', fg: on ? '#fff' : '#5A22CF', label: (on ? 'Remove ' : 'Add ') + n }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Shop — Menu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#F3EEFB}
+a{color:#5A22CF}a:hover{color:#3D1590}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font:inherit;font-weight:700;font-size:14px;border:0;cursor:pointer}
+.side{width:100%;min-height:48px;padding:0 16px;border-radius:14px;border:0;font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .2s,color .2s}
+.pc{background:#fff;border-radius:22px;padding:12px 12px 16px;display:flex;flex-direction:column;gap:10px}
+.st{width:40px;height:40px;border-radius:50%;border:0;font:inherit;font-size:18px;font-weight:700;cursor:pointer;background:#F3EEFB;color:#5A22CF}
+.bar{animation:br .35s cubic-bezier(.2,1.2,.4,1)}@keyframes br{from{transform:translate(-50%,40px);opacity:0}}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; color: #1B1530; background: #F3EEFB; min-height: 100vh; padding-bottom: 140px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px); display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<a href="Home.html" style="display: flex; align-items: center; gap: 10px; color: #1B1530; text-decoration: none; font-weight: 700"><span style="width: 44px; height: 44px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center" aria-hidden="true">←</span>Menu</a>
+<span style="font-weight: 800; font-size: 22px; letter-spacing: -.02em">mobile<span style="color: #5A22CF">glow</span></span>
+<a href="Gifts.html" class="btn" style="background: #fff; color: #5A22CF">Gift cards</a>
+</header>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<aside style="flex: 1 1 220px; background: #fff; border-radius: 22px; padding: 10px; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="8"><button class="side" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="background: {{c.bg}}; color: {{c.fg}}">{{c.label}}<span style="font-size: 13px; opacity: .7">{{c.n}}</span></button></sc-for>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h1 style="margin: 0; font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.03em">{{title}}</h1><span style="font-size: 14px; color: #6E6487">Prices per person</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="9">
+<div class="pc">
+<a href="Detail.html" style="aspect-ratio: 4 / 3; border-radius: 16px; background-color: {{p.tint}}; background-image: {{p.pic}}; background-size: cover; background-position: center; display: flex; align-items: flex-end; padding: 10px; box-sizing: border-box; text-decoration: none"><span style="background: rgba(255,255,255,.92); color: #3D1590; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700">{{p.cat}}</span></a>
+<a href="Detail.html" style="font-weight: 700; font-size: 16px; color: #1B1530; text-decoration: none">{{p.n}}</a>
+<span style="font-size: 13px; color: #6E6487; min-height: 34px">{{p.d}}</span>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-weight: 800; font-size: 18px; color: #5A22CF">{{p.p}}</span>
+<sc-if value="{{p.zero}}" hint-placeholder-val="{{true}}"><button class="btn" onClick="{{p.inc}}" style="background: #5A22CF; color: #fff; min-height: 40px; padding: 0 16px">+ Add</button></sc-if>
+<sc-if value="{{p.some}}" hint-placeholder-val="{{false}}"><span style="display: flex; align-items: center; gap: 8px"><button class="st" onClick="{{p.dec}}" aria-label="One fewer">–</button><span style="min-width: 18px; text-align: center; font-weight: 800" aria-live="polite">{{p.q}}</span><button class="st" onClick="{{p.inc}}" aria-label="One more">+</button></span></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</main>
+</div>
+</div>
+<sc-if value="{{has}}" hint-placeholder-val="{{false}}">
+<div class="bar" style="position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); width: min(640px, calc(100% - 32px)); background: #1B1530; color: #fff; border-radius: 999px; padding: 8px 8px 8px 24px; display: flex; align-items: center; gap: 12px; box-sizing: border-box; box-shadow: 0 16px 40px rgba(27,21,48,.3)">
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 13px; color: #C9B4F7">{{qty}} in your visit</span><strong style="font-size: 18px">{{total}}</strong></span>
+<a href="Cart.html" class="btn" style="background: #fff; color: #1B1530">Review visit →</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2500}}'>
+class Component extends DCLogic {
+  state = { cat: 'All', q: {} };
+  renderVals() {
+    const T = { Nails: '#E9DEFB', Hair: '#FDE3EC', Makeup: '#FFEBD8', Massage: '#DDF2E6', 'Brows & PMU': '#E2EAFD', Facials: '#F6E9FB', Bridal: '#FBEFD9' };
+    const S = [
+      ['Nails', 'Manicure', 70, 'Shape, cuticle care, polish'], ['Nails', 'Pedicure', 80, 'Soak, exfoliate, polish'], ['Nails', 'Mani + Pedi', 120, 'Save $30 together'],
+      ['Hair', 'Blowout', 90, 'Smooth, bouncy finish'], ['Hair', 'Haircut & blow', 110, 'Cut plus blowout'], ['Hair', 'Updo / bridal', 140, 'Event-ready styling'],
+      ['Makeup', 'Trial glam', 120, 'Test your look first'], ['Makeup', 'Special occasion', 130, 'Events and nights out'], ['Makeup', 'Bridal glam', 150, 'Long-wear bridal'],
+      ['Massage', 'Relaxing', 125, 'Unwind at home'], ['Massage', 'Deep tissue', 135, 'Firm, targeted'], ['Massage', 'Scalp', 20, 'Add to any service'],
+      ['Brows & PMU', 'Lash lift', 120, 'Lifted natural lashes'], ['Brows & PMU', 'Powder brows', 650, 'Soft brow tattoo'], ['Brows & PMU', 'Lip blush', 700, 'Lasting lip colour'],
+      ['Facials', 'Chemical peel', 140, 'Brighter texture'], ['Facials', 'Classic facial', 190, 'Cleanse, treat, hydrate'], ['Facials', 'Microneedling', 350, 'Collagen boost'],
+      ['Bridal', 'Styling trial', 115, 'Hair trial'], ['Bridal', 'Styling + glam package', 250, 'Day-of hair + makeup']
+    ];
+    const IMG = { 'Manicure': 'nails', 'Pedicure': 'nails', 'Mani + Pedi': 'nails', 'Blowout': 'blowout-robe', 'Haircut & blow': 'hair-waves', 'Updo / bridal': 'hair-and-makeup-duo', 'Trial glam': 'makeup-at-home', 'Special occasion': 'glam-lashes', 'Special occasion makeup': 'glam-lashes', 'Bridal glam': 'bride-soft-glam', 'Relaxing': 'massage', 'Relaxing massage': 'massage', 'Deep tissue': 'massage', 'Scalp': 'scalp-treatment', 'Lash lift': 'lash-treatment', 'Powder brows': 'brow-pmu-artist', 'Lip blush': 'lip-blush-closeup', 'Chemical peel': 'facial-cleanse', 'Classic facial': 'facial', 'Microneedling': 'skin-device', 'Styling trial': 'bridal-party-styling', 'Styling + glam package': 'bridal-red' };
+    const pic = n => IMG[n] ? "url('../../assets/photos/" + IMG[n] + ".jpg')" : 'none';
+    const s = this.state;
+    const setQ = (n, d) => () => { const v = Math.max(0, Math.min(10, (s.q[n] || 0) + d)); this.setState({ q: { ...s.q, [n]: v } }); };
+    const C = ['All', 'Nails', 'Hair', 'Makeup', 'Massage', 'Brows & PMU', 'Facials', 'Bridal'];
+    const items = S.filter(x => s.cat === 'All' || x[0] === s.cat).map(([cat, n, p, d]) => { const q = s.q[n] || 0; return { cat, n, d, p: '$' + p, tint: T[cat], pic: pic(n), q, zero: q === 0, some: q > 0, inc: setQ(n, 1), dec: setQ(n, -1) }; });
+    const qty = Object.values(s.q).reduce((a, b) => a + b, 0);
+    const total = S.reduce((t, x) => t + (s.q[x[1]] || 0) * x[2], 0);
+    return {
+      cats: C.map(c => ({ label: c, n: c === 'All' ? S.length : S.filter(x => x[0] === c).length, on: c === s.cat, bg: c === s.cat ? '#5A22CF' : 'transparent', fg: c === s.cat ? '#fff' : '#1B1530', pick: () => this.setState({ cat: c }) })),
+      title: s.cat === 'All' ? 'All services' : s.cat, items, has: qty > 0, qty: qty + (qty === 1 ? ' service' : ' services'), total: '$' + total.toLocaleString('en-CA')
+    };
+  }
+}
+</script>
+</body>
+</html>

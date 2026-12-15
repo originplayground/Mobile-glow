@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Squad — Get a quote</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,500;1,9..144,700;1,9..144,900&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#2B1A14}
+a{color:#F6B9A0}a:hover{color:#FBF3EC}
+.d{font-family:'Fraunces',serif;font-style:italic;font-weight:700;letter-spacing:-.02em;line-height:.95}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 30px;border-radius:999px;text-decoration:none;font:inherit;font-weight:700;font-size:16px;border:0;cursor:pointer;transition:transform .2s cubic-bezier(.2,1.4,.4,1)}
+.btn:hover{transform:scale(1.03)}
+.chip{min-height:46px;padding:0 18px;border-radius:999px;font:inherit;font-weight:500;font-size:15px;cursor:pointer;border:1.5px solid #6B4A3C;transition:background .15s,color .15s}
+.f{width:100%;box-sizing:border-box;min-height:54px;padding:12px 18px;border-radius:16px;border:1.5px solid #6B4A3C;background:#3A2419;color:#FBF3EC;font:inherit;font-size:16px}
+.f:focus{outline:2px solid #F6B9A0;border-color:#F6B9A0}
+.lb{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:700;color:#E5D3C6}
+.conf{animation:cf .8s cubic-bezier(.2,1.4,.4,1)}@keyframes cf{from{transform:scale(.6) rotate(-8deg);opacity:0}}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; color: #FBF3EC; background: #2B1A14; min-height: 100vh">
+<nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px clamp(20px, 4vw, 56px)">
+<a href="Home.html" class="d" style="font-size: 26px; color: #FBF3EC; text-decoration: none">mobile glow<span style="color: #F6B9A0">.</span></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500"><a href="Builder.html" style="color: #FBF3EC; text-decoration: none">Group builder</a><a href="Bridal.html" style="color: #FBF3EC; text-decoration: none">Bridal party</a><a href="Corporate.html" style="color: #FBF3EC; text-decoration: none">Offices</a></div>
+</nav>
+<main style="max-width: 1000px; margin: 0 auto; padding: 32px clamp(20px, 4vw, 56px) 96px; display: flex; flex-direction: column; gap: 32px">
+<sc-if value="{{form}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px"><h1 class="d" style="margin: 0; font-size: clamp(52px, 8vw, 104px)">Let's glow <span style="color: #F6B9A0">together.</span></h1><p style="margin: 0; font-size: 18px; color: #E5D3C6">One form, one quote within 24 hours (Mon–Sat). Group rates applied where they fit.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 14px; font-weight: 700; color: #E5D3C6">Occasion</span><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{occ}}" as="o" hint-placeholder-count="6"><button class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="background: {{o.bg}}; color: {{o.fg}}">{{o.n}}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 14px; font-weight: 700; color: #E5D3C6">Services wanted (pick any)</span><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{svc}}" as="o" hint-placeholder-count="7"><button class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="background: {{o.bg}}; color: {{o.fg}}">{{o.n}}</button></sc-for></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<label class="lb">Date (48 h+ away)<input class="f" type="date" min="{{minDate}}" value="{{date}}" onChange="{{setDate}}"></label>
+<label class="lb">How many people<input class="f" type="number" min="2" max="100" value="{{ppl}}" onChange="{{setPpl}}"></label>
+<label class="lb">Where<select class="f" value="{{venue}}" onChange="{{setVenue}}"><option>Home</option><option>Office</option><option>Hotel</option><option>Venue</option></select></label>
+<label class="lb">Area<input class="f" value="{{area}}" onChange="{{setArea}}" placeholder="e.g. Yorkville, Vaughan"></label>
+<label class="lb">Your name<input class="f" value="{{name}}" onChange="{{setName}}" autocomplete="name"></label>
+<label class="lb">Email<input class="f" type="email" value="{{email}}" onChange="{{setEmail}}" autocomplete="email"></label>
+</div>
+<label class="lb">Anything else? Timing, inspiration, who wants what<textarea class="f" rows="4" value="{{notes}}" onChange="{{setNotes}}" style="resize: vertical"></textarea></label>
+<sc-if value="{{err}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 0; color: #FFB4A2; font-weight: 700">{{err}}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center"><button class="btn" onClick="{{send}}" style="background: #F6B9A0; color: #2B1A14">Send quote request →</button><span style="font-size: 14px; color: #C9A898">Or email <a href="mailto:info@mobileglow.ca">info@mobileglow.ca</a> · DM <a href="https://www.instagram.com/mobileglow.to/">@mobileglow.to</a></span></div>
+</div>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start; padding-top: 40px">
+<span class="conf d" style="font-size: clamp(72px, 12vw, 160px); color: #F6B9A0">Squad's in.</span>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #E5D3C6; max-width: 640px">Thanks {{name}} — your request for {{ppl}} people ({{occTxt}}) on {{date}} is with us. Your quote lands at {{email}} within 24 hours, Monday to Saturday.</p>
+<span style="padding: 10px 16px; border-radius: 999px; background: #3A2419; font-size: 14px">Reference {{ref}}</span>
+<a href="Home.html" class="btn" style="border: 1.5px solid #6B4A3C; color: #FBF3EC">Back home</a>
+</div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1350}}'>
+class Component extends DCLogic {
+  state = { occ: 'Bridal party', svc: ['Hair', 'Makeup'], date: '', ppl: '6', venue: 'Home', area: '', name: '', email: '', notes: '', err: '', sent: false, ref: '' };
+  renderVals() {
+    const s = this.state, pad = n => String(n).padStart(2, '0');
+    const d = new Date(Date.now() + 48 * 3600e3), minDate = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    const set = k => e => this.setState({ [k]: e.target.value, err: '' });
+    const on = v => ({ bg: v ? '#F6B9A0' : 'transparent', fg: v ? '#2B1A14' : '#FBF3EC' });
+    return {
+      form: !s.sent, sent: s.sent, minDate, err: s.err, ref: s.ref,
+      occ: ['Bridal party', 'Birthday', "Girls' night", 'Baby shower', 'Office / team', 'Photoshoot'].map(n => ({ n, on: s.occ === n, ...on(s.occ === n), pick: () => this.setState({ occ: n }) })),
+      svc: ['Nails', 'Hair', 'Makeup', 'Massage', 'Brows & lashes', 'Facials', 'Not sure yet'].map(n => { const v = s.svc.includes(n); return { n, on: v, ...on(v), pick: () => this.setState({ svc: v ? s.svc.filter(x => x !== n) : [...s.svc, n], err: '' }) }; }),
+      date: s.date, ppl: s.ppl, venue: s.venue, area: s.area, name: s.name, email: s.email, notes: s.notes,
+      setDate: set('date'), setPpl: set('ppl'), setVenue: set('venue'), setArea: set('area'), setName: set('name'), setEmail: set('email'), setNotes: set('notes'),
+      occTxt: s.occ.toLowerCase(),
+      send: () => {
+        const e = !s.svc.length ? 'Pick at least one service (or "Not sure yet").' : (!s.date || s.date < minDate) ? 'Pick a date at least 48 hours away.' : !(Number(s.ppl) >= 2) ? 'Groups start at 2 people.' : !s.name.trim() ? 'Add your name.' : !/^\S+@\S+\.\S+$/.test(s.email) ? 'Add a valid email for your quote.' : '';
+        if (e) return this.setState({ err: e });
+        this.setState({ sent: true, ref: 'MG-' + Math.random().toString(36).slice(2, 7).toUpperCase() });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
