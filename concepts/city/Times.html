@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Glow Lines — Times board</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
 <script src="../../runtime/dc-runtime.js" defer></script>
@@ -22,6 +23,7 @@ a{color:#111}a:hover{color:#1F8A4C}
 .sl:not([disabled]):hover{transform:translateY(-2px)}
 .sl[disabled]{cursor:not-allowed}
 .flip{animation:fl .5s cubic-bezier(.2,.8,.2,1)}@keyframes fl{from{transform:rotateX(90deg);opacity:0}}
+@media (max-width:640px){.row{grid-template-columns:64px repeat(3,minmax(0,1fr));gap:6px}.sl{font-size:11px;letter-spacing:0;min-height:48px;padding:0 2px}.row strong{font-size:15px!important}.row.hd{font-size:10px!important;letter-spacing:.02em!important}}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #111;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 </style>
 </helmet>
@@ -36,8 +38,8 @@ a{color:#111}a:hover{color:#1F8A4C}
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{lines}}" as="l" hint-placeholder-count="4"><button class="chip" onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="background: {{l.bg}}; color: {{l.fg}}"><span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: {{l.col}}; margin-right: 6px"></span>{{l.n}}</button></sc-for></div>
 </div>
 <div style="background: #111; color: #F5C84B; border-radius: 18px; padding: clamp(16px, 3vw, 28px); overflow-x: auto">
-<div style="min-width: 560px">
-<div class="row" style="border-top: 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #9A9A9A"><span>Day</span><span>Morning</span><span>Afternoon</span><span>Evening</span></div>
+<div class="board">
+<div class="row hd" style="border-top: 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #9A9A9A"><span>Day</span><span>Morning</span><span>Afternoon</span><span>Evening</span></div>
 <sc-for list="{{days}}" as="d" hint-placeholder-count="10">
 <div class="row"><span style="display: flex; flex-direction: column"><strong style="font-size: 18px; color: #FBF8F3">{{d.dow}}</strong><span style="font-size: 13px; color: #9A9A9A">{{d.date}}</span></span>
 <sc-for list="{{d.slots}}" as="s" hint-placeholder-count="3"><button class="sl" disabled="{{s.full}}" onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="background: {{s.bg}}; color: {{s.fg}}; border: 2px solid {{s.bd}}">{{s.t}}</button></sc-for>

@@ -13,6 +13,17 @@ A showcase of six website directions for [mobileglow.ca](https://mobileglow.ca),
 | 05 Glow Squad | Bold espresso and blush | Group and event bookings | Home, Group builder, Bridal party, Offices, Quote |
 | 06 Glow Lines | Toronto transit-map style | Local search and same-week bookings | Home, Coverage, Times, Price board, Book |
 
+### Batch 2 — made for her, built for her phone
+
+| Concept | What it speaks to | Screens |
+|---|---|---|
+| 07 Her Hour | Permission to rest: a permission slip, a rest menu sorted by feeling, gifts for the women who never stop | Home, Rest menu, Your hour, Gift, About |
+| 08 Main Character | Her big moments: stories, a countdown plan that works backwards from the date, a lookbook | Stories, Moments, Countdown, Lookbook, Book |
+| 09 At Ease | Comfort and trust: a visit walkthrough, a comfort card (quiet or chatty, scent-free, hair texture, access) attached to bookings | Home, Your visit, Comfort, Services, Book |
+| 10 Glow Circle | Her people: everyone picks their own services, choose who pays, chip in for a gift, circle perks | Home, Circle, Chip in, Perks, Book |
+
+Batch 2 concepts are single-page web apps (`concepts/<id>/app.html`, screens in the URL hash) designed at iPhone size first: sticky header, bottom tab bar, bottom sheets, safe-area aware, no side-scrolling, and they keep what she picked between screens. On desktop they show as a centred phone-width app.
+
 Every page works: calculators, the quiz, carts, booking forms and checks. Prices and policies come from the live site. Photos come from @mobileglow.to and the current site.
 
 ## How the picks work
@@ -47,7 +58,10 @@ assets/app.js         app logic: routing, picks, share links, brief
 assets/app.css        app styles
 assets/concepts.js    concept data: pages, palettes, features, page types
 assets/photos/        photos from Instagram and the site
-concepts/<id>/*.html  the 30 concept pages
+concepts/<id>/*.html  the 30 batch-1 pages
+concepts/<id>/app.html  the 4 batch-2 phone-first apps (hour, moment, ease, circle)
+concepts/shared/      shared menu data, helpers and app shell for batch 2
+assets/thumbs/        screenshot thumbnails used on the home page
 runtime/dc-runtime.js tiny renderer that runs the concept pages (templates, state, events)
 ```
 
@@ -57,4 +71,4 @@ Each page has its markup inside `<x-dc>…</x-dc>`, using `{{holes}}`, `<sc-for 
 
 ## Placeholders still to fill
 
-Real reviews, service durations, deposit and cancellation terms, membership terms and group rates are marked `[in brackets]`. Memberships, group discounts and bundles are suggestions built from the real menu prices. The Glow Lines times board uses sample data until it's connected to a real calendar.
+Batch 1 pages were checked at 320, 375, 390 and 430 px wide with no side-scrolling. Real reviews, service durations, deposit and cancellation terms, membership terms and group rates are marked `[in brackets]`. Memberships, group discounts and bundles are suggestions built from the real menu prices. The Glow Lines times board uses sample data until it's connected to a real calendar.

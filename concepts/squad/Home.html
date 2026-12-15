@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Glow Squad — Home</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
 <script src="../../runtime/dc-runtime.js" defer></script>
@@ -21,9 +22,11 @@ a{color:#F6B9A0}a:hover{color:#FBF3EC}
 .occ{border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:12px;text-decoration:none;min-height:220px;transition:transform .35s cubic-bezier(.2,1.2,.4,1)}
 .occ:hover{transform:rotate(-1.5deg) translateY(-6px)}
 .stk{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;animation:sp 14s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:640px){.stk{right:4px!important;top:-36px!important;width:84px!important;height:84px!important;font-size:12px!important}}
 .tick{display:flex;gap:40px;white-space:nowrap;animation:tk 26s linear infinite}@keyframes tk{to{transform:translateX(-50%)}}
 input[type=range]{width:100%;accent-color:#F6B9A0;height:44px}
-@media (prefers-reduced-motion:reduce){.stk,.tick{animation:none}}
+@media (prefers-reduced-motion:reduce){.stk,@media (max-width:640px){.stk{right:4px!important;top:-36px!important;width:84px!important;height:84px!important;font-size:12px!important}}
+.tick{animation:none}}
 </style>
 </helmet>
 <div style="font-family: 'DM Sans', sans-serif; color: #FBF3EC; background: #2B1A14">

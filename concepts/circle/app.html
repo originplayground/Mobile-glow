@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFF6EA">
+<title>Glow Circle — Mobile Glow</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="../shared/shell.css">
+<style>
+:root { --bg: #FFF6EA; --card: #FFFFFF; --ink: #2B1A12; --muted: #7A6155; --line: #F0DDC9; --accent: #D4583A; --accent-ink: #FFFFFF; --chip: #FBE7D2; --butter: #F6C85F; --rose: #F2A7A0; --display: 'Gloock', Georgia, serif; --sans: 'Figtree', system-ui, sans-serif; --radius: 24px; --tab-on: #D4583A; }
+body { background: radial-gradient(circle at 80% 10%, #FCE3C2, #F3C9A8 75%); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.collage { position: relative; height: 330px; margin-top: 10px; }
+.collage img { position: absolute; width: 58%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 22px; border: 5px solid #fff; box-shadow: 0 18px 36px rgba(90, 40, 20, .18); animation: drop .8s var(--spring) both; }
+.collage img:nth-child(1) { left: 0; top: 24px; transform: rotate(-7deg); }
+.collage img:nth-child(2) { right: 0; top: 0; transform: rotate(6deg); animation-delay: .1s; }
+.collage img:nth-child(3) { left: 24%; top: 92px; width: 52%; transform: rotate(-1deg); z-index: 2; animation-delay: .2s; }
+@keyframes drop { from { opacity: 0; translate: 0 -30px; } }
+.sticker { position: absolute; z-index: 3; right: 6px; bottom: 6px; width: 104px; height: 104px; border-radius: 50%; background: var(--butter); color: var(--ink); display: grid; place-items: center; text-align: center; font-family: var(--display); font-size: 17px; line-height: 1.05; transform: rotate(10deg); box-shadow: 0 10px 20px rgba(90, 60, 10, .2); animation: wobble 4s ease-in-out infinite; }
+@keyframes wobble { 50% { transform: rotate(-4deg) scale(1.04); } }
+.avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 17px; color: var(--ink); flex: none; box-shadow: 0 0 0 3px #fff; }
+.pcard { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 10px; animation: screenIn .45s var(--ease) both; }
+.pname { flex: 1; min-width: 0; border: 0; border-bottom: 1.5px dashed transparent; background: transparent; font: 700 18px var(--sans); color: var(--ink); padding: 4px 0; }
+.pname:focus { outline: none; border-bottom-color: var(--accent); }
+.mini { display: inline-flex; align-items: center; padding: 6px 11px; border-radius: 999px; background: var(--chip); font-size: 13px; font-weight: 600; }
+.stepn { width: 40px; height: 40px; border-radius: 14px; background: var(--butter); display: grid; place-items: center; font-family: var(--display); font-size: 20px; flex: none; }
+.bar-track { height: 14px; border-radius: 999px; background: var(--chip); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--butter)); transition: width .7s var(--spring); }
+.confetti i { position: absolute; width: 8px; height: 12px; border-radius: 2px; top: -10px; animation: fall 1.6s ease-in forwards; }
+@keyframes fall { to { transform: translateY(240px) rotate(540deg); opacity: 0; } }
+.orbit { position: relative; width: 220px; height: 220px; margin: 0 auto; }
+.orbit .dot { position: absolute; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; border: 3px solid #fff; transition: transform .5s var(--spring), opacity .4s; }
+.perk { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; padding: 14px; border-radius: 20px; border: 1.5px solid var(--line); background: var(--card); transition: opacity .3s, border-color .3s; }
+.perk.locked { opacity: .5; }
+.perk.on { border-color: var(--accent); }
+.perk i { width: 44px; height: 44px; border-radius: 14px; background: var(--chip); display: grid; place-items: center; font-style: normal; font-family: var(--display); font-size: 18px; }
+.perk.on i { background: var(--accent); color: #fff; }
+input[type=range] { width: 100%; accent-color: var(--accent); height: 44px; }
+.svc-chip { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 14px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--card); font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.svc-chip[aria-pressed="true"] { border-color: var(--accent); background: #FFF1EA; }
+.done-blob { width: 120px; height: 120px; border-radius: 42% 58% 55% 45% / 50% 45% 55% 50%; background: var(--butter); display: grid; place-items: center; animation: morph 6s ease-in-out infinite, pop .7s var(--spring) both; }
+@keyframes morph { 50% { border-radius: 58% 42% 45% 55% / 45% 55% 45% 55%; } }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+</style>
+<script src="../shared/menu.js"></script>
+<script src="../../runtime/dc-runtime.js" defer></script>
+<style>x-dc:not([data-ready]){visibility:hidden}</style>
+</head>
+<body>
+<x-dc><template>
+<div class="app">
+<header class="bar glass">
+<a href="#home" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px"><span style="display: flex"><span class="avatar" style="width: 26px; height: 26px; background: var(--accent); box-shadow: 0 0 0 2px var(--bg)"></span><span class="avatar" style="width: 26px; height: 26px; background: var(--butter); margin-left: -10px; box-shadow: 0 0 0 2px var(--bg)"></span><span class="avatar" style="width: 26px; height: 26px; background: var(--rose); margin-left: -10px; box-shadow: 0 0 0 2px var(--bg)"></span></span><span class="display" style="font-size: 22px">Glow Circle</span></a>
+<a href="#plan" class="icon" aria-label="Your circle, {{people}} people" style="background: var(--chip)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 15c3 0 6 1.8 6 5"/></svg><span class="{{countCls}}">{{people}}</span></a>
+</header>
+
+<main class="screen" data-key="{{screen}}">
+
+<sc-if value="{{isHome}}">
+<div class="collage" aria-hidden="true"><img src="../../assets/photos/group-toronto-skyline.jpg" alt=""><img src="../../assets/photos/bridal-party-styling.jpg" alt=""><img src="../../assets/photos/hair-and-makeup-duo.jpg" alt=""><span class="sticker">better<br>together</span></div>
+<section class="rise d1" style="margin-top: 22px"><h1 class="display" style="font-size: clamp(42px, 12.5vw, 54px); line-height: .98">Glow is better <span style="color: var(--accent)">together.</span></h1>
+<p class="muted" style="margin-top: 12px; font-size: 17px">Your sister, your mom, your girls. Everyone picks what they want, and we come to one place — Toronto and the GTA.</p>
+<a href="#plan" class="btn" style="margin-top: 18px">Start a circle</a></section>
+<section class="sec rise d2"><h2 class="display" style="font-size: 28px">What are we celebrating?</h2>
+<div class="chips"><sc-for list="{{occasions}}" as="o" hint-placeholder-count="7"><button class="chip" onClick="{{o.go}}" aria-pressed="{{o.on}}">{{o.name}}</button></sc-for></div></section>
+<section class="sec"><h2 class="display" style="font-size: 28px">How circles work</h2>
+<div class="card" style="padding: 6px 16px">
+<div style="display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line)"><span class="stepn">1</span><span><b>Start a circle</b><span class="muted" style="display: block; font-size: 14px">Name the occasion and add your people.</span></span></div>
+<div style="display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line)"><span class="stepn">2</span><span><b>Everyone picks</b><span class="muted" style="display: block; font-size: 14px">Nails for her, a blowout for you, a massage for Mom.</span></span></div>
+<div style="display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line)"><span class="stepn">3</span><span><b>Decide who pays</b><span class="muted" style="display: block; font-size: 14px">Each your own, split evenly, or one of you treats.</span></span></div>
+<div style="display: flex; gap: 14px; align-items: center; padding: 14px 0"><span class="stepn">4</span><span><b>One visit, one place</b><span class="muted" style="display: block; font-size: 14px">Group rates often start at two people.</span></span></div>
+</div></section>
+<section class="sec"><a href="#gift" class="card" style="text-decoration: none; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 14px; align-items: center; background: #FFF0D2; border-color: #F7DDA2">
+<span><span class="eyebrow" style="color: #A1600B">Chip in</span><b class="display" style="display: block; font-size: 24px; font-weight: 400; margin-top: 4px">Pool a gift for her</b><span class="muted" style="font-size: 14px">For the bride, the new mom, the birthday girl.</span></span>
+<img src="../../assets/photos/bride-soft-glam.jpg" alt="" style="width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 4px solid #fff"></a></section>
+<section class="sec"><div class="card" style="padding: 20px"><p class="display" style="font-size: 21px; line-height: 1.35">“[A real group booking story — who came, what they had, how it felt.]”</p><p class="eyebrow" style="margin-top: 12px">[Name] · [Occasion]</p></div></section>
+</sc-if>
+
+<sc-if value="{{isPlan}}">
+<section class="rise"><p class="eyebrow">Your circle</p><h1 class="display" style="font-size: 40px; margin-top: 6px">{{planTitle}}</h1></section>
+<div class="chips rise d1" style="margin-top: 14px"><sc-for list="{{occasions}}" as="o" hint-placeholder-count="7"><button class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}">{{o.name}}</button></sc-for></div>
+<div class="stack" style="gap: 10px; margin-top: 18px">
+<sc-for list="{{circle}}" as="p" hint-placeholder-count="2">
+<div class="pcard" data-key="{{p.key}}">
+<div style="display: flex; align-items: center; gap: 12px">
+<span class="avatar" style="background: {{p.color}}">{{p.init}}</span>
+<input class="pname" value="{{p.name}}" onChange="{{p.rename}}" aria-label="Name" maxlength="24">
+<b style="white-space: nowrap">{{p.sub}}</b>
+<sc-if value="{{p.canRemove}}"><button class="icon" onClick="{{p.remove}}" aria-label="Remove {{p.name}}" style="background: transparent; width: 40px; height: 40px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{p.tags}}" as="t" hint-placeholder-count="2"><span class="mini">{{t}}</span></sc-for><sc-if value="{{p.empty}}"><span class="muted" style="font-size: 14px">Nothing picked yet</span></sc-if></div>
+<button class="btn soft" onClick="{{p.pick}}" style="min-height: 46px">{{p.pickTxt}}</button>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{canAdd}}"><div style="display: flex; gap: 8px; margin-top: 12px"><input class="input" placeholder="Add a friend's name" value="{{newName}}" onChange="{{setNewName}}" aria-label="Friend's name" maxlength="24"><button class="btn auto" onClick="{{addFriend}}" style="flex: none">Add</button></div></sc-if>
+<sc-if value="{{full}}"><p class="muted" style="margin-top: 12px; font-size: 14px">That's a big circle! For more than 12, describe your group in the booking notes.</p></sc-if>
+<section class="sec"><h2 class="display" style="font-size: 26px">Who pays?</h2>
+<div class="seg"><sc-for list="{{payModes}}" as="m" hint-placeholder-count="3"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}">{{m.name}}</button></sc-for></div>
+<div class="card" style="padding: 6px 16px">
+<sc-for list="{{payRows}}" as="r" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line)"><span style="display: flex; align-items: center; gap: 10px"><span class="avatar" style="width: 30px; height: 30px; font-size: 12px; background: {{r.color}}">{{r.init}}</span>{{r.name}}</span><b>{{r.amt}}</b></div></sc-for>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0"><span class="muted">Circle total</span><b class="display" style="font-size: 30px; font-weight: 400">{{groupTotal}}</b></div>
+</div>
+<p class="muted" style="font-size: 13px">Menu prices per person. Group rates often lower this — your exact quote comes by email.</p>
+</section>
+<div class="stack" style="gap: 10px; margin-top: 20px">
+<button class="btn soft" onClick="{{invite}}">Text the circle</button>
+<a href="#book" class="btn split">Book our day<span class="pill-in">{{groupTotal}}</span></a>
+</div>
+</sc-if>
+
+<sc-if value="{{isGift}}">
+<section class="rise"><p class="eyebrow">Chip in</p><h1 class="display" style="font-size: 40px; margin-top: 6px">Pool a gift <span style="color: var(--accent)">for her.</span></h1><p class="muted" style="margin-top: 8px">Pick the treat, add who's in, and watch it fill up.</p></section>
+<label class="field rise d1" style="margin-top: 18px">Who's it for?<input class="input" value="{{g.for}}" onChange="{{setGFor}}" placeholder="e.g. Hana, the bride-to-be"></label>
+<div class="field" style="margin-top: 16px"><span>The gift</span><div class="stack" style="gap: 8px"><sc-for list="{{goals}}" as="o" hint-placeholder-count="4"><button class="svc-chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}"><span>{{o.name}}</span><b>{{o.price}}</b></button></sc-for></div></div>
+<div class="card" style="padding: 18px; margin-top: 16px; position: relative; overflow: hidden">
+<sc-if value="{{funded}}"><div class="confetti" aria-hidden="true" data-key="{{confettiKey}}"><sc-for list="{{confetti}}" as="c" hint-placeholder-count="12"><i style="left: {{c.x}}; background: {{c.col}}; animation-delay: {{c.d}}"></i></sc-for></div></sc-if>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><b class="display" style="font-size: 32px; font-weight: 400">{{raisedTxt}}</b><span class="muted">of {{goalTxt}}</span></div>
+<div class="bar-track" style="margin-top: 10px" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}"><div class="bar-fill" style="width: {{pctW}}"></div></div>
+<p style="margin-top: 10px; font-weight: 700; color: {{statusColor}}">{{statusTxt}}</p>
+<div style="margin-top: 8px"><sc-for list="{{chips}}" as="c" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line)"><span style="display: flex; align-items: center; gap: 10px"><span class="avatar" style="width: 30px; height: 30px; font-size: 12px; background: {{c.color}}">{{c.init}}</span>{{c.name}}</span><span style="display: flex; align-items: center; gap: 2px"><b>{{c.amt}}</b><button class="icon" onClick="{{c.remove}}" aria-label="Remove {{c.name}}" style="background: transparent; width: 40px; height: 40px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div></sc-for></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 6px; margin-top: 10px">
+<input class="input" placeholder="Name" value="{{g.cname}}" onChange="{{setCName}}" aria-label="Contributor name" maxlength="20">
+<input class="input" type="number" inputmode="numeric" min="5" placeholder="$" value="{{g.camt}}" onChange="{{setCAmt}}" aria-label="Amount">
+<button class="btn auto" onClick="{{addChip}}" style="padding: 0 16px">Add</button>
+</div>
+<sc-if value="{{gErr}}"><p class="error" role="alert" style="margin-top: 8px">{{gErr}}</p></sc-if>
+</div>
+<div class="stack" style="gap: 10px; margin-top: 16px">
+<button class="btn soft" onClick="{{shareGift}}">Ask the group to chip in</button>
+<sc-if value="{{funded}}"><label class="field">Your email, to receive the certificate<input class="input" type="email" inputmode="email" value="{{g.email}}" onChange="{{setGEmail}}"></label><button class="btn" onClick="{{requestGift}}">Request the gift certificate</button></sc-if>
+<sc-if value="{{giftRequested}}"><p class="rise" style="text-align: center; font-weight: 700; color: var(--accent)">Requested! We'll email {{g.email}} within 24 hours (Mon–Sat).</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isPerks}}">
+<section class="rise"><p class="eyebrow">Circle perks</p><h1 class="display" style="font-size: 40px; margin-top: 6px">The more, <span style="color: var(--accent)">the merrier.</span></h1></section>
+<div class="card rise d1" style="padding: 12px 14px; margin-top: 14px; background: #FFF0D2; border-color: #F7DDA2; font-size: 14px"><b>Suggested program.</b> These perks are ideas for Mobile Glow to set — not live offers yet.</div>
+<div class="orbit rise d2" style="margin-top: 22px" aria-hidden="true">
+<div style="position: absolute; inset: 40px; border-radius: 50%; border: 2px dashed var(--line); display: grid; place-items: center; text-align: center"><span><b class="display" style="font-size: 46px; font-weight: 400; display: block; line-height: 1">{{size}}</b><span class="muted" style="font-size: 13px">in your circle</span></span></div>
+<sc-for list="{{orbit}}" as="o" hint-placeholder-count="8"><span class="dot" style="left: {{o.x}}; top: {{o.y}}; background: {{o.color}}; opacity: {{o.op}}; transform: scale({{o.s}})">{{o.init}}</span></sc-for>
+</div>
+<label class="field" style="margin-top: 10px">Circle size: {{size}}<input type="range" min="2" max="8" value="{{size}}" onChange="{{setSize}}" aria-valuetext="{{size}} people"></label>
+<div class="stack" style="gap: 8px; margin-top: 12px"><sc-for list="{{perks}}" as="p" hint-placeholder-count="4"><div class="{{p.cls}}"><i aria-hidden="true">{{p.icon}}</i><span><b>{{p.title}}</b><span class="muted" style="display: block; font-size: 13px">{{p.d}}</span></span></div></sc-for></div>
+<section class="sec"><div class="card" style="padding: 20px"><p class="eyebrow">Bring someone new</p><p class="display" style="font-size: 24px; margin-top: 6px">She books her first visit, you both get [a thank-you].</p><p class="muted" style="font-size: 14px; margin-top: 6px">Suggested referral perk — amount to be set.</p></div></section>
+<a href="#plan" class="btn" style="margin-top: 18px">Start a circle of {{size}}</a>
+</sc-if>
+
+<sc-if value="{{isBook}}">
+<sc-if value="{{showSent}}">
+<section class="rise" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-top: 24px">
+<div class="done-blob"><span class="display" style="font-size: 40px">{{sent.count}}</span></div>
+<h1 class="display" style="font-size: 40px">Your circle <span style="color: var(--accent)">is in.</span></h1>
+<p class="muted">We'll email {{sent.email}} within 24 hours (Mon–Sat) with your group quote and exact time.</p>
+<div class="card" style="padding: 18px; width: 100%; text-align: left; display: flex; flex-direction: column; gap: 6px"><b>{{sent.title}}</b><span class="muted">{{sent.when}}</span><span class="muted">{{sent.where}}</span><b>{{sent.total}}</b></div>
+<button class="btn" onClick="{{shareSent}}">Tell the circle</button>
+<button class="btn soft" onClick="{{addCal}}">Hold the date</button>
+</section>
+</sc-if>
+<sc-if value="{{showForm}}">
+<section class="rise"><p class="eyebrow">Book our day</p><h1 class="display" style="font-size: 40px; margin-top: 6px">{{planTitle}}</h1></section>
+<a href="#plan" class="card rise d1" style="text-decoration: none; padding: 16px; margin-top: 14px; display: flex; align-items: center; gap: 12px">
+<span style="display: flex">{{dummy}}<sc-for list="{{circle}}" as="p" hint-placeholder-count="3"><span class="avatar" style="width: 34px; height: 34px; font-size: 13px; margin-right: -8px; background: {{p.color}}">{{p.init}}</span></sc-for></span>
+<span style="margin-left: 14px; flex: 1"><b>{{people}} people · {{svcCount}} services</b><span class="muted" style="display: block; font-size: 13px">Tap to edit the circle</span></span><b>{{groupTotal}}</b></a>
+<div class="stack" style="gap: 18px; margin-top: 18px">
+<div class="field"><span>Time of day</span><div class="seg"><sc-for list="{{times}}" as="t" hint-placeholder-count="4"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.name}}</button></sc-for></div></div>
+<label class="field">Day <span class="muted" style="font-weight: 400; font-size: 13px">At least 48 hours away</span><input class="input" type="date" min="{{minDate}}" value="{{f.date}}" onChange="{{setDate}}"></label>
+<div class="field"><span>Where are we meeting?</span><div class="seg"><sc-for list="{{places}}" as="p" hint-placeholder-count="4"><button onClick="{{p.pick}}" aria-pressed="{{p.on}}">{{p.name}}</button></sc-for></div></div>
+<label class="field">Neighbourhood or city<input class="input" value="{{f.area}}" onChange="{{setArea}}" placeholder="e.g. Liberty Village, Markham"></label>
+<label class="field">Organizer's name<input class="input" value="{{f.name}}" onChange="{{setName}}" autocomplete="name"></label>
+<label class="field">Organizer's email<input class="input" type="email" inputmode="email" value="{{f.email}}" onChange="{{setEmail}}" autocomplete="email"></label>
+<label class="field">Notes for the artists<textarea class="input" value="{{f.notes}}" onChange="{{setNotes}}" placeholder="Timing, outfits, who's arriving late…"></textarea></label>
+<sc-if value="{{err}}"><p class="error" role="alert">{{err}}</p></sc-if>
+<button class="btn split" onClick="{{send}}">Request our day<span class="pill-in">{{groupTotal}}</span></button>
+<p class="muted" style="font-size: 13px; text-align: center">Please have space and power outlets ready for everyone's services.</p>
+</div>
+</sc-if>
+</sc-if>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+<a class="tab" href="#home" aria-current="{{tab.home}}"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+<a class="tab" href="#plan" aria-current="{{tab.plan}}"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 15c3 0 6 1.8 6 5"/></svg>Circle</a>
+<a class="tab" href="#gift" aria-current="{{tab.gift}}"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M4 13h16M12 9c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg>Chip in</a>
+<a class="tab" href="#perks" aria-current="{{tab.perks}}"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.6L20 9l-4.5 3.8L17 19l-5-3.2L7 19l1.5-6.2L4 9l5.8-.4z"/></svg>Perks</a>
+<a class="tab" href="#book" aria-current="{{tab.book}}"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Book</a>
+</nav>
+
+<sc-if value="{{sheetOpen}}">
+<button class="scrim" onClick="{{closeSheet}}" aria-label="Close picker"></button>
+<div class="sheet" role="dialog" aria-modal="true" aria-label="Pick services for {{sp.name}}" data-key="{{sp.key}}">
+<div class="grabber"></div>
+<div style="display: flex; align-items: center; gap: 12px"><span class="avatar" style="background: {{sp.color}}">{{sp.init}}</span><span><span class="eyebrow">Picking for</span><b class="display" style="display: block; font-size: 26px; font-weight: 400">{{sp.name}}</b></span></div>
+<sc-for list="{{sp.groups}}" as="g" hint-placeholder-count="7">
+<p class="eyebrow" style="margin-top: 18px">{{g.name}}</p>
+<div class="stack" style="gap: 6px; margin-top: 8px"><sc-for list="{{g.items}}" as="s" hint-placeholder-count="3"><button class="svc-chip" onClick="{{s.toggle}}" aria-pressed="{{s.on}}"><span style="display: flex; align-items: center; gap: 10px"><span class="{{s.cls}}" aria-hidden="true">✓</span>{{s.name}}</span><b>{{s.price}}</b></button></sc-for></div>
+</sc-for>
+<button class="btn split" onClick="{{closeSheet}}" style="margin-top: 20px; position: sticky; bottom: 0">Done<span class="pill-in">{{sp.total}}</span></button>
+</div>
+</sc-if>
+<sc-if value="{{toast}}"><div class="toast" role="status" data-key="{{toastKey}}">{{toast}}</div></sc-if>
+</div>
+<p class="desk-note">Concept 10 · Glow Circle. Designed phone-first — open it on your phone for the real feel.</p>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  state = {
+    screen: this.readHash(), occasion: MG.load('gc-occ', 'Girls’ night'),
+    circle: MG.load('gc-circle', [{ id: 1, name: 'You', svcs: [] }]), next: MG.load('gc-next', 2), newName: '', pay: 'own', sheet: null,
+    g: { for: '', goal: 250, chips: [], cname: '', camt: '', email: '' }, gErr: '', giftRequested: false, confettiKey: 0,
+    size: 4, toast: '', toastKey: 0, bump: 0,
+    f: { time: '', date: '', place: 'Home', area: '', name: '', email: '', notes: '' }, err: '', sent: null
+  };
+  readHash() { var h = location.hash.replace('#', ''); return ['home', 'plan', 'gift', 'perks', 'book'].indexOf(h) >= 0 ? h : 'home'; }
+  componentDidMount() { this.onHash = () => { this.setState({ screen: this.readHash(), sheet: null }); window.scrollTo(0, 0); }; window.addEventListener('hashchange', this.onHash); }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); clearTimeout(this.tt); }
+  say(msg) { clearTimeout(this.tt); this.setState({ toast: msg, toastKey: this.state.toastKey + 1 }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2200); }
+  setCircle(c, extra) { MG.save('gc-circle', c); this.setState(Object.assign({ circle: c, bump: this.state.bump + 1 }, extra || {})); }
+  share(text) { MG.copy(text).then(r => this.say(r === 'shared' ? 'Shared' : r === 'copied' ? 'Message copied — paste it in your group chat' : r === 'cancelled' ? 'Not shared' : 'Copy failed — try again')); }
+  renderVals() {
+    var st = this.state, scr = st.screen, tabOf = (k) => scr === k ? 'page' : null;
+    var COLORS = ['#F6C85F', '#F2A7A0', '#A8D5BA', '#B9C7F2', '#F7B57A', '#D9B8F0', '#9FD8D6', '#F4D3A7'];
+    var OCC = ['Girls’ night', 'Birthday', 'Bridal shower', 'Bachelorette', 'Mother’s Day', 'Holiday party', 'Just because'];
+    var price = (ids) => ids.reduce((t, id) => t + MG.svc(id).price, 0);
+    var init = (n) => (String(n).trim()[0] || '?').toUpperCase();
+    var circle = st.circle;
+    var groupTotal = circle.reduce((t, p) => t + price(p.svcs), 0);
+    var svcCount = circle.reduce((t, p) => t + p.svcs.length, 0);
+    var pay = st.pay;
+    var payRows = circle.map((p, i) => {
+      var amt = pay === 'own' ? price(p.svcs) : pay === 'split' ? Math.round(groupTotal / circle.length) : (i === 0 ? groupTotal : 0);
+      return { name: p.name || 'Friend', init: init(p.name), color: COLORS[(p.id - 1) % COLORS.length], amt: MG.money(amt) };
+    });
+
+    // sheet
+    var sp = { key: '', name: '', init: '', color: '', groups: [], total: '' };
+    if (st.sheet) {
+      var who = circle.filter(p => p.id === st.sheet)[0];
+      if (who) {
+        sp = { key: 'p' + who.id, name: who.name || 'Friend', init: init(who.name), color: COLORS[(who.id - 1) % COLORS.length], total: MG.money(price(who.svcs)),
+          groups: MG.cats.filter(c => c.id !== 'bridal' || /Bridal|Bachelorette/.test(st.occasion)).map(c => ({ name: c.name, items: MG.services.filter(s => s.cat === c.id).map(s => { var on = who.svcs.indexOf(s.id) >= 0; return { name: s.name, price: MG.money(s.price), on: on, cls: on ? 'check on' : 'check', toggle: () => this.setCircle(circle.map(p => p.id === who.id ? Object.assign({}, p, { svcs: on ? p.svcs.filter(x => x !== s.id) : p.svcs.concat([s.id]) }) : p)) }; }) })) };
+      }
+    }
+
+    // gift
+    var g = st.g, GOALS = [['Bridal styling + glam', 250], ['Classic facial', 190], ['Mani + Pedi', 120], ['Relaxing massage', 125]];
+    var raised = g.chips.reduce((t, c) => t + c.amt, 0), pct = Math.min(100, Math.round(raised / g.goal * 100)), funded = raised >= g.goal;
+    var setG = (k) => (e) => this.setState({ g: Object.assign({}, g, { [k]: e.target.value }), gErr: '' });
+    var confetti = []; for (var i = 0; i < 18; i++) confetti.push({ x: (i * 37 % 100) + '%', col: COLORS[i % COLORS.length], d: (i % 6) * 0.08 + 's' });
+
+    // perks
+    var size = st.size;
+    var orbit = []; for (var k = 0; k < 8; k++) { var a = -Math.PI / 2 + k * Math.PI * 2 / 8; orbit.push({ x: (50 + 45 * Math.cos(a)) + '%', y: (50 + 45 * Math.sin(a)) + '%', color: COLORS[k], init: k === 0 ? 'You' : '', op: k < size ? 1 : .18, s: k < size ? 1 : .7 }); }
+    var PERKS = [[2, '👯', 'Two-person rate', 'Listed per person on the menu — already live.'], [3, '💅', 'Free hand massage for everyone', 'Suggested: a $10 add-on on the house.'], [5, '✨', 'Free scalp massage for everyone', 'Suggested: a $20 add-on on the house.'], [8, '👑', 'Organizer’s main service on us', 'Suggested: thank the one who planned it.']];
+
+    // booking
+    var f = st.f, setF = (k) => (e) => this.setState({ f: Object.assign({}, f, { [k]: e.target.value }), err: '' });
+    var minDate = MG.minDate();
+    var empties = circle.filter(p => !p.svcs.length);
+    var send = () => {
+      var e = empties.length ? (empties[0].name || 'Someone') + ' hasn’t picked anything yet.' : !f.time ? 'Choose a time of day.' : (!f.date || f.date < minDate) ? 'Pick a day at least 48 hours away.' : !f.area.trim() ? 'Where are you meeting?' : !f.name.trim() ? 'Add the organizer’s name.' : !MG.emailOk(f.email) ? 'Add an email for the quote.' : '';
+      if (e) return this.setState({ err: e });
+      this.setState({ sent: { count: circle.length, email: f.email.trim(), title: st.occasion + ' · ' + circle.length + ' people', when: MG.nice(f.date) + ' · ' + f.time.toLowerCase(), where: f.place + ' · ' + f.area.trim(), total: MG.money(groupTotal) + ' before group rates', date: f.date } });
+      window.scrollTo(0, 0);
+    };
+    var inviteText = 'Glow day! ' + st.occasion + ' with Mobile Glow — they come to us. Pick what you want: nails, blowouts, makeup, massage, facials. Who’s in? ✨';
+
+    return {
+      screen: scr, isHome: scr === 'home', isPlan: scr === 'plan', isGift: scr === 'gift', isPerks: scr === 'perks', isBook: scr === 'book',
+      tab: { home: tabOf('home'), plan: tabOf('plan'), gift: tabOf('gift'), perks: tabOf('perks'), book: tabOf('book') },
+      people: circle.length, countCls: st.bump % 2 ? 'count bump' : 'count', dummy: '',
+      occasions: OCC.map(o => ({ name: o, on: st.occasion === o, go: () => { MG.save('gc-occ', o); this.setState({ occasion: o }); location.hash = '#plan'; }, pick: () => { MG.save('gc-occ', o); this.setState({ occasion: o }); } })),
+      planTitle: st.occasion,
+      circle: circle.map((p, i) => ({ key: 'p' + p.id, name: p.name, init: init(p.name), color: COLORS[(p.id - 1) % COLORS.length], sub: p.svcs.length ? MG.money(price(p.svcs)) : '',
+        tags: p.svcs.map(id => MG.svc(id).name), empty: !p.svcs.length, canRemove: i > 0, pickTxt: p.svcs.length ? 'Change picks' : 'Pick services',
+        rename: (e) => this.setCircle(circle.map(x => x.id === p.id ? Object.assign({}, x, { name: e.target.value }) : x)),
+        remove: () => this.setCircle(circle.filter(x => x.id !== p.id)), pick: () => this.setState({ sheet: p.id }) })),
+      canAdd: circle.length < 12, full: circle.length >= 12, newName: st.newName, setNewName: (e) => this.setState({ newName: e.target.value }),
+      addFriend: () => { var n = st.newName.trim(); if (!n) return this.say('Type a name first'); MG.save('gc-next', st.next + 1); this.setCircle(circle.concat([{ id: st.next, name: n, svcs: [] }]), { newName: '', next: st.next + 1 }); this.say(n + ' joined the circle'); },
+      payModes: [['own', 'Each their own'], ['split', 'Split evenly'], ['treat', 'I’m treating']].map(m => ({ name: m[1], on: pay === m[0], pick: () => this.setState({ pay: m[0] }) })),
+      payRows: payRows, groupTotal: MG.money(groupTotal), svcCount: svcCount,
+      invite: () => this.share(inviteText),
+      sheetOpen: !!st.sheet, sp: sp, closeSheet: () => this.setState({ sheet: null }),
+      g: g, setGFor: setG('for'), setCName: setG('cname'), setCAmt: setG('camt'), setGEmail: setG('email'), gErr: st.gErr,
+      goals: GOALS.map(o => ({ name: o[0], price: MG.money(o[1]), on: g.goal === o[1], pick: () => this.setState({ g: Object.assign({}, g, { goal: o[1] }), giftRequested: false }) })),
+      raisedTxt: MG.money(raised), goalTxt: MG.money(g.goal), pct: pct, pctW: pct + '%', funded: funded, confetti: confetti, confettiKey: 'c' + st.confettiKey,
+      statusTxt: funded ? (raised > g.goal ? 'Fully funded, with ' + MG.money(raised - g.goal) + ' extra for add-ons!' : 'Fully funded!') : g.chips.length ? MG.money(g.goal - raised) + ' to go' : 'Add the first contribution below.',
+      statusColor: funded ? '#2F7A55' : 'var(--muted)',
+      chips: g.chips.map((c, i) => ({ name: c.name, init: init(c.name), color: COLORS[i % COLORS.length], amt: MG.money(c.amt), remove: () => this.setState({ g: Object.assign({}, g, { chips: g.chips.filter((x, j) => j !== i) }) }) })),
+      addChip: () => {
+        var n = g.cname.trim(), a = Math.round(Number(g.camt));
+        if (!n) return this.setState({ gErr: 'Add a name.' });
+        if (!(a >= 5)) return this.setState({ gErr: 'Contributions start at $5.' });
+        var wasFunded = funded, chips = g.chips.concat([{ name: n, amt: a }]), nowFunded = chips.reduce((t, c) => t + c.amt, 0) >= g.goal;
+        this.setState({ g: Object.assign({}, g, { chips: chips, cname: '', camt: '' }), gErr: '', confettiKey: !wasFunded && nowFunded ? st.confettiKey + 1 : st.confettiKey });
+      },
+      shareGift: () => this.share('Let’s chip in for ' + (g.for.trim() || 'her') + ' — a ' + (GOALS.filter(o => o[1] === g.goal)[0] || ['treat'])[0].toLowerCase() + ' from Mobile Glow (' + MG.money(g.goal) + '). ' + (funded ? 'We did it!' : MG.money(g.goal - raised) + ' to go.') + ' Who’s in?'),
+      requestGift: () => { if (!MG.emailOk(g.email)) return this.setState({ gErr: 'Add your email to receive the certificate.' }); this.setState({ giftRequested: true, gErr: '' }); },
+      giftRequested: st.giftRequested,
+      size: size, setSize: (e) => this.setState({ size: Number(e.target.value) }), orbit: orbit,
+      perks: PERKS.map(p => ({ icon: p[0] + '+', title: p[2], d: p[3], cls: size >= p[0] ? 'perk on' : 'perk locked' })),
+      showSent: !!st.sent, showForm: !st.sent, sent: st.sent || {},
+      shareSent: () => this.share('We’re booked in (pending confirmation)! ' + st.sent.title + ', ' + st.sent.when + '. Mobile Glow is coming to us ✨'),
+      addCal: () => MG.ics('Mobile Glow — ' + st.sent.title + ' (requested)', st.sent.date, 'Group glow day, pending confirmation.'),
+      f: f, minDate: minDate, err: st.err, send: send, setDate: setF('date'), setArea: setF('area'), setName: setF('name'), setEmail: setF('email'), setNotes: setF('notes'),
+      times: ['Morning', 'Afternoon', 'Evening', 'Flexible'].map(t => ({ name: t, on: f.time === t, pick: () => this.setState({ f: Object.assign({}, f, { time: t }), err: '' }) })),
+      places: ['Home', 'Hotel', 'Venue', 'Office'].map(p => ({ name: p, on: f.place === p, pick: () => this.setState({ f: Object.assign({}, f, { place: p }) }) })),
+      toast: st.toast, toastKey: 't' + st.toastKey
+    };
+  }
+}
+</script>
+</body>
+</html>

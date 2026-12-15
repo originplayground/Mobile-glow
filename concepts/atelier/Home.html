@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Atelier — Home</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
 <script src="../../runtime/dc-runtime.js" defer></script>
@@ -22,7 +23,7 @@ a{color:#16110E}a:hover{color:#8C6A52}
 .row:hover{padding-left:12px;color:#16110E}.row:hover .ar{background:#16110E;color:#EDE6DD}
 .tick{display:flex;gap:48px;white-space:nowrap;animation:tk 28s linear infinite}@keyframes tk{to{transform:translateX(-50%)}}
 .faq{width:100%;background:none;border:0;border-top:1px solid #CDBDAD;padding:22px 0;display:flex;justify-content:space-between;gap:16px;font:inherit;font-size:19px;font-weight:600;text-align:left;cursor:pointer;color:#16110E;min-height:64px}
-@media (max-width:760px){.vt{writing-mode:horizontal-tb;transform:none}.row{grid-template-columns:40px minmax(0,1fr) 44px}.row .pr{display:none}}
+@media (max-width:760px){.vt{writing-mode:horizontal-tb;transform:none;font-size:clamp(40px,12.5vw,64px)!important}.hero-l{flex-direction:column}header{min-height:0!important}.row{grid-template-columns:40px minmax(0,1fr) 44px}.row .pr{display:none}}
 @media (prefers-reduced-motion:reduce){.tick{animation:none}}
 </style>
 </helmet>
@@ -37,7 +38,7 @@ a{color:#16110E}a:hover{color:#8C6A52}
 </div>
 </nav>
 <header style="display: flex; flex-wrap: wrap; min-height: 760px">
-<div style="flex: 1 1 420px; display: flex; gap: 32px; padding: clamp(28px, 4vw, 56px); box-sizing: border-box; position: relative; background: repeating-linear-gradient(90deg, #E6DCD0 0 22px, #EDE6DD 22px 44px)">
+<div class="hero-l" style="flex: 1 1 420px; display: flex; gap: 32px; padding: clamp(28px, 4vw, 56px); box-sizing: border-box; position: relative; background: repeating-linear-gradient(90deg, #E6DCD0 0 22px, #EDE6DD 22px 44px)">
 <h1 class="x vt" style="margin: 0; font-size: clamp(64px, 9vw, 132px)">Glow, delivered.</h1>
 <div style="display: flex; flex-direction: column; justify-content: flex-end; gap: 28px; max-width: 360px">
 <p style="margin: 0; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #6E5242">Mobile beauty &amp; spa · Toronto + GTA</p>

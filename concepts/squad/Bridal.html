@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Glow Squad — Bridal party</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
 <script src="../../runtime/dc-runtime.js" defer></script>
@@ -40,7 +41,7 @@ a{color:#F6B9A0}a:hover{color:#FBF3EC}
 <div style="display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 17px">The bride</strong><span style="font-size: 15px; color: #E5D3C6">Styling + glam package · $250 <span style="color: #A88A7A">(separately $290)</span></span>
 <label style="display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; font-size: 15px"><input type="checkbox" checked="{{lashes}}" onChange="{{toggleLashes}}" style="width: 22px; height: 22px; accent-color: #F6B9A0"> False lashes +$25</label></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><strong style="font-size: 17px">The party</strong>
-<div style="display: flex; align-items: center; gap: 16px"><button class="sq" onClick="{{dec}}" aria-label="Fewer people">–</button><span class="d" style="font-size: 52px; min-width: 56px; text-align: center" aria-live="polite">{{n}}</span><button class="sq" onClick="{{inc}}" aria-label="More people">+</button><span style="font-size: 14px; color: #C9A898">bridesmaids, moms, friends</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px"><button class="sq" onClick="{{dec}}" aria-label="Fewer people">–</button><span class="d" style="font-size: 52px; min-width: 56px; text-align: center" aria-live="polite">{{n}}</span><button class="sq" onClick="{{inc}}" aria-label="More people">+</button><span style="font-size: 14px; color: #C9A898">bridesmaids, moms, friends</span></div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{opts}}" as="o" hint-placeholder-count="3"><button class="opt" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="background: {{o.bg}}; color: {{o.fg}}; border: 1.5px solid #F6B9A0">{{o.n}}</button></sc-for></div>
 </div>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 700">Everyone ready by

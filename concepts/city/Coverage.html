@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Glow Lines — Coverage</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
 <script src="../../runtime/dc-runtime.js" defer></script>
@@ -20,6 +21,7 @@ a{color:#111}a:hover{color:#1F8A4C}
 .stn{display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;font:inherit;cursor:pointer;min-width:84px;padding:6px 4px;color:#111}
 .dot{width:30px;height:30px;border-radius:50%;border:6px solid #111;box-sizing:border-box;transition:transform .25s cubic-bezier(.2,1.4,.4,1),background .2s}
 .stn:hover .dot{transform:scale(1.2)}
+@media (max-width:760px){.trk{display:none}.stops{min-width:0!important;display:grid!important;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px 4px!important;border-left:6px solid #1F8A4C;padding-left:8px}.stn{min-width:0}}
 .nb{padding:10px 14px;border:2px solid #111;border-radius:999px;font-weight:600;font-size:15px;background:#fff}
 .pv{animation:pv .4s cubic-bezier(.2,.8,.2,1)}@keyframes pv{from{opacity:0;transform:translateY(8px)}}
 </style>
@@ -35,8 +37,8 @@ a{color:#111}a:hover{color:#1F8A4C}
 </header>
 <section style="max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 56px) 40px">
 <div style="position: relative; overflow-x: auto; padding: 8px 0 16px">
-<div style="position: absolute; left: 40px; right: 40px; top: 28px; height: 14px; background: #1F8A4C; border-radius: 7px; min-width: 1000px" aria-hidden="true"></div>
-<div style="position: relative; display: flex; justify-content: space-between; gap: 4px; min-width: 1080px" role="tablist">
+<div class="trk" style="position: absolute; left: 40px; right: 40px; top: 28px; height: 14px; background: #1F8A4C; border-radius: 7px; min-width: 1000px" aria-hidden="true"></div>
+<div class="stops" style="position: relative; display: flex; justify-content: space-between; gap: 4px; min-width: 1080px" role="tablist">
 <sc-for list="{{stops}}" as="s" hint-placeholder-count="10"><button class="stn" role="tab" aria-selected="{{s.on}}" onClick="{{s.pick}}"><span class="dot" style="background: {{s.bg}}; transform: scale({{s.sc}})"></span><span style="font-weight: {{s.fw}}; font-size: 15px; white-space: nowrap">{{s.n}}</span></button></sc-for>
 </div>
 </div>

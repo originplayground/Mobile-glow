@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Ritual — Book</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
 <script src="../../runtime/dc-runtime.js" defer></script>
@@ -19,6 +20,7 @@ a{color:#7A4E31}a:hover{color:#3B2618}
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border-radius:999px;border:0;font:inherit;font-size:15px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:transform .2s}
 .pill:hover{transform:translateY(-2px)}
 .ml{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:inherit;color:#7A4E31;background:transparent;border:0;border-bottom:2px dotted #7A4E31;padding:0 4px;min-height:48px;cursor:pointer;max-width:100%}
+@media (max-width:420px){.sentence{font-size:26px!important}.ml{max-width:min(100%,240px)!important}}
 .ml:focus{outline:2px solid #E2B79C;outline-offset:2px}
 .f{width:100%;box-sizing:border-box;min-height:54px;padding:12px 20px;border-radius:999px;border:1px solid #D9C3B3;background:#FFFBF7;font:inherit;font-size:16px;color:#3B2618}
 .f:focus{outline:2px solid #E2B79C;border-color:#7A4E31}
@@ -38,7 +40,7 @@ a{color:#7A4E31}a:hover{color:#3B2618}
 <sc-if value="{{form}}" hint-placeholder-val="{{true}}">
 <div style="display: flex; flex-direction: column; gap: 40px; align-items: center; width: 100%">
 <span style="font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: #A5765A">Book a ritual · reply within 24 hours</span>
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.5; color: #3B2618">
+<p class="sentence" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.5; color: #3B2618">
 I'd love <select class="ml" value="{{svc}}" onChange="{{setSvc}}" aria-label="Service"><option>a Sunday Reset</option><option>a Deep Calm</option><option>a Skin Reset</option><option>a Night Out</option><option>a Glow Club membership</option><option>my bridal journey</option><option>something custom</option></select>
 for <select class="ml" value="{{ppl}}" onChange="{{setPpl}}" aria-label="People"><option>just me</option><option>two of us</option><option>a small group</option></select>
 on <input class="ml" type="date" min="{{minDate}}" value="{{date}}" onChange="{{setDate}}" aria-label="Date" style="font-style: normal; font-size: .7em">

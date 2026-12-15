@@ -15,6 +15,15 @@
   var CONTENT_STATES = [['', 'Choose…'], ['have', 'I have it'], ['help', 'Need help'], ['na', 'Not needed']];
 
   // ------------------------------------------------------------------ helpers
+  function pageUrl(c, file) { return c.app ? 'concepts/' + c.id + '/app.html#' + file : 'concepts/' + c.id + '/' + file + '.html'; }
+  function pageFromLocation(path, hash) {
+    var m = /\/concepts\/([a-z]+)\/([A-Za-z]+)\.html$/.exec(path || '');
+    if (!m) return null;
+    var c = byId(m[1]);
+    if (!c) return null;
+    var file = c.app ? String(hash || '').replace(/^#/, '') || c.pages[0].file : m[2];
+    return c.pages.some(function (p) { return p.file === file; }) ? { id: c.id, file: file } : null;
+  }
   function byId(id) { for (var i = 0; i < C.length; i++) if (C[i].id === id) return C[i]; return null; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
   function $(sel, el) { return (el || document).querySelector(sel); }
@@ -24,13 +33,14 @@
 
   // ------------------------------------------------------------------ state
   function blank() {
-    return { v: 1, name: '', device: '', concepts: {}, build: { base: '', colours: '', type: '', pages: {}, features: null, content: {}, notes: '' }, updated: 0 };
+    return { v: 1, name: '', device: '', device2: '', concepts: {}, build: { base: '', colours: '', type: '', pages: {}, features: null, content: {}, notes: '' }, updated: 0 };
   }
   function normalise(obj) {
     var s = blank();
     if (!obj || typeof obj !== 'object') return s;
     s.name = typeof obj.name === 'string' ? obj.name.slice(0, 80) : '';
     s.device = DEVICES[obj.device] ? obj.device : '';
+    s.device2 = DEVICES[obj.device2] ? obj.device2 : '';
     if (obj.concepts && typeof obj.concepts === 'object') {
       C.forEach(function (c) {
         var x = obj.concepts[c.id];
@@ -114,7 +124,7 @@
     var b = document.getElementById('navBadge');
     b.textContent = n;
     b.hidden = n === 0;
-    b.setAttribute('aria-label', n + ' of 6 concepts reviewed');
+    b.setAttribute('aria-label', n + ' of ' + C.length + ' concepts reviewed');
   }
   function setNav(name) {
     $all('[data-nav]').forEach(function (a) {
@@ -195,6 +205,7 @@
   }
   var observers = [];
   function cleanupView() {
+    document.body.classList.remove('in-viewer');
     observers.forEach(function (o) { o.disconnect(); });
     observers = [];
     VIEW = {};
@@ -208,24 +219,25 @@
   function home() {
     setNav('home');
     var n = C.filter(function (c) { return reviewed(c.id); }).length;
-    var firstUnreviewed = C.filter(function (c) { return !reviewed(c.id); })[0] || C[0];
+    var ORDER = C.filter(function (c) { return c.batch === 2; }).concat(C.filter(function (c) { return c.batch !== 2; }));
+    var firstUnreviewed = ORDER.filter(function (c) { return !reviewed(c.id); })[0] || ORDER[0];
     var cta = n === 0
-      ? '<a class="btn" href="#/c/' + C[0].id + '">Start with ' + esc(C[0].name) + ' →</a>'
-      : n < 6
+      ? '<a class="btn" href="#/c/' + ORDER[0].id + '">Start with ' + esc(ORDER[0].name) + ' →</a>'
+      : n < C.length
         ? '<a class="btn" href="#/c/' + firstUnreviewed.id + '">Continue: ' + esc(firstUnreviewed.name) + ' →</a>'
         : '<a class="btn" href="#/build">Build your site →</a>';
     show(
       '<div class="wrap view">' +
       '<section class="hero"><div>' +
-      '<span class="eyebrow">mobileglow.ca · 6 directions · 30 pages</span>' +
+      '<span class="eyebrow">mobileglow.ca · 10 directions · 50 screens</span>' +
       '<h1>Find the website that feels like <em>your glow.</em></h1>' +
-      '<p>Six complete directions for Mobile Glow, each built around a different way to grow bookings. Click through every page, react to what you love, and your picks turn into the plan for the real site.</p>' +
+      '<p>Ten complete directions for Mobile Glow. The newest four are built phone-first for the women who book from their phones. Click through every screen, react to what you love, and your picks turn into the plan for the real site.</p>' +
       '</div>' +
       '<div class="who">' +
       '<label for="who">Who’s choosing?</label>' +
       '<input id="who" autocomplete="given-name" placeholder="Your name" value="' + esc(S.name) + '">' +
-      '<div class="progress"><div class="ring" style="--p:' + Math.round(n / 6 * 100) + '"><span>' + n + '/6</span></div>' +
-      '<div><b>' + (n === 6 ? 'All six reviewed' : n === 0 ? 'Nothing reviewed yet' : n + ' of 6 reviewed') + '</b><br><span style="font-size:14px;color:var(--muted)">Your picks save on this device as you go.</span></div></div>' +
+      '<div class="progress"><div class="ring" style="--p:' + Math.round(n / C.length * 100) + '"><span>' + n + '/' + C.length + '</span></div>' +
+      '<div><b>' + (n === C.length ? 'All ten reviewed' : n === 0 ? 'Nothing reviewed yet' : n + ' of ' + C.length + ' reviewed') + '</b><br><span style="font-size:14px;color:var(--muted)">Your picks save on this device as you go.</span></div></div>' +
       cta +
       '</div></section>' +
       '<section class="steps" aria-label="How it works">' +
@@ -233,17 +245,20 @@
       '<div class="step"><i>2</i><div><b>React</b><span>Rate it, mark what you love, and tick the features you want.</span></div></div>' +
       '<div class="step"><i>3</i><div><b>Build</b><span>Mix your favourite style with features from any concept, then send the brief.</span></div></div>' +
       '</section>' +
-      '<section class="grid" aria-label="Concepts">' + C.map(card).join('') + '</section>' +
+      '<section class="batch-head"><div><span class="pill">New · Batch 2</span><h2>Made for her. Built for her phone.</h2><p>Four app-like concepts designed at iPhone size first, each built around a reason she books: rest, a big moment, comfort, and her people.</p></div></section>' +
+      '<section class="grid" aria-label="Batch 2 concepts">' + C.filter(function (c) { return c.batch === 2; }).map(card).join('') + '</section>' +
+      '<section class="batch-head"><div><span class="pill soft">Batch 1</span><h2>Six directions, desktop first.</h2><p>The first round, now fixed to fit phones without side-scrolling.</p></div></section>' +
+      '<section class="grid" aria-label="Batch 1 concepts">' + C.filter(function (c) { return c.batch !== 2; }).map(card).join('') + '</section>' +
       '</div>' + footer()
     );
-    fitThumbs();
   }
   function card(c) {
     var st = S.concepts[c.id];
     return '<article class="card">' +
       '<a class="cover" href="#/c/' + c.id + '" aria-label="Open ' + esc(c.name) + '"></a>' +
-      '<div class="thumb" style="background:' + c.bg + '"><span class="no">' + c.no + '</span>' +
-      '<iframe src="concepts/' + c.id + '/Home.html" loading="lazy" tabindex="-1" aria-hidden="true" title="' + esc(c.name) + ' preview"></iframe></div>' +
+      (c.app
+        ? '<div class="thumb phones" style="background:' + c.bg + '"><span class="no">' + c.no + '</span><img src="assets/thumbs/' + c.id + '-a.jpg" alt="" loading="lazy"><img src="assets/thumbs/' + c.id + '-b.jpg" alt="" loading="lazy"></div>'
+        : '<div class="thumb" style="background:' + c.bg + '"><span class="no">' + c.no + '</span><img src="assets/thumbs/' + c.id + '.jpg" alt="" loading="lazy"></div>') +
       '<div class="card-body">' +
       '<div class="card-head"><div><h2>' + esc(c.name) + '</h2><span class="tag">' + esc(c.tagline) + '</span></div>' + favButton(c.id) + '</div>' +
       '<p>' + esc(c.pitch) + '</p>' + swatches(c) +
@@ -269,13 +284,14 @@
     setNav('home');
     var c = byId(id);
     var page = c.pages.filter(function (p) { return p.file === file; })[0] || c.pages[0];
-    var dev = S.device || (window.innerWidth < 700 ? 'phone' : 'desktop');
+    var dev = c.app ? (S.device2 || 'phone') : (S.device || (window.innerWidth < 700 ? 'phone' : 'desktop'));
     var i = C.indexOf(c), prev = C[(i + C.length - 1) % C.length], next = C[(i + 1) % C.length];
     VIEW = { id: id, page: page.file, device: dev };
+    document.body.classList.add('in-viewer');
     show(
       '<div class="wrap view">' +
       '<div class="vhead"><a class="icon-btn" href="#/" aria-label="All concepts">←</a>' +
-      '<div><span class="eyebrow">Concept ' + c.no + ' of 06</span><h1>' + esc(c.name) + '</h1></div>' +
+      '<div><span class="eyebrow">Concept ' + c.no + ' of ' + C.length + (c.app ? ' · phone-first' : '') + '</span><h1>' + esc(c.name) + '</h1></div>' +
       '<span class="tag">' + esc(c.tagline) + ' · ' + esc(c.lever) + '</span>' +
       '<div class="vnav"><a class="icon-btn" href="#/c/' + prev.id + '" aria-label="Previous concept: ' + esc(prev.name) + '">‹</a><a class="icon-btn" href="#/c/' + next.id + '" aria-label="Next concept: ' + esc(next.name) + '">›</a></div></div>' +
       '<div class="viewer"><div>' +
@@ -293,9 +309,8 @@
     frame.addEventListener('load', function () {
       $('#stage').classList.add('loaded');
       try {
-        var path = frame.contentWindow.location.pathname;
-        var m = /\/concepts\/([a-z]+)\/([A-Za-z]+)\.html$/.exec(path);
-        if (m && m[1] === VIEW.id && m[2] !== VIEW.page) { VIEW.page = m[2]; syncPage(false); }
+        var at = pageFromLocation(frame.contentWindow.location.pathname, frame.contentWindow.location.hash);
+        if (at && at.id === VIEW.id && at.file !== VIEW.page) { VIEW.page = at.file; syncPage(false); }
       } catch (e) { /* ignore */ }
     });
     var ro = new ResizeObserver(layoutDevice);
@@ -310,7 +325,7 @@
   function syncPage(loadFrame) {
     var c = byId(VIEW.id);
     var page = c.pages.filter(function (p) { return p.file === VIEW.page; })[0];
-    var url = 'concepts/' + c.id + '/' + page.file + '.html';
+    var url = pageUrl(c, page.file);
     var st = S.concepts[c.id] || { pages: {} };
     $('#tabs').innerHTML = c.pages.map(function (p) {
       var k = st.pages && st.pages[p.file];
@@ -319,9 +334,15 @@
     }).join('');
     $('#openNew').href = url;
     if (loadFrame) {
-      $('#stage').classList.remove('loaded');
-      $('#loading').textContent = 'Loading ' + page.label + '…';
-      $('#frame').src = url;
+      var fr = $('#frame'), same = false;
+      try { same = c.app && fr.contentWindow && fr.contentWindow.location.pathname.indexOf('/concepts/' + c.id + '/app.html') !== -1; } catch (e) { same = false; }
+      if (same) {
+        fr.contentWindow.location.hash = page.file;
+      } else {
+        $('#stage').classList.remove('loaded');
+        $('#loading').textContent = 'Loading ' + page.label + '…';
+        fr.src = url;
+      }
     }
     history.replaceState(null, '', '#/c/' + c.id + '/' + page.file);
     renderPanel();
@@ -336,6 +357,17 @@
     var framed = VIEW.device !== 'desktop';
     var pad = framed ? 24 : 0;
     var s, fh;
+    if (VIEW.device === 'phone' && window.innerWidth < 700) {
+      // On a real phone, show the page edge to edge like the web app it is.
+      device.className = 'device fill';
+      frame.style.width = W + 'px';
+      frame.style.height = H + 'px';
+      device.style.left = '0px';
+      device.style.top = '0px';
+      device.style.transform = 'none';
+      $all('#devs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-dev') === VIEW.device)); });
+      return;
+    }
     if (framed) {
       s = Math.min(1, (W - 32) / (dims[0] + pad), (H - 32) / (dims[1] + pad));
       fh = dims[1];
@@ -594,7 +626,7 @@
     }
     if (a === 'device') {
       VIEW.device = t.getAttribute('data-dev');
-      S.device = VIEW.device;
+      if (byId(VIEW.id).app) S.device2 = VIEW.device; else S.device = VIEW.device;
       save();
       layoutDevice();
       return;
@@ -707,9 +739,9 @@
   // Pages inside the preview frame report navigation (links between pages).
   window.addEventListener('message', function (e) {
     if (e.origin !== location.origin || !e.data || e.data.type !== 'mg:page' || !VIEW.id) return;
-    var m = /\/concepts\/([a-z]+)\/([A-Za-z]+)\.html$/.exec(e.data.path || '');
-    if (m && m[1] === VIEW.id && m[2] !== VIEW.page && byId(VIEW.id).pages.some(function (p) { return p.file === m[2]; })) {
-      VIEW.page = m[2];
+    var at = pageFromLocation(e.data.path, e.data.hash);
+    if (at && at.id === VIEW.id && at.file !== VIEW.page) {
+      VIEW.page = at.file;
       syncPage(false);
     }
   });

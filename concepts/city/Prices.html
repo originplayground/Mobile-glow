@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Glow Lines — Price board</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
 <script src="../../runtime/dc-runtime.js" defer></script>
@@ -17,7 +18,7 @@ body{margin:0;background:#FBF8F3}
 a{color:#111}a:hover{color:#1F8A4C}
 .h{font-weight:800;letter-spacing:-.035em;line-height:.92}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:12px;text-decoration:none;font:inherit;font-weight:700;font-size:16px;border:0;cursor:pointer}
-.st{flex:1 1 0;min-width:110px;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;font:inherit;cursor:pointer;padding:0 4px 8px;color:#111;position:relative;z-index:1}
+.st{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;font:inherit;cursor:pointer;padding:0 4px 8px;color:#111;position:relative;z-index:1}
 .dt{width:34px;height:34px;border-radius:50%;border:7px solid #111;box-sizing:border-box;background:#fff;transition:transform .25s cubic-bezier(.2,1.4,.4,1),background .2s}
 .st:hover .dt{transform:scale(1.18)}
 .trip{animation:tp .35s cubic-bezier(.2,1.2,.4,1)}@keyframes tp{from{transform:translateY(30px);opacity:0}}
@@ -36,7 +37,7 @@ a{color:#111}a:hover{color:#1F8A4C}
 <sc-for list="{{lines}}" as="l" hint-placeholder-count="7">
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 18px 0; border-top: 2px solid #111">
 <div style="flex: 0 0 170px; display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 50%; background: {{l.col}}; color: {{l.tx}}; display: flex; align-items: center; justify-content: center; font-weight: 800">{{l.no}}</span><strong class="h" style="font-size: 26px">{{l.n}}</strong></div>
-<div style="flex: 1 1 520px; overflow-x: auto"><div style="position: relative; display: flex; min-width: 380px; padding-top: 4px">
+<div style="flex: 1 1 520px; overflow-x: auto"><div style="position: relative; display: flex; min-width: 0; padding-top: 4px">
 <div style="position: absolute; left: 50px; right: 50px; top: 18px; height: 12px; border-radius: 6px; background: {{l.col}}" aria-hidden="true"></div>
 <sc-for list="{{l.stops}}" as="s" hint-placeholder-count="3"><button class="st" onClick="{{s.toggle}}" aria-pressed="{{s.on}}"><span class="dt" style="background: {{s.dot}}"></span><span style="font-weight: 700; font-size: 15px; text-align: center">{{s.n}}</span><span style="font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums">{{s.p}}</span></button></sc-for>
 </div></div>

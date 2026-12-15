@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F3EEE6">
+<title>Her Hour — Mobile Glow</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../shared/shell.css">
+<style>
+:root { --bg: #F3EEE6; --card: #FBF8F3; --ink: #2B2A26; --muted: #6B6458; --line: #E2D9CB; --accent: #4F5E47; --accent-ink: #F7F3EC; --chip: #E9E2D6; --display: 'Newsreader', Georgia, serif; --sans: 'Hanken Grotesk', system-ui, sans-serif; --desk: #D9D0C1; --radius: 26px; }
+body { background: radial-gradient(circle at 20% 10%, #E8E0D2, #D2C8B8 70%); }
+em { font-style: italic; color: var(--accent); }
+.hero { position: relative; margin: 18px 0 0; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 4.4; }
+.hero img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.04); animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: scale(1.12) translateY(-2%); } }
+.hero figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 20px 20px; background: linear-gradient(transparent, rgba(30, 28, 24, .72)); color: #FBF8F3; }
+.slip { background: #FFFDF8; border-radius: 22px; padding: 22px 20px; border: 1px dashed #BFB4A2; position: relative; box-shadow: 0 1px 0 #E2D9CB, 0 12px 30px rgba(60, 50, 30, .06); }
+.slip::before { content: ''; position: absolute; left: -9px; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border-right: 1px dashed #BFB4A2; }
+.slip::after { content: ''; position: absolute; right: -9px; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border-left: 1px dashed #BFB4A2; }
+.slip-name { font: italic 22px var(--display); color: var(--accent); border: 0; border-bottom: 1.5px solid #CFC5B4; background: transparent; width: 150px; max-width: 100%; padding: 2px 4px; }
+.slip-name:focus { outline: none; border-color: var(--accent); }
+.sig { height: 64px; width: 100%; max-width: 260px; }
+.sig path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 700; stroke-dashoffset: 700; animation: sign 1.6s var(--ease) forwards; }
+@keyframes sign { to { stroke-dashoffset: 0; } }
+.stamp { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 2px solid var(--accent); border-radius: 10px; color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; transform: rotate(-4deg); animation: stamp .5s .9s var(--spring) both; }
+@keyframes stamp { from { opacity: 0; transform: rotate(-12deg) scale(1.8); } }
+.feel { position: relative; border: 0; padding: 0; border-radius: 22px; overflow: hidden; aspect-ratio: 1 / 1.08; cursor: pointer; text-align: left; color: #FBF8F3; font: inherit; transition: transform .25s var(--spring); }
+.feel:active { transform: scale(.96); }
+.feel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.feel span { position: absolute; inset: auto 0 0 0; padding: 40px 14px 14px; background: linear-gradient(transparent, rgba(30, 28, 24, .75)); display: flex; flex-direction: column; }
+.feel b { font: italic 26px var(--display); font-weight: 400; }
+.feel small { font-size: 12px; opacity: .9; }
+.ease-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.ease-row:first-child { border-top: 0; }
+.ease-row i { width: 40px; height: 40px; border-radius: 12px; background: var(--chip); display: grid; place-items: center; font-style: normal; }
+.ease-row svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.row-item { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 10px 8px 8px; }
+.row-open { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; border: 0; background: none; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; min-height: 64px; }
+.row-open img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; }
+.ao { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-radius: 16px; border: 1.5px solid var(--line); background: transparent; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.ao[aria-pressed="true"] { border-color: var(--accent); background: #EEF1EA; }
+.gift-card { border-radius: 24px; padding: 22px; aspect-ratio: 1.6 / 1; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(circle at 85% 15%, #8FA084, #4F5E47 60%); color: #F7F3EC; box-shadow: 0 24px 40px rgba(60, 70, 50, .25); transition: transform .5s var(--spring); }
+.gift-card:active { transform: rotate(-2deg) scale(.98); }
+.faq { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; padding: 14px 0; border: 0; border-top: 1px solid var(--line); background: none; font: inherit; font-weight: 600; font-size: 16px; color: inherit; text-align: left; cursor: pointer; }
+.faq span:last-child { font-size: 22px; transition: transform .3s var(--ease); }
+.faq[aria-expanded="true"] span:last-child { transform: rotate(45deg); }
+.done-mark { width: 88px; height: 88px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; animation: pop .6s var(--spring) both; }
+.done-mark svg { width: 44px; height: 44px; fill: none; stroke: #F7F3EC; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; animation: sign .6s .35s var(--ease) forwards; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } }
+.mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mosaic img { width: 100%; aspect-ratio: 1 / 1.15; object-fit: cover; border-radius: 18px; display: block; }
+.mosaic img:nth-child(2) { margin-top: 28px; }
+.mosaic img:nth-child(4) { margin-top: 28px; }
+</style>
+<script src="../shared/menu.js"></script>
+<script src="../../runtime/dc-runtime.js" defer></script>
+<style>x-dc:not([data-ready]){visibility:hidden}</style>
+</head>
+<body>
+<x-dc><template>
+<div class="app">
+<header class="bar glass">
+<a href="#home" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; line-height: 1"><span class="display" style="font-size: 25px; font-style: italic">Mobile Glow</span><span style="font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 4px">Her hour · Toronto</span></a>
+<a href="#book" class="icon" aria-label="Your hour, {{bagCount}} items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.6 10.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg><sc-if value="{{bagCount}}"><span class="{{countCls}}">{{bagCount}}</span></sc-if></a>
+</header>
+
+<main class="screen" data-key="{{screen}}">
+
+<sc-if value="{{isHome}}">
+<section class="rise">
+<p class="eyebrow">{{greeting}}</p>
+<h1 class="display" style="font-size: clamp(38px, 11vw, 48px); margin-top: 10px">When did you last have an hour <em>just for you?</em></h1>
+</section>
+<figure class="hero rise d1"><img src="../../assets/photos/soft-glam-robe.jpg" alt="A client relaxing in a robe while her makeup is done at home"><figcaption><p class="display" style="font-size: 28px; font-style: italic">We bring the salon.<br>You don't move.</p><p style="font-size: 14px; margin-top: 6px; opacity: .9">Hair, makeup, nails, massage, brows and facials — at home anywhere in Toronto and the GTA.</p></figcaption></figure>
+
+<section class="sec rise d2">
+<div class="slip">
+<p class="eyebrow" style="color: var(--accent)">Permission slip</p>
+<p class="display" style="font-size: 23px; line-height: 1.35; margin-top: 10px">I, <input class="slip-name" value="{{name}}" onChange="{{setName}}" placeholder="your name" aria-label="Your name" autocomplete="given-name">, am allowed to rest. No driving, no parking, no waiting room. Just an hour that's mine.</p>
+<sc-if value="{{notSigned}}"><button class="btn" onClick="{{sign}}" style="margin-top: 18px">Sign it</button></sc-if>
+<sc-if value="{{signed}}">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 10px; flex-wrap: wrap">
+<svg class="sig" viewBox="0 0 260 64" aria-hidden="true"><path d="M8 44 C 20 12, 34 12, 30 40 S 52 58, 62 30 S 80 8, 84 34 S 98 56, 112 30 C 120 18, 128 22, 126 36 S 146 52, 160 28 S 186 18, 192 36 S 222 48, 252 22"/></svg>
+<span class="stamp">✓ Signed</span>
+</div>
+<a href="#menu" class="btn" style="margin-top: 16px">Choose how to spend it →</a>
+</sc-if>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-head"><h2 class="display" style="font-size: 30px">How do you want to feel?</h2></div>
+<div class="grid2">
+<sc-for list="{{feels}}" as="f" hint-placeholder-count="4">
+<button class="feel" onClick="{{f.go}}"><img src="{{f.img}}" alt=""><span><b>{{f.name}}</b><small>{{f.hint}}</small></span></button>
+</sc-for>
+</div>
+</section>
+
+<section class="sec">
+<h2 class="display" style="font-size: 30px">Everything comes <em>to you</em></h2>
+<div class="card" style="padding: 6px 16px">
+<div class="ease-row"><i><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg></i><span><b>Stay in your robe.</b> <span class="muted">Your couch, your playlist, your tea.</span></span></div>
+<div class="ease-row"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></i><span><b>Stay close to the people you love.</b> <span class="muted">No sitter, no rushing home.</span></span></div>
+<div class="ease-row"><i><svg viewBox="0 0 24 24"><path d="M5 17h14M7 17V9l5-4 5 4v8"/></svg></i><span><b>No traffic, no parking.</b> <span class="muted">Homes, offices, hotels and venues.</span></span></div>
+<div class="ease-row"><i><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0z M12 17v4"/></svg></i><span><b>We bring everything.</b> <span class="muted">You bring a clear space and a power outlet.</span></span></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="card" style="padding: 22px">
+<p class="display" style="font-size: 24px; font-style: italic; line-height: 1.3">“[A real client's words about how the hour felt — ask a regular for one sentence.]”</p>
+<p class="eyebrow" style="margin-top: 14px">[Name] · [Neighbourhood]</p>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isMenu}}">
+<section class="rise">
+<p class="eyebrow">The rest menu</p>
+<h1 class="display" style="font-size: 40px; margin-top: 8px">Choose by <em>feeling</em></h1>
+<p class="muted" style="margin-top: 8px">Tap any service for details and little extras. Prices are per person.</p>
+</section>
+<div class="chips rise d1" style="margin-top: 18px" role="group" aria-label="Filter by feeling">
+<sc-for list="{{feelChips}}" as="c" hint-placeholder-count="5"><button class="chip" onClick="{{c.pick}}" aria-pressed="{{c.on}}">{{c.name}}</button></sc-for>
+</div>
+<p class="muted rise d2" style="margin-top: 14px; font-size: 14px">{{feelNote}}</p>
+<div class="stack rise d2" style="gap: 10px; margin-top: 12px">
+<sc-for list="{{menu}}" as="s" hint-placeholder-count="6">
+<div class="row-item">
+<button class="row-open" onClick="{{s.open}}"><img src="{{s.img}}" alt=""><span style="display: flex; flex-direction: column; min-width: 0"><b style="font-size: 16px">{{s.name}}</b><span class="muted" style="font-size: 13px; line-height: 1.35">{{s.line}}</span><b style="font-size: 15px; margin-top: 2px">{{s.price}}</b></span></button>
+<button class="add" onClick="{{s.toggle}}" aria-pressed="{{s.inBag}}" aria-label="{{s.addLabel}}">{{s.mark}}</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isBook}}">
+<sc-if value="{{showSent}}">
+<section class="rise" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-top: 30px">
+<div class="done-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 25l8 8 16-17"/></svg></div>
+<h1 class="display" style="font-size: 40px">Your hour is <em>requested.</em></h1>
+<p class="muted">Thank you{{sentName}}. We'll email {{sent.email}} within 24 hours, Monday to Saturday, to confirm your artist and exact time.</p>
+<div class="card" style="padding: 18px; width: 100%; text-align: left; display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+<span><b>{{sent.services}}</b></span><span class="muted">{{sent.when}}</span><span class="muted">{{sent.where}}</span><span style="font-weight: 700">{{sent.total}}</span>
+</div>
+<button class="btn" onClick="{{addCal}}">Hold the date in my calendar</button>
+<a class="btn soft" href="#gift">Give someone else an hour</a>
+<button class="btn line" onClick="{{again}}">Plan another hour</button>
+</section>
+</sc-if>
+<sc-if value="{{showEmpty}}">
+<section class="rise" style="text-align: center; padding-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="#E9E2D6"/><path d="M30 40h36l-3 30H33z M40 40a8 8 0 0 1 16 0" fill="none" stroke="#4F5E47" stroke-width="2.5" stroke-linejoin="round"/></svg>
+<h1 class="display" style="font-size: 34px">Your hour is <em>still empty</em></h1>
+<p class="muted">Pick a feeling and add what you need. We'll do the rest.</p>
+<a href="#menu" class="btn">Open the rest menu</a>
+</section>
+</sc-if>
+<sc-if value="{{showForm}}">
+<section class="rise"><p class="eyebrow">Your hour</p><h1 class="display" style="font-size: 40px; margin-top: 8px">Almost <em>yours.</em></h1></section>
+<div class="stack rise d1" style="gap: 8px; margin-top: 18px">
+<sc-for list="{{bagRows}}" as="b" hint-placeholder-count="2">
+<div class="card" style="padding: 12px; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center">
+<img src="{{b.img}}" alt="" style="width: 52px; height: 52px; border-radius: 14px; object-fit: cover">
+<button onClick="{{b.open}}" style="border: 0; background: none; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; min-height: 44px"><b>{{b.name}}</b><span class="muted" style="display: block; font-size: 13px">{{b.extras}}</span></button>
+<span style="display: flex; align-items: center; gap: 4px"><b>{{b.price}}</b><button class="icon" onClick="{{b.remove}}" aria-label="Remove {{b.name}}" style="width: 40px; height: 40px; background: transparent"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+</div>
+</sc-for>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 8px 4px"><span class="muted">Estimated, per person</span><span class="display" style="font-size: 32px">{{bagTotal}}</span></div>
+</div>
+<div class="stack rise d2" style="gap: 18px; margin-top: 8px">
+<div class="field"><span>When does your home go quiet?</span><div class="seg"><sc-for list="{{times}}" as="t" hint-placeholder-count="4"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.name}}</button></sc-for></div></div>
+<label class="field">Which day? <span class="muted" style="font-weight: 400; font-size: 13px">At least 48 hours from now</span><input class="input" type="date" min="{{minDate}}" value="{{f.date}}" onChange="{{setDate}}"></label>
+<div class="field"><span>Where?</span><div class="seg"><sc-for list="{{places}}" as="p" hint-placeholder-count="4"><button onClick="{{p.pick}}" aria-pressed="{{p.on}}">{{p.name}}</button></sc-for></div></div>
+<label class="field">Neighbourhood or city<input class="input" value="{{f.area}}" onChange="{{setArea}}" placeholder="e.g. Leslieville, Mississauga" autocomplete="address-level2"></label>
+<label class="field">Your name<input class="input" value="{{f.name}}" onChange="{{setFName}}" autocomplete="name"></label>
+<label class="field">Email<input class="input" type="email" inputmode="email" value="{{f.email}}" onChange="{{setEmail}}" autocomplete="email"></label>
+<label class="field">Anything we should know? <span class="muted" style="font-weight: 400; font-size: 13px">Occasion, pets, buzzer, how you like to unwind</span><textarea class="input" value="{{f.notes}}" onChange="{{setNotes}}"></textarea></label>
+<p class="muted" style="font-size: 14px">Please have a clear space and a power outlet ready. Your details are only used to answer your request and schedule your visit.</p>
+<sc-if value="{{err}}"><p class="error" role="alert">{{err}}</p></sc-if>
+<button class="btn split" onClick="{{send}}">Request my hour<span class="pill-in">{{bagTotal}}</span></button>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isGift}}">
+<sc-if value="{{giftSent}}">
+<section class="rise" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-top: 30px">
+<div class="done-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 25l8 8 16-17"/></svg></div>
+<h1 class="display" style="font-size: 38px">An hour, <em>on its way.</em></h1>
+<p class="muted">We'll email {{g.email}} within 24 hours (Mon–Sat) to finish the {{giftAmountTxt}} certificate for {{giftTo}}.</p>
+<button class="btn line" onClick="{{giftAgain}}">Gift another hour</button>
+</section>
+</sc-if>
+<sc-if value="{{giftEditing}}">
+<section class="rise"><p class="eyebrow">Gift an hour</p><h1 class="display" style="font-size: 40px; margin-top: 8px">For the woman who <em>never stops.</em></h1></section>
+<div class="field rise d1" style="margin-top: 18px"><span>Who is it for?</span><div class="chips"><sc-for list="{{whos}}" as="w" hint-placeholder-count="6"><button class="chip" onClick="{{w.pick}}" aria-pressed="{{w.on}}">{{w.name}}</button></sc-for></div></div>
+<div class="gift-card rise d2" style="margin-top: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="display" style="font-size: 20px; font-style: italic">Mobile Glow</span><span style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .8">An hour for you</span></div>
+<span class="display" style="font-size: 48px">{{giftAmountTxt}}</span>
+<span style="font-size: 14px; line-height: 1.4"><b>For {{giftTo}}</b><br><span style="opacity: .85">{{giftMsgShort}}</span></span>
+</div>
+<p class="muted" style="margin-top: 10px; font-size: 14px; text-align: center">{{covers}}</p>
+<div class="stack" style="gap: 18px; margin-top: 18px">
+<div class="field"><span>Amount</span><div class="chips"><sc-for list="{{amts}}" as="a" hint-placeholder-count="4"><button class="chip" onClick="{{a.pick}}" aria-pressed="{{a.on}}">{{a.name}}</button></sc-for></div>
+<input class="input" type="number" inputmode="numeric" min="10" step="5" placeholder="Or any amount" value="{{g.custom}}" onChange="{{setCustom}}" aria-label="Custom amount"></div>
+<label class="field">Her name<input class="input" value="{{g.to}}" onChange="{{setGTo}}"></label>
+<label class="field">Your note<textarea class="input" value="{{g.msg}}" onChange="{{setGMsg}}" maxlength="160"></textarea></label>
+<label class="field">From<input class="input" value="{{g.from}}" onChange="{{setGFrom}}"></label>
+<label class="field">Your email<input class="input" type="email" inputmode="email" value="{{g.email}}" onChange="{{setGEmail}}"></label>
+<sc-if value="{{gErr}}"><p class="error" role="alert">{{gErr}}</p></sc-if>
+<button class="btn" onClick="{{sendGift}}">Request this gift</button>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isAbout}}">
+<section class="rise"><p class="eyebrow">Why we come to you</p><h1 class="display" style="font-size: 40px; margin-top: 8px">Rest shouldn't need a <em>commute.</em></h1>
+<p style="margin-top: 14px; font-size: 17px; line-height: 1.6">You give your time to everyone else. So we bring blowouts, glam, nails, massage, brows and facials to your living room, your office or your hotel suite. You get back the drive, the parking and the waiting room.</p></section>
+<div class="mosaic rise d1" style="margin-top: 22px"><img src="../../assets/photos/hair-and-makeup-duo.jpg" alt="Two artists doing hair and makeup at a client's home" loading="lazy"><img src="../../assets/photos/facial.jpg" alt="A facial at home" loading="lazy"><img src="../../assets/photos/nails.jpg" alt="A manicure in progress" loading="lazy"><img src="../../assets/photos/bride-soft-glam.jpg" alt="A bride with soft glam" loading="lazy"></div>
+<section class="sec"><h2 class="display" style="font-size: 30px">Good to know</h2>
+<div><sc-for list="{{faqs}}" as="q" hint-placeholder-count="5"><div><button class="faq" onClick="{{q.toggle}}" aria-expanded="{{q.open}}"><span>{{q.q}}</span><span aria-hidden="true">+</span></button><sc-if value="{{q.open}}"><p class="muted rise" style="padding: 0 0 16px">{{q.a}}</p></sc-if></div></sc-for></div>
+</section>
+<section class="sec"><div class="card" style="padding: 8px 18px">
+<a href="mailto:info@mobileglow.ca" class="faq" style="text-decoration: none"><span>info@mobileglow.ca</span><span aria-hidden="true">→</span></a>
+<a href="https://www.instagram.com/mobileglow.to/" class="faq" style="text-decoration: none"><span>@mobileglow.to on Instagram</span><span aria-hidden="true">→</span></a>
+<a href="https://mobileglow.ca/policies.html" class="faq" style="text-decoration: none"><span>Booking &amp; privacy</span><span aria-hidden="true">→</span></a>
+</div></section>
+</sc-if>
+</main>
+
+<sc-if value="{{showDock}}"><div class="dock"><a href="{{dock.href}}" class="btn split" style="box-shadow: 0 16px 30px rgba(40, 50, 35, .28)">{{dock.label}}<span class="pill-in">{{dock.pill}}</span></a></div></sc-if>
+
+<nav class="tabs" aria-label="Sections">
+<a class="tab" href="#home" aria-current="{{tab.home}}"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+<a class="tab" href="#menu" aria-current="{{tab.menu}}"><svg viewBox="0 0 24 24"><path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z M12 21V9"/></svg>Rest menu</a>
+<a class="tab" href="#book" aria-current="{{tab.book}}"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Your hour</a>
+<a class="tab" href="#gift" aria-current="{{tab.gift}}"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M4 13h16M12 9c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg>Gift</a>
+<a class="tab" href="#about" aria-current="{{tab.about}}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About</a>
+</nav>
+
+<sc-if value="{{sheetOpen}}">
+<button class="scrim" onClick="{{closeSheet}}" aria-label="Close details"></button>
+<div class="sheet" role="dialog" aria-modal="true" aria-label="{{sh.name}}" data-key="{{sh.id}}">
+<div class="grabber"></div>
+<img src="{{sh.img}}" alt="" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px; display: block">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px"><h2 class="display" style="font-size: 32px">{{sh.name}}</h2><span class="display" style="font-size: 28px">{{sh.price}}</span></div>
+<p class="muted" style="margin-top: 6px">{{sh.line}}</p>
+<sc-if value="{{sh.hasAddons}}"><p class="eyebrow" style="margin-top: 20px">Little extras</p>
+<div class="stack" style="gap: 8px; margin-top: 10px"><sc-for list="{{sh.addons}}" as="a" hint-placeholder-count="3"><button class="ao" onClick="{{a.toggle}}" aria-pressed="{{a.on}}"><span class="{{a.cls}}" aria-hidden="true">✓</span><span style="flex: 1">{{a.name}}</span><b>{{a.price}}</b></button></sc-for></div></sc-if>
+<p class="eyebrow" style="margin-top: 20px">Pairs beautifully with</p>
+<div class="stack" style="gap: 8px; margin-top: 10px"><sc-for list="{{sh.pairs}}" as="p" hint-placeholder-count="2"><div class="row-item"><button class="row-open" onClick="{{p.open}}"><img src="{{p.img}}" alt=""><span><b>{{p.name}}</b><span class="muted" style="display: block; font-size: 13px">{{p.price}} · same visit</span></span></button><button class="add" onClick="{{p.toggle}}" aria-pressed="{{p.inBag}}" aria-label="{{p.addLabel}}">{{p.mark}}</button></div></sc-for></div>
+<button class="btn split" onClick="{{sh.primary}}" style="margin-top: 22px">{{sh.cta}}<span class="pill-in">{{sh.total}}</span></button>
+</div>
+</sc-if>
+
+<sc-if value="{{toast}}"><div class="toast" role="status" data-key="{{toastKey}}">{{toast}}</div></sc-if>
+</div>
+<p class="desk-note">Concept 07 · Her Hour. Designed phone-first — open it on your phone for the real feel.</p>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  state = {
+    screen: this.readHash(), name: MG.load('hour-name', ''), signed: MG.load('hour-signed', false), feel: 'all',
+    bag: MG.load('hour-bag', []), sheet: null, faq: 0, toast: '', toastKey: 0, bump: 0,
+    f: { date: '', time: '', place: 'Home', area: '', name: '', email: '', notes: '' }, err: '', sent: null,
+    g: { who: 'Mom', amount: 120, custom: '', to: '', msg: '', msgEdited: false, from: '', email: '' }, gErr: '', giftSent: false
+  };
+  readHash() { var h = location.hash.replace('#', ''); return ['home', 'menu', 'book', 'gift', 'about'].indexOf(h) >= 0 ? h : 'home'; }
+  componentDidMount() {
+    this.onHash = () => { this.setState({ screen: this.readHash(), sheet: null }); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', this.onHash);
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); clearTimeout(this.tt); }
+  say(msg) { clearTimeout(this.tt); this.setState({ toast: msg, toastKey: this.state.toastKey + 1 }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2200); }
+  setBag(bag, msg) { MG.save('hour-bag', bag); this.setState({ bag: bag, bump: this.state.bump + 1 }); if (msg) this.say(msg); }
+  inBag(id) { return this.state.bag.some(b => b.id === id); }
+  toggle(id) {
+    var s = MG.svc(id);
+    if (this.inBag(id)) this.setBag(this.state.bag.filter(b => b.id !== id), s.name + ' removed');
+    else this.setBag(this.state.bag.concat([{ id: id, addons: [] }]), s.name + ' added to your hour');
+  }
+  lineTotal(b) { var s = MG.svc(b.id), ao = MG.addons[s.cat] || []; return s.price + ao.filter(a => b.addons.indexOf(a[0]) >= 0).reduce((t, a) => t + a[2], 0); }
+  renderVals() {
+    var st = this.state, scr = st.screen;
+    var FEEL = {
+      rested: { name: 'Rested', img: MG.photo('massage'), hint: 'Massage, scalp, facial', ids: ['relax', 'deep', 'scalp', 'facial'], note: 'For the days you give everything away. Slow hands, no small talk required.' },
+      polished: { name: 'Polished', img: MG.photo('nails'), hint: 'Nails, blowouts, lashes', ids: ['manipedi', 'mani', 'pedi', 'blowout', 'cut', 'lashlift'], note: 'Put-together without the effort. Done before the coffee gets cold.' },
+      radiant: { name: 'Radiant', img: MG.photo('facial'), hint: 'Skin, brows, lips', ids: ['facial', 'peel', 'microneedling', 'lashlift', 'powder', 'lipblush'], note: 'Skin and features that look like you, rested.' },
+      celebrated: { name: 'Celebrated', img: MG.photo('glam-lashes'), hint: 'Glam, styling, bridal', ids: ['occasion', 'blowout', 'updo', 'trialglam', 'bridalglam', 'bridalpkg', 'styletrial'], note: 'For the nights you want to walk in and feel it.' }
+    };
+    var keys = ['rested', 'polished', 'radiant', 'celebrated'];
+    var mkSvc = (s) => { var on = this.inBag(s.id); return { id: s.id, name: s.name, line: s.line, img: MG.photo(s.photo), price: MG.money(s.price), inBag: on, mark: on ? '✓' : '+', addLabel: (on ? 'Remove ' : 'Add ') + s.name, open: () => { this.pending = []; this.setState({ sheet: s.id }); }, toggle: () => this.toggle(s.id) }; };
+    var list = st.feel === 'all' ? MG.services : FEEL[st.feel].ids.map(MG.svc);
+    var total = st.bag.reduce((t, b) => t + this.lineTotal(b), 0);
+    var count = st.bag.length;
+
+    // sheet
+    var sh = { id: '', name: '', img: '', price: '', line: '', addons: [], pairs: [], hasAddons: false };
+    if (st.sheet) {
+      var s = MG.svc(st.sheet), item = st.bag.filter(b => b.id === s.id)[0], picks = item ? item.addons : (this.pending || []);
+      var PAIR = { nails: ['scalp', 'blowout'], hair: ['occasion', 'manipedi'], makeup: ['blowout', 'lashlift'], massage: ['scalp', 'facial'], brows: ['lashlift', 'facial'], facials: ['scalp', 'lashlift'], bridal: ['manipedi', 'facial'] };
+      var aos = MG.addons[s.cat] || [];
+      var setAddon = (aid) => () => {
+        var next = picks.indexOf(aid) >= 0 ? picks.filter(x => x !== aid) : picks.concat([aid]);
+        if (item) this.setBag(st.bag.map(b => b.id === s.id ? { id: b.id, addons: next } : b)); else { this.pending = next; this.forceUpdate(); }
+      };
+      var lt = s.price + aos.filter(a => picks.indexOf(a[0]) >= 0).reduce((t, a) => t + a[2], 0);
+      sh = {
+        id: s.id, name: s.name, img: MG.photo(s.photo), price: MG.money(s.price), line: s.line, total: MG.money(lt), hasAddons: aos.length > 0,
+        addons: aos.map(a => { var on = picks.indexOf(a[0]) >= 0; return { name: a[1], price: '+' + MG.money(a[2]), on: on, cls: on ? 'check on' : 'check', toggle: setAddon(a[0]) }; }),
+        pairs: PAIR[s.cat].filter(id => id !== s.id).map(id => mkSvc(MG.svc(id))),
+        cta: item ? 'Done' : 'Add to my hour',
+        primary: () => { if (!item) { this.setBag(st.bag.concat([{ id: s.id, addons: this.pending || [] }]), s.name + ' added to your hour'); } this.pending = []; this.setState({ sheet: null }); }
+      };
+    }
+
+    // dock
+    var dock = null;
+    if (scr !== 'book' && scr !== 'gift') {
+      if (count) dock = { href: '#book', label: 'Your hour · ' + count + (count === 1 ? ' treatment' : ' treatments'), pill: MG.money(total) };
+      else if (scr !== 'menu') dock = { href: '#menu', label: 'Choose your hour', pill: '→' };
+    }
+
+    // gift
+    var g = st.g, amt = g.custom ? Math.max(0, Math.round(Number(g.custom) || 0)) : g.amount;
+    var WHO = [['Mom', 'For every hour you gave me. This one is yours.'], ['My sister', 'You always show up for everyone. Let someone show up for you.'], ['Best friend', 'For the friend who answers at 2 a.m. Rest — I mean it.'], ['A new mom', 'You are doing an amazing job. Take an hour, we’ve got this.'], ['My partner', 'You carry so much. Let me carry this one.'], ['Me', 'A promise to myself: one hour, no guilt.']];
+    var defMsg = (who) => (WHO.filter(w => w[0] === who)[0] || WHO[0])[1];
+    var msg = g.msgEdited ? g.msg : defMsg(g.who);
+    var covers = amt >= 250 ? 'Covers the bridal styling + glam package, or a facial with extras.' : amt >= 190 ? 'Covers a classic facial at home.' : amt >= 120 ? 'Covers a Mani + Pedi, or a relaxing massage.' : amt >= 90 ? 'Covers a blowout.' : amt >= 70 ? 'Covers a manicure.' : 'Goes toward any service.';
+    var setG = (k) => (e) => this.setState({ g: Object.assign({}, g, { [k]: e.target.value }), gErr: '' });
+
+    // booking
+    var f = st.f, setF = (k) => (e) => this.setState({ f: Object.assign({}, f, { [k]: e.target.value }), err: '' });
+    var minDate = MG.minDate();
+    var send = () => {
+      var e = !f.time ? 'Choose when your home goes quiet.' : (!f.date || f.date < minDate) ? 'Pick a day at least 48 hours away.' : !f.area.trim() ? 'Tell us roughly where you are.' : !f.name.trim() ? 'Add your name.' : !MG.emailOk(f.email) ? 'Add an email so we can confirm.' : '';
+      if (e) return this.setState({ err: e });
+      var sent = { email: f.email.trim(), name: f.name.trim().split(' ')[0], services: st.bag.map(b => MG.svc(b.id).name).join(' + '), when: MG.nice(f.date) + ' · ' + f.time.toLowerCase(), where: f.place + ' · ' + f.area.trim(), total: MG.money(total) + ' estimated', date: f.date };
+      MG.save('hour-bag', []);
+      this.setState({ sent: sent, bag: [], err: '' });
+      window.scrollTo(0, 0);
+    };
+    var FAQ = [['How do I book?', 'Send a request here, email info@mobileglow.ca, or DM @mobileglow.to. We reply within 24 hours, Monday to Saturday.'], ['Do you really come to me?', 'Yes — homes, offices, hotels and venues anywhere in Toronto and the GTA.'], ['What do I need to prepare?', 'A clear space, and a power outlet for hair and nail services. That’s it.'], ['How much notice do you need?', 'At least 48 hours. We confirm your exact time by email.'], ['Is it cheaper for two?', 'Often, yes. Two-person rates are per person, and group rates start at two people.'], ['Not sure what to book?', 'Describe how you want to feel in the notes. We’ll suggest the right mix.']];
+
+    return {
+      screen: scr, isHome: scr === 'home', isMenu: scr === 'menu', isBook: scr === 'book', isGift: scr === 'gift', isAbout: scr === 'about',
+      tab: { home: scr === 'home' ? 'page' : null, menu: scr === 'menu' ? 'page' : null, book: scr === 'book' ? 'page' : null, gift: scr === 'gift' ? 'page' : null, about: scr === 'about' ? 'page' : null },
+      greeting: MG.greeting() + (st.name.trim() ? ', ' + st.name.trim().split(' ')[0] : ''),
+      name: st.name, setName: (e) => { MG.save('hour-name', e.target.value); this.setState({ name: e.target.value }); },
+      signed: st.signed, notSigned: !st.signed, sign: () => { MG.save('hour-signed', true); this.setState({ signed: true }); },
+      feels: keys.map(k => ({ name: FEEL[k].name, img: FEEL[k].img, hint: FEEL[k].hint, go: () => { this.setState({ feel: k }); location.hash = '#menu'; } })),
+      feelChips: ['all'].concat(keys).map(k => ({ name: k === 'all' ? 'Everything' : FEEL[k].name, on: st.feel === k, pick: () => this.setState({ feel: k }) })),
+      feelNote: st.feel === 'all' ? 'Twenty treatments, one visit. Combine as many as you like.' : FEEL[st.feel].note,
+      menu: list.map(mkSvc),
+      bagCount: count, countCls: st.bump % 2 ? 'count bump' : 'count', bagTotal: MG.money(total),
+      bagRows: st.bag.map(b => { var s = MG.svc(b.id), ao = MG.addons[s.cat] || []; var ex = ao.filter(a => b.addons.indexOf(a[0]) >= 0).map(a => a[1]); return { name: s.name, img: MG.photo(s.photo), extras: ex.length ? 'With ' + ex.join(', ').toLowerCase() : 'Tap to add little extras', price: MG.money(this.lineTotal(b)), open: () => this.setState({ sheet: s.id }), remove: () => this.toggle(s.id) }; }),
+      showSent: !!st.sent, showEmpty: !st.sent && count === 0, showForm: !st.sent && count > 0,
+      sent: st.sent || {}, sentName: st.sent && st.sent.name ? ', ' + st.sent.name : '',
+      addCal: () => MG.ics('Mobile Glow — your hour (requested)', st.sent.date, st.sent.services + '\nPending confirmation by email.'),
+      again: () => { this.setState({ sent: null }); location.hash = '#menu'; },
+      f: f, minDate: minDate, setDate: setF('date'), setArea: setF('area'), setFName: setF('name'), setEmail: setF('email'), setNotes: setF('notes'), err: st.err, send: send,
+      times: ['Morning', 'Afternoon', 'Evening', 'Flexible'].map(t => ({ name: t, on: f.time === t, pick: () => this.setState({ f: Object.assign({}, f, { time: t }), err: '' }) })),
+      places: ['Home', 'Office', 'Hotel', 'Venue'].map(p => ({ name: p, on: f.place === p, pick: () => this.setState({ f: Object.assign({}, f, { place: p }) }) })),
+      whos: WHO.map(w => ({ name: w[0], on: g.who === w[0], pick: () => this.setState({ g: Object.assign({}, g, { who: w[0], msg: g.msgEdited ? g.msg : defMsg(w[0]) }) }) })),
+      amts: [70, 120, 190, 250].map(v => ({ name: MG.money(v), on: !g.custom && g.amount === v, pick: () => this.setState({ g: Object.assign({}, g, { amount: v, custom: '' }) }) })),
+      g: Object.assign({}, g, { msg: msg }), giftAmountTxt: MG.money(amt), giftTo: g.to.trim() || ({ 'Mom': 'Mom', 'My sister': 'my sister', 'Best friend': 'my best friend', 'A new mom': 'a new mom', 'My partner': 'my love', 'Me': 'me' })[g.who],
+      giftMsgShort: msg.length > 70 ? msg.slice(0, 68) + '…' : msg, covers: covers,
+      setCustom: setG('custom'), setGTo: setG('to'), setGFrom: setG('from'), setGEmail: setG('email'),
+      setGMsg: (e) => this.setState({ g: Object.assign({}, g, { msg: e.target.value, msgEdited: true }) }),
+      gErr: st.gErr, giftSent: st.giftSent, giftEditing: !st.giftSent,
+      sendGift: () => { var e = amt < 10 ? 'Choose an amount of at least $10.' : !MG.emailOk(g.email) ? 'Add your email so we can send it.' : ''; if (e) return this.setState({ gErr: e }); this.setState({ giftSent: true }); window.scrollTo(0, 0); },
+      giftAgain: () => this.setState({ giftSent: false, g: Object.assign({}, g, { to: '', msgEdited: false }) }),
+      faqs: FAQ.map((q, i) => ({ q: q[0], a: q[1], open: st.faq === i, toggle: () => this.setState({ faq: st.faq === i ? -1 : i }) })),
+      showDock: !!dock && !st.sheet, dock: dock || {},
+      sheetOpen: !!st.sheet, sh: sh, closeSheet: () => { this.pending = []; this.setState({ sheet: null }); },
+      toast: st.toast, toastKey: 't' + st.toastKey
+    };
+  }
+}
+</script>
+</body>
+</html>

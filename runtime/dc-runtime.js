@@ -149,7 +149,10 @@
 
   // ---------------------------------------------------------------- morph (patch in place)
   function sameKind(a, b) {
-    return a.nodeType === b.nodeType && (a.nodeType !== 1 || a.nodeName === b.nodeName);
+    if (a.nodeType !== b.nodeType) return false;
+    if (a.nodeType !== 1) return true;
+    // data-key lets a template force a fresh element (and its entry animation), e.g. per screen.
+    return a.nodeName === b.nodeName && a.getAttribute('data-key') === b.getAttribute('data-key');
   }
 
   function morphChildren(target, source) {
@@ -245,7 +248,24 @@
   }
 
   // ---------------------------------------------------------------- boot
+  // Mobile web-app basics shared by every page: no side-scroll, no input zoom, no grey tap flash.
+  var MOBILE_CSS = 'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}' +
+    'html,body{overflow-x:clip;max-width:100%}' +
+    'img,svg,video{max-width:100%}img{min-width:0}' +
+    'a,button,input,select,textarea,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}' +
+    '@media (pointer:coarse){input,select,textarea{font-size:max(16px,1em)!important}}';
+
+  function postLocation() {
+    try {
+      if (window.parent !== window) window.parent.postMessage({ type: 'mg:page', path: location.pathname, hash: location.hash.replace(/^#/, ''), title: document.title }, location.origin);
+    } catch (e) { /* cross-origin parent: ignore */ }
+  }
+
   function boot() {
+    var base = document.createElement('style');
+    base.id = 'dc-mobile';
+    base.textContent = MOBILE_CSS;
+    document.head.insertBefore(base, document.head.firstChild);
     var host = document.querySelector('x-dc');
     var script = document.querySelector('script[type="text/x-dc"]');
     if (!host || !script) return;
@@ -257,9 +277,17 @@
       helmet.parentNode.removeChild(helmet);
     }
 
-    // Move the template markup into an inert <template>.
-    template = document.createElement('template');
-    while (host.firstChild) template.content.appendChild(host.firstChild);
+    // Use an inert <template> child if the page ships one (no stray image requests for {{holes}});
+    // otherwise move the parsed markup into a fresh template.
+    var shipped = null;
+    for (var c = host.firstElementChild; c; c = c.nextElementSibling) if (c.localName === 'template') { shipped = c; break; }
+    if (shipped) {
+      template = shipped;
+      while (host.firstChild) host.removeChild(host.firstChild);
+    } else {
+      template = document.createElement('template');
+      while (host.firstChild) template.content.appendChild(host.firstChild);
+    }
     root = host;
 
     // Default props from data-props.
@@ -295,10 +323,9 @@
     window.addEventListener('pagehide', function () {
       if (typeof instance.componentWillUnmount === 'function') instance.componentWillUnmount();
     });
-    // Tell a parent showcase which page is showing.
-    try {
-      if (window.parent !== window) window.parent.postMessage({ type: 'mg:page', path: location.pathname, title: document.title }, location.origin);
-    } catch (e) { /* cross-origin parent: ignore */ }
+    // Tell a parent showcase which page (and screen) is showing.
+    postLocation();
+    window.addEventListener('hashchange', postLocation);
   }
 
   window.DCLogic = DCLogic;
