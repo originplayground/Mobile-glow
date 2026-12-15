@@ -1,6 +1,6 @@
 # Mobile Glow — website studio
 
-A showcase of six website directions for [mobileglow.ca](https://mobileglow.ca), Toronto's mobile beauty and spa. It lets you click through every concept, react to what you like and build a website brief from your picks.
+A showcase of thirteen website directions for [mobileglow.ca](https://mobileglow.ca), Toronto's mobile beauty and spa. It lets you click through every concept, react to what you like and build a website brief from your picks.
 
 ## What's inside
 
@@ -9,9 +9,11 @@ A showcase of six website directions for [mobileglow.ca](https://mobileglow.ca),
 | 01 Atelier | Editorial luxury, espresso and sand | Sells the high-ticket menu | Home, Menu, Brows & PMU, Bridal, Book |
 | 02 Ritual | Soft peach, arches, serif capitals | Monthly Glow Club membership | Home, Ritual menu, Glow Club, Bridal journey, Book |
 | 03 Glow Match | Dark with lilac face-mapping | Quiz-led guided selling | Home, Quiz, Your plan, All services, Book |
-| 04 Glow Shop | Lilac online-store style | Visit cart with add-ons and gift cards | Home, Menu, Service detail, Gift cards, Visit cart |
-| 05 Glow Squad | Bold espresso and blush | Group and event bookings | Home, Group builder, Bridal party, Offices, Quote |
-| 06 Glow Lines | Toronto transit-map style | Local search and same-week bookings | Home, Coverage, Times, Price board, Book |
+| 04 Glow Shop ★ | Lilac online-store style | Visit cart with add-ons and gift cards | Home, Shop, Gift cards, Saved, Bag |
+| 05 Glow Squad ★ | Bold espresso and blush | Group and event bookings | Home, Squad, Bridal, Office, Quote |
+| 06 Glow Lines ★ | Toronto transit-map style | Local search and same-week bookings | Home, Departures, Price board, Map, Ticket |
+
+★ Rebuilt phone-first as apps (`concepts/<id>/app.html`): tab bars, sheets you drag to close, booking in a few taps. The original desktop pages are still in each folder.
 
 ### Batch 2 — made for her, built for her phone
 
@@ -22,9 +24,23 @@ A showcase of six website directions for [mobileglow.ca](https://mobileglow.ca),
 | 09 At Ease | Comfort and trust: a visit walkthrough, a comfort card (quiet or chatty, scent-free, hair texture, access) attached to bookings | Home, Your visit, Comfort, Services, Book |
 | 10 Glow Circle | Her people: everyone picks their own services, choose who pays, chip in for a gift, circle perks | Home, Circle, Chip in, Perks, Book |
 
-Batch 2 concepts are single-page web apps (`concepts/<id>/app.html`, screens in the URL hash) designed at iPhone size first: sticky header, bottom tab bar, bottom sheets, safe-area aware, no side-scrolling, and they keep what she picked between screens. On desktop they show as a centred phone-width app.
+### Batch 3 — get found, get booked, get shared
+
+Built from the growth playbook (`#/playbook` in the showcase): what Glamsquad, Priv, Soothe, Zeel, Secret Spa, LeSalon and Blys do to win and keep clients, styled after App Store screenshot sets.
+
+| Concept | What it does for the business | Screens |
+|---|---|---|
+| 11 Glow Crush | Swipe real looks, get matched to a service and artist, give $20 / get $20 referral code (suggested) | Home, Find, Match, Refer, Book |
+| 12 Glow Rhythm | Self-care calendar: what's due, events with suggestions, standing visits, a stamp card that unlocks row by row, Glo the mascot | Today, Plan, Rhythms, Glow card, Book |
+| 13 Glow Wall | Polaroid wall of real looks, a neighbourhood map of recent sessions, saved looks for the artist, make-and-share your own polaroid | Wall, Around, Saved, Make, Book |
+
+The phone-first concepts (batches 2 and 3, and the three rebuilt ones) are single-page web apps (`concepts/<id>/app.html`, screens in the URL hash) designed at iPhone size first: sticky header, bottom tab bar, bottom sheets, safe-area aware, no side-scrolling, and they keep what she picked between screens. On desktop they show as a centred phone-width app.
 
 Every page works: calculators, the quiz, carts, booking forms and checks. Prices and policies come from the live site. Photos come from @mobileglow.to and the current site.
+
+## Design rules
+
+`DESIGN.md` lists the design skills used on this project, in order, and the rules every screen follows. `python3 scripts/audit.py` checks every app screen at 320, 375 and 430 px for sideways overflow and console errors.
 
 ## How the picks work
 

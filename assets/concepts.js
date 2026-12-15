@@ -1,4 +1,4 @@
-/* The six Mobile Glow concepts: pages, look, and the features each one introduces. */
+/* The Mobile Glow concepts: pages, look, and the features each one introduces. */
 window.MG_PAGE_TYPES = {
   home: { label: 'Home', core: true, blurb: 'First impression, services overview, trust and the main call to book.' },
   services: { label: 'Services & prices', core: true, blurb: 'The full menu with every price and add-on.' },
@@ -20,7 +20,15 @@ window.MG_PAGE_TYPES = {
   expect: { label: 'What to expect', blurb: 'A step-by-step walkthrough of a visit.' },
   comfort: { label: 'Comfort profile', blurb: 'Preferences saved once and attached to every booking.' },
   chipin: { label: 'Group gift (chip in)', blurb: 'Friends pool money toward one treat.' },
-  perks: { label: 'Circle perks', blurb: 'Suggested rewards for bigger groups and referrals.' }
+  perks: { label: 'Circle perks', blurb: 'Suggested rewards for bigger groups and referrals.' },
+  wishlist: { label: 'Saved / wishlist', blurb: 'Hearted services or looks she can share or show her artist.' },
+  swipe: { label: 'Swipe looks', blurb: 'A deck of real looks to love or skip.' },
+  match: { label: 'Your match', blurb: 'The service and artist that fit the looks she loved.' },
+  referral: { label: 'Referral', blurb: 'Give-and-get credit for bringing a friend.' },
+  calendar: { label: 'Self-care calendar', blurb: 'Her events and when each service is due.' },
+  rhythms: { label: 'Rhythms', blurb: 'How often she keeps up with each service.' },
+  loyalty: { label: 'Stamp card', blurb: 'Visits that unlock perks row by row.' },
+  ugc: { label: 'Share your look', blurb: 'A polaroid she makes after her visit and posts.' }
 };
 
 window.MG_CONCEPTS = [
@@ -94,6 +102,7 @@ window.MG_CONCEPTS = [
     ]
   },
   {
+    app: true, rebuilt: true,
     batch: 1,
     id: 'shop', no: '04', name: 'Glow Shop', tagline: 'Services as products',
     pitch: 'Bright lilac, familiar online-store feel. Clients fill a visit cart, with extras offered at checkout and gift cards up front.',
@@ -101,22 +110,24 @@ window.MG_CONCEPTS = [
     palette: ['#F3EEFB', '#5A22CF', '#1B1530', '#E9DEFB'], fonts: 'Plus Jakarta Sans',
     ink: '#5A22CF', bg: '#F3EEFB',
     pages: [
-      { file: 'Home', label: 'Home', type: 'home' },
-      { file: 'Menu', label: 'Menu', type: 'services' },
-      { file: 'Detail', label: 'Service detail', type: 'treatment' },
-      { file: 'Gifts', label: 'Gift cards', type: 'gifts' },
-      { file: 'Cart', label: 'Visit cart', type: 'booking' }
+      { file: 'home', label: 'Home', type: 'home' },
+      { file: 'shop', label: 'Shop', type: 'services' },
+      { file: 'gifts', label: 'Gift cards', type: 'gifts' },
+      { file: 'saved', label: 'Saved', type: 'wishlist' },
+      { file: 'bag', label: 'Bag', type: 'booking' }
     ],
     features: [
-      { id: 'sh-cart', label: 'Add-to-visit cart', page: 'Menu' },
-      { id: 'sh-tabbar', label: 'Floating bottom tab bar (app feel)', page: 'Home' },
-      { id: 'sh-variants', label: 'Service options and extras checkboxes', page: 'Detail' },
-      { id: 'sh-gift', label: 'Gift card builder with live preview', page: 'Gifts' },
-      { id: 'sh-savings', label: 'Bundle savings badges', page: 'Home' },
-      { id: 'sh-upsell', label: '"Often added" extras at checkout', page: 'Cart' }
+      { id: 'sh-search', label: 'Search the whole menu', page: 'home' },
+      { id: 'sh-tabbar', label: 'Bottom tab bar (app feel)', page: 'home' },
+      { id: 'sh-savings', label: 'Bundle savings badges', page: 'home' },
+      { id: 'sh-variants', label: 'Service sheet with add-ons', page: 'shop' },
+      { id: 'sh-gift', label: 'Gift card builder with live preview', page: 'gifts' },
+      { id: 'sh-wish', label: 'Wishlist she can share', page: 'saved' },
+      { id: 'sh-cart', label: 'Bag with add-ons and booking', page: 'bag' }
     ]
   },
   {
+    app: true, rebuilt: true,
     batch: 1,
     id: 'squad', no: '05', name: 'Glow Squad', tagline: 'Groups & events',
     pitch: 'Bold espresso and blush with big italic type. Built for bridal parties, birthdays and offices: one trip, many clients.',
@@ -124,21 +135,23 @@ window.MG_CONCEPTS = [
     palette: ['#2B1A14', '#F6B9A0', '#FBF3EC', '#C76A4C'], fonts: 'Fraunces Italic + DM Sans',
     ink: '#F6B9A0', bg: '#2B1A14',
     pages: [
-      { file: 'Home', label: 'Home', type: 'home' },
-      { file: 'Builder', label: 'Group builder', type: 'group' },
-      { file: 'Bridal', label: 'Bridal party', type: 'bridal' },
-      { file: 'Corporate', label: 'Offices', type: 'corporate' },
-      { file: 'Quote', label: 'Get a quote', type: 'booking' }
+      { file: 'home', label: 'Home', type: 'home' },
+      { file: 'build', label: 'Squad', type: 'group' },
+      { file: 'bridal', label: 'Bridal', type: 'bridal' },
+      { file: 'office', label: 'Office', type: 'corporate' },
+      { file: 'quote', label: 'Quote', type: 'booking' }
     ],
     features: [
-      { id: 'sq-slider', label: 'Quick "squad math" slider', page: 'Home' },
-      { id: 'sq-builder', label: 'Group builder with names and services', page: 'Builder' },
-      { id: 'sq-schedule', label: 'Bridal morning schedule', page: 'Bridal' },
-      { id: 'sq-office', label: 'Office packages with budget estimate', page: 'Corporate' },
-      { id: 'sq-quote', label: 'Quote request with reference number', page: 'Quote' }
+      { id: 'sq-slider', label: 'Quick "squad math" stepper', page: 'home' },
+      { id: 'sq-builder', label: 'Group builder with names and services', page: 'build' },
+      { id: 'sq-rate', label: 'Group rate that unlocks as friends join', page: 'build' },
+      { id: 'sq-schedule', label: 'Bridal morning schedule', page: 'bridal' },
+      { id: 'sq-office', label: 'Office packages with budget estimate', page: 'office' },
+      { id: 'sq-quote', label: 'Quote request you can send to the group chat', page: 'quote' }
     ]
   },
   {
+    app: true, rebuilt: true,
     batch: 1,
     id: 'city', no: '06', name: 'Glow Lines', tagline: 'Local Toronto',
     pitch: 'Transit-map lines and bold grotesque type. Neighbourhood pages help her show up in local search; a times board drives same-week bookings.',
@@ -146,18 +159,19 @@ window.MG_CONCEPTS = [
     palette: ['#FBF8F3', '#111111', '#E8A400', '#1F8A4C', '#B0306A'], fonts: 'Bricolage Grotesque',
     ink: '#111111', bg: '#E8A400',
     pages: [
-      { file: 'Home', label: 'Home', type: 'home' },
-      { file: 'Coverage', label: 'Coverage', type: 'coverage' },
-      { file: 'Times', label: 'Times', type: 'times' },
-      { file: 'Prices', label: 'Price board', type: 'services' },
-      { file: 'Book', label: 'Book', type: 'booking' }
+      { file: 'home', label: 'Home', type: 'home' },
+      { file: 'times', label: 'Departures', type: 'times' },
+      { file: 'prices', label: 'Price board', type: 'services' },
+      { file: 'areas', label: 'Map', type: 'coverage' },
+      { file: 'ticket', label: 'Ticket', type: 'booking' }
     ],
     features: [
-      { id: 'ci-check', label: '"Do we come to you?" area checker', page: 'Home' },
-      { id: 'ci-areas', label: 'Neighbourhood pages for local search', page: 'Coverage' },
-      { id: 'ci-times', label: 'Times board of open slots', page: 'Times' },
-      { id: 'ci-trip', label: 'Transit-style price board', page: 'Prices' },
-      { id: 'ci-ticket', label: 'Ticket-style booking', page: 'Book' }
+      { id: 'ci-check', label: '"Do we come to you?" area checker', page: 'home' },
+      { id: 'ci-next', label: 'Next departures on the home screen', page: 'home' },
+      { id: 'ci-times', label: 'Departures board of open slots', page: 'times' },
+      { id: 'ci-trip', label: 'Transit-style price board with stops', page: 'prices' },
+      { id: 'ci-areas', label: 'Neighbourhood map for local search', page: 'areas' },
+      { id: 'ci-ticket', label: 'Ticket-style booking with a stamped pass', page: 'ticket' }
     ]
   },
   {
@@ -248,6 +262,73 @@ window.MG_CONCEPTS = [
       { id: 'gc-invite', label: 'Text-the-circle invite', page: 'plan' },
       { id: 'gc-chipin', label: 'Chip-in group gift with progress', page: 'gift' },
       { id: 'gc-perks', label: 'Circle perks (suggested loyalty)', page: 'perks' }
+    ]
+  },
+  {
+    batch: 3, app: true,
+    id: 'match', no: '11', name: 'Glow Crush', tagline: 'Find. Match. Glow.',
+    pitch: 'Swipe real looks from the Instagram, get matched to the service and artist, then book. A give-$20-get-$20 referral turns every client into the next one.',
+    lever: 'Turns browsing into a booking and clients into referrals',
+    palette: ['#0E0D11', '#C8F169', '#FFD15C', '#F7B7E1'], fonts: 'Unbounded + Inter Tight',
+    ink: '#C8F169', bg: '#0E0D11',
+    pages: [
+      { file: 'home', label: 'Home', type: 'home' },
+      { file: 'swipe', label: 'Find', type: 'swipe' },
+      { file: 'match', label: 'Match', type: 'match' },
+      { file: 'refer', label: 'Refer', type: 'referral' },
+      { file: 'book', label: 'Book', type: 'booking' }
+    ],
+    features: [
+      { id: 'gm-swipe', label: 'Swipe deck of real looks (drag or tap)', page: 'swipe' },
+      { id: 'gm-match', label: 'Your match: service + artist card', page: 'match' },
+      { id: 'gm-refer', label: 'Give $20, get $20 referral code', page: 'refer' },
+      { id: 'gm-reviews', label: 'Five-star review cards', page: 'home' },
+      { id: 'gm-steps', label: 'Find, match, glow explainer', page: 'home' }
+    ]
+  },
+  {
+    batch: 3, app: true,
+    id: 'rhythm', no: '12', name: 'Glow Rhythm', tagline: 'Self-care on a schedule',
+    pitch: 'A self-care calendar that knows her nails are due in four days and her friend’s wedding is in twelve. Rhythms, reminders and a stamp card that unlocks row by row.',
+    lever: 'Repeat bookings and standing visits',
+    palette: ['#EAF3FF', '#2457F5', '#FF8E8E', '#FFE59A'], fonts: 'Nunito',
+    ink: '#2457F5', bg: '#EAF3FF',
+    pages: [
+      { file: 'today', label: 'Today', type: 'home' },
+      { file: 'plan', label: 'Plan', type: 'calendar' },
+      { file: 'rituals', label: 'Rhythms', type: 'rhythms' },
+      { file: 'stamps', label: 'Glow card', type: 'loyalty' },
+      { file: 'book', label: 'Book', type: 'booking' }
+    ],
+    features: [
+      { id: 'gr-due', label: 'What’s due soon, with progress bars', page: 'today' },
+      { id: 'gr-glo', label: 'Glo, a friendly mascot who nudges', page: 'today' },
+      { id: 'gr-cal', label: 'Month calendar with events and suggestions', page: 'plan' },
+      { id: 'gr-rhythm', label: 'Set how often for each service', page: 'rituals' },
+      { id: 'gr-stamps', label: 'Stamp card that unlocks row by row', page: 'stamps' },
+      { id: 'gr-standing', label: 'Standing-visit booking', page: 'book' }
+    ]
+  },
+  {
+    batch: 3, app: true,
+    id: 'wall', no: '13', name: 'Glow Wall', tagline: 'Real looks, real living rooms',
+    pitch: 'A polaroid wall of real client looks under a Toronto sky. See what\u2019s been booked nearby, save favourites for your artist, and make your own polaroid to share and tag.',
+    lever: 'Social proof and shareable posts that bring new clients',
+    palette: ['#EEF6FD', '#111317', '#E8473B', '#FFE7A3'], fonts: 'Schibsted Grotesk + Caveat',
+    ink: '#111317', bg: '#CFE6FA',
+    pages: [
+      { file: 'wall', label: 'Wall', type: 'home' },
+      { file: 'around', label: 'Around you', type: 'coverage' },
+      { file: 'saved', label: 'Saved', type: 'wishlist' },
+      { file: 'make', label: 'Make', type: 'ugc' },
+      { file: 'book', label: 'Book', type: 'booking' }
+    ],
+    features: [
+      { id: 'gw-wall', label: 'Polaroid wall with filters', page: 'wall' },
+      { id: 'gw-lightbox', label: 'Tap a photo to see and book that look', page: 'wall' },
+      { id: 'gw-map', label: 'Neighbourhood map of recent sessions', page: 'around' },
+      { id: 'gw-saved', label: 'Saved looks shared with the artist', page: 'saved' },
+      { id: 'gw-make', label: 'Make-your-own polaroid to post and tag', page: 'make' }
     ]
   }
 ];

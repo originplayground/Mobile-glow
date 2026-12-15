@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0E0D11">
+<title>Glow Crush — Mobile Glow</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&amp;family=Inter+Tight:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../shared/shell.css">
+<style>
+/* Radius scale: pills 999 · cards 24 · photos 20 · inputs 14. One accent: lime #C8F169 on near-black. Sticker colours are content, never actions. */
+:root { --bg: #0E0D11; --card: #1A1820; --ink: #F5F3F7; --muted: #A29DAD; --line: #2C2934; --accent: #C8F169; --accent-ink: #0E0D11; --chip: #24212B; --display: 'Unbounded', system-ui, sans-serif; --sans: 'Inter Tight', system-ui, sans-serif; --radius: 24px; --tab-on: #C8F169; color-scheme: dark; }
+body { background: #050507; }
+.bar.glass { background: rgba(14, 13, 17, .78); }
+.tabs { background: rgba(14, 13, 17, .9); border-top: 1px solid var(--line); }
+.input { background: var(--card); color: var(--ink); border-color: var(--line); }
+.h { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: 1; text-transform: none; }
+.hl { color: var(--accent); }
+.bub { position: absolute; z-index: 2; padding: 10px 14px; border-radius: 18px; font-weight: 700; font-size: 14px; color: #0E0D11; box-shadow: 0 10px 24px rgba(0, 0, 0, .35); animation: pop .5s var(--spring) both; white-space: nowrap; }
+.bub::after { content: ''; position: absolute; bottom: -7px; width: 14px; height: 14px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.bub.l::after { left: 18px; } .bub.r::after { right: 18px; }
+@keyframes pop { from { opacity: 0; transform: scale(.6) rotate(-6deg); } }
+.heroimg { position: relative; margin: 18px 0 0; height: 360px; }
+.heroimg img { position: absolute; border-radius: 20px; object-fit: cover; box-shadow: 0 20px 40px rgba(0, 0, 0, .5); }
+.step { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: center; padding: 16px; background: var(--card); border-radius: 24px; }
+.step .n { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 20px; color: #0E0D11; }
+.rev { flex: none; width: 260px; padding: 18px; border-radius: 24px; background: var(--card); scroll-snap-align: start; }
+.stars { color: #FFD15C; letter-spacing: 2px; font-size: 15px; }
+.rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -18px; padding: 0 18px; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.deck { position: relative; height: min(58vh, 480px); margin-top: 16px; }
+.card-s { position: absolute; inset: 0; border-radius: 28px; overflow: hidden; background: #222; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; will-change: transform; }
+.card-s img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.card-s::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, .8)); pointer-events: none; }
+.card-s .cap { position: absolute; left: 18px; right: 18px; bottom: 18px; z-index: 1; }
+.card-s.back { transform: scale(.94) translateY(16px); opacity: .7; transition: transform .3s var(--ease), opacity .3s; pointer-events: none; }
+.stamp { position: absolute; top: 24px; z-index: 2; padding: 8px 14px; border: 3px solid; border-radius: 12px; font-family: var(--display); font-weight: 800; font-size: 22px; opacity: 0; transition: opacity .12s; }
+.stamp.yes { left: 20px; color: #C8F169; transform: rotate(-12deg); } .stamp.no { right: 20px; color: #FF8A8A; transform: rotate(12deg); }
+.card-s[data-lean="yes"] .stamp.yes, .card-s[data-lean="no"] .stamp.no { opacity: 1; }
+.ctl { display: flex; justify-content: center; gap: 22px; margin-top: 18px; }
+.ctl button { width: 64px; height: 64px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; transition: transform .12s ease-out; }
+.ctl button:active { transform: scale(.92); }
+.ctl svg { width: 28px; height: 28px; fill: none; stroke-width: 2.6; stroke-linecap: round; }
+.meter { height: 8px; border-radius: 999px; background: var(--chip); overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .5s var(--ease); }
+.pro { border-radius: 24px; overflow: hidden; background: var(--card); }
+.pro img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.coin { width: 72px; height: 72px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F3FFB8, #C8F169 55%, #8DB83A); display: grid; place-items: center; font-family: var(--display); font-weight: 800; color: #0E0D11; box-shadow: 0 10px 30px rgba(200, 241, 105, .25); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #0E0D11; }
+.toast { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 72px); }
+.chip { display: inline-flex; align-items: center; background: var(--chip); color: var(--ink); border-color: var(--line); }
+.chip[aria-pressed="true"] { background: var(--accent); color: #0E0D11; border-color: var(--accent); }
+.btn.line { color: var(--ink); border-color: var(--line); }
+</style>
+<script src="../shared/menu.js"></script>
+<script src="../../runtime/dc-runtime.js" defer></script>
+<style>x-dc:not([data-ready]){visibility:hidden}</style>
+</head>
+<body>
+<x-dc><template>
+<div class="app">
+<header class="bar glass">
+<a href="#home" style="text-decoration: none; color: inherit"><b class="h" style="font-size: 17px">glow<span class="hl">crush</span></b></a>
+<span style="font-size: 13px; color: var(--muted)">Toronto + GTA</span>
+</header>
+
+<main class="screen" data-key="{{screen}}">
+
+<sc-if value="{{isHome}}">
+<section class="rise"><h1 class="h" style="font-size: clamp(40px, 12.4vw, 54px)">Find.<br>Match.<br><span class="hl">Glow.</span></h1>
+<p style="margin-top: 14px; color: var(--muted); font-size: 17px">Swipe looks you love. We match you with the service and the artist, then they come to you.</p></section>
+<div class="heroimg rise d1" aria-hidden="true">
+<img src="../../assets/photos/soft-glam-robe.jpg" alt="" style="left: 0; top: 30px; width: 58%; height: 300px; transform: rotate(-4deg)">
+<img src="../../assets/photos/hero-blowout.jpg" alt="" style="right: 0; top: 0; width: 52%; height: 250px; transform: rotate(5deg)">
+<span class="bub l" style="left: 6px; top: 0; background: #FFD15C; animation-delay: .3s">this one!!</span>
+<span class="bub r" style="right: 8px; top: 268px; background: #F7B7E1; animation-delay: .5s">at my place?</span>
+<span class="bub l" style="left: 30%; top: 330px; background: #C8F169; animation-delay: .7s">booked ✓</span>
+</div>
+<a href="#swipe" class="btn rise d2" style="margin-top: 26px">Start matching</a>
+
+<section class="sec">
+<h2 class="h" style="font-size: 24px">Three taps to your <span class="hl">look</span></h2>
+<div class="step"><span class="n" style="background: #FFD15C">1</span><span><b>Find</b><span style="display: block; color: var(--muted); font-size: 15px">Swipe real looks from our artists. Right if you love it.</span></span></div>
+<div class="step"><span class="n" style="background: #F7B7E1">2</span><span><b>Match</b><span style="display: block; color: var(--muted); font-size: 15px">We pick the service and the artist who does that look best.</span></span></div>
+<div class="step"><span class="n" style="background: #C8F169">3</span><span><b>Glow</b><span style="display: block; color: var(--muted); font-size: 15px">Pick a time. Your artist arrives with everything.</span></span></div>
+</section>
+
+<section class="sec">
+<h2 class="h" style="font-size: 24px">From the chair</h2>
+<div class="rail">
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="3"><div class="rev"><span class="stars" aria-label="5 stars">★★★★★</span><p style="margin-top: 10px; font-weight: 600; font-size: 16px">{{r.q}}</p><p style="margin-top: 12px; color: var(--muted); font-size: 14px">{{r.who}}</p></div></sc-for>
+</div>
+<p style="font-size: 13px; color: var(--muted)">Placeholders — swap in real Google reviews before launch.</p>
+</section>
+
+<a href="#refer" class="step" style="margin-top: 26px; text-decoration: none; color: inherit; background: linear-gradient(135deg, #22301A, #1A1820)"><span class="coin" style="width: 52px; height: 52px; font-size: 14px">$20</span><span><b>Bring a friend, both glow</b><span style="display: block; color: var(--muted); font-size: 15px">Suggested give-and-get credit →</span></span></a>
+</sc-if>
+
+<sc-if value="{{isSwipe}}">
+<div class="rise" style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><h1 class="h" style="font-size: 30px">Find</h1><span style="color: var(--muted); font-variant-numeric: tabular-nums">{{deckPos}}</span></div>
+<div class="meter" style="margin-top: 10px" aria-hidden="true"><span style="width: {{deckPct}}"></span></div>
+<sc-if value="{{deckLeft}}">
+<div class="deck">
+<sc-if value="{{nextCard}}"><div class="card-s back"><img src="{{nextCard.img}}" alt=""></div></sc-if>
+<div class="card-s top" data-key="{{topCard.k}}" role="group" aria-label="{{topCard.name}}"><img src="{{topCard.img}}" alt="{{topCard.alt}}"><span class="stamp yes">LOVE</span><span class="stamp no">SKIP</span>
+<div class="cap"><span style="display: inline-block; background: {{topCard.col}}; color: #0E0D11; font-weight: 700; font-size: 13px; padding: 5px 10px; border-radius: 999px">{{topCard.tag}}</span><h2 class="h" style="font-size: 26px; margin-top: 8px; color: #fff">{{topCard.name}}</h2></div></div>
+</div>
+<div class="ctl"><button onClick="{{skip}}" aria-label="Skip this look" style="background: var(--card)"><svg viewBox="0 0 24 24" stroke="#FF8A8A"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button onClick="{{love}}" aria-label="Love this look" style="background: var(--accent)"><svg viewBox="0 0 24 24" stroke="#0E0D11"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+<p style="text-align: center; color: var(--muted); font-size: 14px; margin-top: 10px">Drag the card, or use the buttons.</p>
+</sc-if>
+<sc-if value="{{deckDone}}"><div class="rise" style="text-align: center; padding: 40px 0"><div class="coin" style="margin: 0 auto; width: 96px; height: 96px; font-size: 26px">{{loved}}</div><h2 class="h" style="font-size: 28px; margin-top: 18px">looks loved</h2><p style="color: var(--muted); margin-top: 8px">{{doneTxt}}</p><div class="stack" style="gap: 10px; margin-top: 20px"><a href="#match" class="btn">See my match</a><button class="btn line" onClick="{{restart}}">Swipe again</button></div></div></sc-if>
+</sc-if>
+
+<sc-if value="{{isMatch}}">
+<sc-if value="{{noLoves}}"><div class="rise" style="text-align: center; padding: 50px 0"><span class="bub l" style="position: relative; display: inline-block; background: #FFD15C">no matches yet</span><h1 class="h" style="font-size: 28px; margin-top: 24px">Swipe a few looks first</h1><p style="color: var(--muted); margin-top: 8px">Love at least one and we'll match you.</p><a href="#swipe" class="btn" style="margin-top: 20px">Start matching</a></div></sc-if>
+<sc-if value="{{hasLoves}}">
+<section class="rise"><span style="color: var(--muted); font-size: 14px">Your match</span><h1 class="h" style="font-size: 34px; margin-top: 6px">{{m.headline}}</h1></section>
+<div class="chips rise d1" style="margin-top: 14px"><sc-for list="{{m.tags}}" as="t" hint-placeholder-count="3"><span class="chip" aria-pressed="true">{{t}}</span></sc-for></div>
+<div class="pro rise d2" style="margin-top: 16px"><img src="{{m.img}}" alt="{{m.svc}}"><div style="padding: 18px"><div style="display: flex; justify-content: space-between; gap: 10px"><b style="font-size: 20px">{{m.svc}}</b><b class="hl" style="font-variant-numeric: tabular-nums; font-size: 20px">{{m.price}}</b></div><p style="color: var(--muted); margin-top: 6px">{{m.line}}</p></div></div>
+<div class="step rise d3" style="margin-top: 12px"><img src="../../assets/photos/artist-in-uniform.jpg" alt="A Mobile Glow artist in uniform" style="width: 52px; height: 52px; border-radius: 16px; object-fit: cover"><span><b>[Artist name]</b><span style="display: block; color: var(--muted); font-size: 14px">Your matched artist · [years] years · [specialty]. Photo and bio arrive with your confirmation.</span></span></div>
+<sc-if value="{{m.also}}"><p style="color: var(--muted); margin-top: 14px; font-size: 15px">You also loved {{m.also}} — add it on the next screen.</p></sc-if>
+<div class="stack" style="gap: 10px; margin-top: 18px"><a href="#book" class="btn">Book this look</a><a href="#swipe" class="btn line" onClick="{{restart}}">Swipe again</a></div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isRefer}}">
+<section class="rise" style="text-align: center"><div style="display: flex; justify-content: center; gap: 0; margin-top: 10px"><span class="coin" style="transform: rotate(-10deg)">$20</span><span class="coin" style="transform: rotate(8deg); margin-left: -14px">$20</span></div>
+<h1 class="h" style="font-size: 32px; margin-top: 18px">Give $20.<br><span class="hl">Get $20.</span></h1>
+<p style="color: var(--muted); margin-top: 10px">Your friend gets $20 off their first visit. When they've had it, you get $20 too.</p>
+<p style="font-size: 13px; color: #FFD15C; margin-top: 8px">Suggested program — amounts are for the owner to set.</p></section>
+<div class="card rise d1" style="padding: 18px; margin-top: 20px; background: var(--card)"><label class="field">Your first name<input class="input" value="{{refName}}" onChange="{{setRefName}}" placeholder="So friends know it's you" autocomplete="given-name"></label>
+<div style="margin-top: 14px; padding: 14px; border-radius: 14px; border: 1.5px dashed var(--line); font-family: var(--display); font-weight: 700; letter-spacing: .04em; text-align: center; font-size: 20px">{{code}}</div>
+<button class="btn" onClick="{{shareRef}}" style="margin-top: 14px">Share my code</button></div>
+<section class="sec"><div style="display: flex; justify-content: space-between"><b>Friends who glowed</b><span style="color: var(--muted); font-variant-numeric: tabular-nums">{{refCount}} of 5</span></div><div class="meter"><span style="width: {{refPct}}"></span></div><p style="color: var(--muted); font-size: 14px">Five friends unlocks a free blowout (suggested).</p>
+<button class="btn line" onClick="{{simRef}}">Preview a friend booking</button></section>
+</sc-if>
+
+<sc-if value="{{isBook}}">
+<sc-if value="{{sent}}"><div class="rise" style="text-align: center; padding-top: 30px"><span class="bub l" style="position: relative; display: inline-block; background: #C8F169">it's a match ✓</span><h1 class="h" style="font-size: 30px; margin-top: 22px">Request sent</h1><p style="color: var(--muted); margin-top: 10px">{{sent.what}} on {{sent.when}}. We'll email {{sent.email}} within 24 hours, Monday to Saturday, with your artist and exact time.</p><div class="stack" style="gap: 10px; margin-top: 20px"><button class="btn" onClick="{{addCal}}">Add to my calendar</button><a href="#refer" class="btn line">Give a friend $20</a></div></div></sc-if>
+<sc-if value="{{notSent}}">
+<section class="rise"><h1 class="h" style="font-size: 30px">Book it</h1></section>
+<div class="stack rise d1" style="gap: 8px; margin-top: 14px"><sc-for list="{{bookList}}" as="b" hint-placeholder-count="2"><button class="step" onClick="{{b.toggle}}" aria-pressed="{{b.on}}" style="border: 1.5px solid {{b.bd}}; font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; grid-template-columns: 52px minmax(0, 1fr) auto"><img src="{{b.img}}" alt="" style="width: 52px; height: 52px; border-radius: 14px; object-fit: cover"><span><b>{{b.name}}</b><span style="display: block; color: var(--muted); font-size: 14px">{{b.state}}</span></span><b style="font-variant-numeric: tabular-nums">{{b.price}}</b></button></sc-for></div>
+<div class="stack rise d2" style="gap: 16px; margin-top: 18px">
+<label class="field">Date <span style="font-weight: 400; color: var(--muted); font-size: 13px">48 h+ away</span><input class="input" type="date" min="{{minDate}}" value="{{f.date}}" onChange="{{setDate}}"></label>
+<div class="field"><span>Time of day</span><div class="seg"><sc-for list="{{tods}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.name}}</button></sc-for></div></div>
+<label class="field">Neighbourhood<input class="input" value="{{f.area}}" onChange="{{setArea}}" placeholder="e.g. Queen West"></label>
+<label class="field">Name<input class="input" value="{{f.name}}" onChange="{{setName}}" autocomplete="name"></label>
+<label class="field">Email<input class="input" type="email" inputmode="email" value="{{f.email}}" onChange="{{setEmail}}" autocomplete="email"></label>
+<sc-if value="{{err}}"><p class="error" role="alert">{{err}}</p></sc-if>
+<button class="btn split" onClick="{{send}}">Request my match<span class="pill-in" style="background: rgba(0, 0, 0, .12)">{{total}}</span></button>
+</div>
+</sc-if>
+</sc-if>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+<a class="tab" href="#home" aria-current="{{tab.home}}"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+<a class="tab" href="#swipe" aria-current="{{tab.swipe}}"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="3"/><path d="M3 8v8M21 8v8"/></svg>Find</a>
+<a class="tab" href="#match" aria-current="{{tab.match}}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Match</a>
+<a class="tab" href="#refer" aria-current="{{tab.refer}}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.7c0 2.3-5 1.3-5 3.6 0 1 1 1.7 2.5 1.7s2.5-.5 2.5-1.5"/></svg>Refer</a>
+<a class="tab" href="#book" aria-current="{{tab.book}}"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Book</a>
+</nav>
+<sc-if value="{{toast}}"><div class="toast" role="status" data-key="{{toastKey}}" style="background: var(--accent); color: #0E0D11">{{toast}}</div></sc-if>
+</div>
+<p class="desk-note" style="color: var(--muted)">Concept 11 · Glow Crush. Open it on your phone for the real feel.</p>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  state = { screen: this.readHash(), i: 0, loves: MG.load('gm-loves', []), pick: null, refName: '', refCount: 0, f: { date: '', tod: '', area: '', name: '', email: '' }, err: '', sent: null, toast: '', toastKey: 0 };
+  readHash() { var h = location.hash.replace('#', ''); return ['home', 'swipe', 'match', 'refer', 'book'].indexOf(h) >= 0 ? h : 'home'; }
+  componentDidMount() { this.onHash = () => { this.setState({ screen: this.readHash() }); window.scrollTo(0, 0); }; window.addEventListener('hashchange', this.onHash); MG.swipeDeck('.card-s.top', (dir) => this.decide(dir)); }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); clearTimeout(this.tt); }
+  say(m) { clearTimeout(this.tt); this.setState({ toast: m, toastKey: this.state.toastKey + 1 }); this.tt = setTimeout(() => this.setState({ toast: '' }), 1600); }
+  deck() { return [['soft-glam-robe', 'Soft glam at home', 'Makeup', 'occasion', '#F7B7E1'], ['hero-blowout', 'Bouncy blowout', 'Hair', 'blowout', '#FFD15C'], ['nails', 'Clean, glossy nails', 'Nails', 'manipedi', '#C8F169'], ['brow-lamination', 'Laminated brows', 'Brows', 'lashlift', '#B9D7FF'], ['glam-lashes', 'Full glam + lashes', 'Makeup', 'occasion', '#F7B7E1'], ['facial', 'Glass-skin facial', 'Facials', 'facial', '#BDF2DA'], ['hair-waves', 'Soft waves', 'Hair', 'cut', '#FFD15C'], ['massage', 'Melt-away massage', 'Massage', 'relax', '#B9D7FF'], ['lip-blush-closeup', 'Lip blush', 'PMU', 'lipblush', '#F7B7E1'], ['bride-soft-glam', 'Bridal soft glam', 'Bridal', 'bridalglam', '#C8F169']]; }
+  decide(dir) {
+    var D = this.deck(), st = this.state; if (st.i >= D.length) return;
+    var loves = dir > 0 ? st.loves.concat([st.i]) : st.loves;
+    MG.save('gm-loves', loves); this.setState({ i: st.i + 1, loves: loves, pick: null });
+    if (dir > 0) this.say('Loved');
+  }
+  renderVals() {
+    var st = this.state, scr = st.screen, tabOf = (k) => scr === k ? 'page' : null, D = this.deck();
+    var top = D[st.i], nx = D[st.i + 1];
+    var tally = {}; st.loves.forEach(k => { var id = D[k][3]; tally[id] = (tally[id] || 0) + 1; });
+    var ranked = Object.keys(tally).sort((a, b) => tally[b] - tally[a]), best = ranked[0] ? MG.svc(ranked[0]) : null;
+    var lovedLooks = st.loves.map(k => D[k]), bestLook = best ? lovedLooks.filter(l => l[3] === best.id)[0] : null;
+    var heads = { makeup: 'Soft-glam girl', hair: 'Blowout believer', nails: 'Polished minimalist', brows: 'Brow-forward', facials: 'Skin-first', massage: 'Unwind-er', bridal: 'Bride energy' };
+    var picks = st.pick || (ranked.slice(0, 1));
+    var total = picks.reduce((t, id) => t + MG.svc(id).price, 0);
+    var f = st.f, setF = (k) => (e) => this.setState({ f: Object.assign({}, f, { [k]: e.target.value }), err: '' }), minDate = MG.minDate();
+    var code = ((st.refName.trim() || 'GLOW').replace(/[^a-z]/gi, '').toUpperCase().slice(0, 8) || 'GLOW') + '20';
+    return {
+      screen: scr, isHome: scr === 'home', isSwipe: scr === 'swipe', isMatch: scr === 'match', isRefer: scr === 'refer', isBook: scr === 'book',
+      tab: { home: tabOf('home'), swipe: tabOf('swipe'), match: tabOf('match'), refer: tabOf('refer'), book: tabOf('book') },
+      reviews: [{ q: '“[She came to my condo and I didn’t have to move.]”', who: '[Name] · [Neighbourhood]' }, { q: '“[Best blowout I’ve had, and I was in my robe.]”', who: '[Name] · [Neighbourhood]' }, { q: '“[Booked the whole bridal party in one go.]”', who: '[Name] · [Neighbourhood]' }],
+      deckPos: Math.min(st.i + 1, D.length) + ' / ' + D.length, deckPct: Math.round(st.i / D.length * 100) + '%', deckLeft: !!top, deckDone: !top,
+      topCard: top ? { k: 'c' + st.i, img: MG.photo(top[0]), alt: top[1], name: top[1], tag: top[2], col: top[4] } : null, nextCard: nx ? { img: MG.photo(nx[0]) } : null,
+      skip: () => this.decide(-1), love: () => this.decide(1),
+      loved: st.loves.length, doneTxt: st.loves.length ? 'Your match is ready.' : 'Nothing caught your eye? Swipe again — new looks get added often.',
+      restart: () => { MG.save('gm-loves', []); this.setState({ i: 0, loves: [], pick: null }); },
+      noLoves: !best, hasLoves: !!best,
+      m: best ? { headline: heads[best.cat] || 'Your look', tags: ranked.slice(0, 3).map(id => MG.cats.filter(c => c.id === MG.svc(id).cat)[0].name), img: MG.photo(bestLook[0]), svc: best.name, price: MG.money(best.price), line: best.line, also: ranked.slice(1, 3).map(id => MG.svc(id).name.toLowerCase()).join(' and ') } : {},
+      refName: st.refName, setRefName: (e) => this.setState({ refName: e.target.value }), code: code,
+      shareRef: () => MG.copy('Get $20 off your first Mobile Glow visit with my code ' + code + ' — they come to you. ' + location.href.split('#')[0]).then(r => this.say(r === 'shared' ? 'Shared' : r === 'copied' ? 'Code copied' : 'Could not share')),
+      refCount: st.refCount, refPct: (st.refCount / 5 * 100) + '%', simRef: () => { var n = Math.min(5, st.refCount + 1); this.setState({ refCount: n }); this.say(n === 5 ? 'Free blowout unlocked' : '+$20 credit'); },
+      bookList: (ranked.length ? ranked : ['blowout']).slice(0, 3).map(id => { var s = MG.svc(id), on = picks.indexOf(id) >= 0; return { name: s.name, img: MG.photo(s.photo), price: MG.money(s.price), on: on, state: on ? 'In your booking' : 'Tap to add', bd: on ? '#C8F169' : 'transparent', toggle: () => this.setState({ pick: on ? picks.filter(x => x !== id) : picks.concat([id]) }) }; }),
+      total: MG.money(total), f: f, minDate: minDate, setDate: setF('date'), setArea: setF('area'), setName: setF('name'), setEmail: setF('email'),
+      tods: ['Morning', 'Afternoon', 'Evening'].map(t => ({ name: t, on: f.tod === t, pick: () => this.setState({ f: Object.assign({}, f, { tod: t }), err: '' }) })),
+      err: st.err, sent: st.sent || null, notSent: !st.sent,
+      send: () => { var e = !picks.length ? 'Pick at least one service.' : !f.date || f.date < minDate ? 'Pick a date at least 48 hours away.' : !f.tod ? 'Pick a time of day.' : !f.area.trim() ? 'Which neighbourhood?' : !f.name.trim() ? 'Add your name.' : !MG.emailOk(f.email) ? 'Add a valid email.' : ''; if (e) return this.setState({ err: e }); this.setState({ sent: { what: picks.map(id => MG.svc(id).name).join(' + '), when: MG.nice(f.date) + ', ' + f.tod.toLowerCase(), email: f.email.trim(), date: f.date } }); window.scrollTo(0, 0); },
+      addCal: () => MG.ics('Mobile Glow — your match (requested)', st.sent.date, st.sent.what),
+      toast: st.toast, toastKey: 't' + st.toastKey
+    };
+  }
+}
+</script>
+</body>
+</html>

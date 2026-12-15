@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#CFE6FA">
+<title>Glow Wall — Mobile Glow</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Schibsted+Grotesk:wght@400;500;700;800&amp;display=swap">
+<link rel="stylesheet" href="../shared/shell.css">
+<style>
+/* Radius scale: pills 999 · cards 20 · polaroids 3 (paper) · inputs 14. One accent: ink #111 pills; tomato #E8473B only for saved hearts and live pins. */
+:root { --bg: #EEF6FD; --card: #FFFFFF; --ink: #111317; --muted: #5E6672; --line: #DCE6F0; --accent: #111317; --accent-ink: #FFFFFF; --chip: #E2EDF7; --display: 'Schibsted Grotesk', system-ui, sans-serif; --sans: 'Schibsted Grotesk', system-ui, sans-serif; --radius: 20px; --tab-on: #111317; --hand: 'Caveat', cursive; --red: #E8473B; }
+body { background: #CFE6FA; }
+.app { background: linear-gradient(180deg, #BFDDF7 0, #E3F0FB 340px, #EEF6FD 620px); }
+.bar.glass { background: rgba(207, 230, 250, .72); }
+.h { font-weight: 800; letter-spacing: -.04em; line-height: .98; }
+.hand { font-family: var(--hand); font-weight: 700; }
+.clouds { position: absolute; left: 0; right: 0; top: 40px; height: 160px; pointer-events: none; overflow: hidden; }
+.clouds svg { position: absolute; fill: #fff; opacity: .85; animation: drift 40s linear infinite; }
+@keyframes drift { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
+@media (prefers-reduced-motion: reduce) { .clouds svg { animation: none; } }
+.pol { background: #fff; padding: 8px 8px 0; border-radius: 3px; box-shadow: 0 10px 24px rgba(17, 19, 23, .16), 0 1px 2px rgba(17, 19, 23, .1); border: 0; font: inherit; color: var(--ink); cursor: pointer; display: block; text-align: center; transition: transform .2s ease-out; position: relative; }
+.pol:active { transform: scale(.97) rotate(0deg) !important; }
+.pol img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: #eee; }
+.pol .cap { font-family: var(--hand); font-weight: 700; font-size: 22px; line-height: 1; padding: 8px 2px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; padding: 8px 10px; }
+.pin { position: absolute; top: -8px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--red); box-shadow: 0 2px 4px rgba(0, 0, 0, .3); }
+.tape { position: absolute; top: -10px; left: 50%; width: 64px; height: 20px; margin-left: -32px; background: rgba(255, 243, 186, .85); transform: rotate(-4deg); }
+.heart { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); display: grid; place-items: center; cursor: pointer; }
+.heart svg { width: 20px; height: 20px; fill: none; stroke: #111; stroke-width: 2; transition: transform .3s var(--spring); }
+.heart[aria-pressed="true"] svg { fill: var(--red); stroke: var(--red); transform: scale(1.12); }
+.map { position: relative; height: 380px; border-radius: 24px; overflow: hidden; background: #F4F1EA; box-shadow: 0 10px 30px rgba(17, 19, 23, .1); }
+.map svg.base { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mp { position: absolute; transform: translate(-50%, -100%); border: 0; background: none; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+.mp .ph { width: 52px; background: #fff; padding: 3px 3px 10px; border-radius: 2px; box-shadow: 0 6px 14px rgba(0, 0, 0, .22); transition: transform .2s var(--spring); }
+.mp .ph img { width: 46px; height: 46px; object-fit: cover; display: block; }
+.mp[aria-pressed="true"] .ph { transform: scale(1.25); }
+.mp .stem { width: 2px; height: 10px; background: #111; }
+.mp .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(232, 71, 59, .25); }
+.live { animation: live 2s ease-out infinite; }
+@keyframes live { 0% { box-shadow: 0 0 0 0 rgba(232, 71, 59, .5); } 100% { box-shadow: 0 0 0 14px rgba(232, 71, 59, 0); } }
+.light { position: fixed; inset: 0; z-index: 80; background: rgba(17, 19, 23, .7); display: grid; place-items: center; padding: 24px; animation: fade .25s ease both; border: 0; width: 100%; }
+.light .pol { width: min(84vw, 360px); animation: lightIn .4s var(--spring) both; cursor: default; }
+@keyframes lightIn { from { transform: scale(.85) rotate(-6deg); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+.maker { width: min(76vw, 300px); margin: 0 auto; transform: rotate(-2deg); }
+.drop { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; background: var(--chip); color: var(--muted); font-weight: 700; flex-direction: column; gap: 6px; cursor: pointer; }
+.drop svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+</style>
+<script src="../shared/menu.js"></script>
+<script src="../../runtime/dc-runtime.js" defer></script>
+<style>x-dc:not([data-ready]){visibility:hidden}</style>
+</head>
+<body>
+<x-dc><template>
+<div class="app">
+<header class="bar glass">
+<a href="#wall" style="text-decoration: none; color: inherit"><b class="h" style="font-size: 20px">mobile glow</b></a>
+<a href="#saved" class="icon" aria-label="Saved, {{savedCount}}" style="background: rgba(255, 255, 255, .7)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><sc-if value="{{savedCount}}"><span class="count" style="background: var(--red)">{{savedCount}}</span></sc-if></a>
+</header>
+
+<main class="screen" data-key="{{screen}}">
+
+<sc-if value="{{isWall}}">
+<div class="clouds" aria-hidden="true"><svg viewBox="0 0 120 50" style="left: -10px; top: 10px; width: 140px"><path d="M20 40a14 14 0 0 1 4-27 20 20 0 0 1 38-2 16 16 0 0 1 28 10 12 12 0 0 1 4 19z"/></svg><svg viewBox="0 0 120 50" style="right: -20px; top: 70px; width: 120px; animation-duration: 55s"><path d="M20 40a14 14 0 0 1 4-27 20 20 0 0 1 38-2 16 16 0 0 1 28 10 12 12 0 0 1 4 19z"/></svg></div>
+<section class="rise" style="position: relative; text-align: center; padding-top: 18px"><span class="hand" style="font-size: 26px; color: var(--muted)">real looks, real living rooms</span><h1 class="h" style="font-size: clamp(42px, 13vw, 56px); margin-top: 4px">Find your<br>glow people.</h1><p style="color: var(--muted); margin-top: 12px">Every photo here happened at someone's place in Toronto. Tap one to see what they booked.</p></section>
+<div class="chips rise d1" style="margin-top: 16px; justify-content: center"><sc-for list="{{filters}}" as="c" hint-placeholder-count="5"><button class="chip" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="background: {{c.bg}}">{{c.name}}</button></sc-for></div>
+<div class="wall rise d2" style="margin-top: 18px" data-key="{{filter}}">
+<sc-for list="{{wall}}" as="p" hint-placeholder-count="8"><div style="position: relative; transform: rotate({{p.rot}})"><button class="pol" onClick="{{p.open}}" aria-label="{{p.aria}}"><span class="{{p.deco}}"></span><img src="{{p.img}}" alt="" loading="lazy"><div class="cap">{{p.cap}}</div></button></div></sc-for>
+</div>
+<div class="card" style="margin-top: 26px; padding: 18px; text-align: center"><span class="hand" style="font-size: 28px">your turn?</span><p style="color: var(--muted); margin-top: 4px">After your visit, make your own polaroid and tag @mobileglow.to.</p><a href="#make" class="btn" style="margin-top: 14px">Make a polaroid</a></div>
+</sc-if>
+
+<sc-if value="{{isAround}}">
+<section class="rise"><h1 class="h" style="font-size: 40px">See what's<br>around.</h1><p style="color: var(--muted); margin-top: 8px">Glow sessions near you lately. Tap a photo.</p></section>
+<div class="chips rise d1" style="margin-top: 14px"><sc-for list="{{hoods}}" as="h" hint-placeholder-count="4"><button class="chip" onClick="{{h.pick}}" aria-pressed="{{h.on}}">{{h.name}}</button></sc-for></div>
+<div class="map rise d2" style="margin-top: 14px">
+<svg class="base" viewBox="0 0 390 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="390" height="380" fill="#F4F1EA"/>
+<path d="M0 330 C80 310 160 340 250 320 S390 300 390 300 V380 H0z" fill="#BFDDF7"/>
+<rect x="210" y="40" width="120" height="80" rx="18" fill="#D8ECCF"/><rect x="30" y="170" width="70" height="90" rx="16" fill="#D8ECCF"/>
+<g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-10 140 H400"/><path d="M-10 250 H400"/><path d="M120 -10 V330"/><path d="M270 -10 V320"/><path d="M-10 40 L180 200 L400 220"/></g>
+<g font-family="Schibsted Grotesk, sans-serif" font-size="11" font-weight="700" fill="#8B8F96" letter-spacing="1"><text x="140" y="125">BLOOR ST</text><text x="20" y="240">QUEEN ST</text><text x="300" y="300">LAKE ONTARIO</text></g>
+</svg>
+<sc-for list="{{pins}}" as="m" hint-placeholder-count="6"><button class="mp" onClick="{{m.pick}}" aria-pressed="{{m.on}}" aria-label="{{m.aria}}" style="left: {{m.x}}; top: {{m.y}}"><span class="ph"><img src="{{m.img}}" alt=""></span><span class="stem"></span><span class="{{m.dot}}"></span></button></sc-for>
+</div>
+<sc-if value="{{pinSel}}"><div class="card rise" style="padding: 14px; margin-top: 12px; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center" data-key="{{pinSel.k}}"><img src="{{pinSel.img}}" alt="" style="width: 64px; height: 64px; object-fit: cover; border-radius: 12px"><span><b>{{pinSel.what}}</b><span style="display: block; font-size: 14px; color: var(--muted)">{{pinSel.where}} · {{pinSel.when}}</span></span></div></sc-if>
+<p style="font-size: 13px; color: var(--muted); margin-top: 10px">Sample activity, rounded to the neighbourhood — never a client's address.</p>
+<a href="#book" class="btn" style="margin-top: 12px">Book in {{hoodName}}</a>
+</sc-if>
+
+<sc-if value="{{isSaved}}">
+<section class="rise"><h1 class="h" style="font-size: 40px">Keep your<br>favourites.</h1><p style="color: var(--muted); margin-top: 8px">Save looks to show your artist exactly what you want.</p></section>
+<sc-if value="{{noSaved}}"><div class="rise d1" style="text-align: center; padding: 30px 0"><div class="pol" style="width: 170px; margin: 0 auto; transform: rotate(-4deg); cursor: default"><span class="drop" style="aspect-ratio: 1"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div class="cap">nothing yet</div></div><p style="color: var(--muted); margin-top: 18px">Tap a polaroid on the wall, then the heart.</p><a href="#wall" class="btn" style="margin-top: 14px">Browse the wall</a></div></sc-if>
+<sc-if value="{{savedCount}}"><div class="wall rise d1" style="margin-top: 18px"><sc-for list="{{savedList}}" as="p" hint-placeholder-count="2"><div style="position: relative; transform: rotate({{p.rot}})"><button class="pol" onClick="{{p.open}}" aria-label="{{p.aria}}"><span class="pin"></span><img src="{{p.img}}" alt="" loading="lazy"><div class="cap">{{p.cap}}</div></button></div></sc-for></div>
+<a href="#book" class="btn" style="margin-top: 18px">Book these looks</a></sc-if>
+</sc-if>
+
+<sc-if value="{{isMake}}">
+<section class="rise" style="text-align: center"><h1 class="h" style="font-size: 36px">Make your polaroid</h1><p style="color: var(--muted); margin-top: 8px">Add your after photo and a caption. Share it, tag us, we'll feature it.</p></section>
+<div class="pol maker rise d1" style="margin-top: 20px; cursor: default"><span class="tape"></span>
+<sc-if value="{{noPhoto}}"><label class="drop"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Add your photo<input type="file" accept="image/*" onChange="{{pickPhoto}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label></sc-if>
+<sc-if value="{{photo}}"><img src="{{photo}}" alt="Your photo"></sc-if>
+<div class="cap" style="font-size: 26px">{{capShown}}</div></div>
+<div class="stack rise d2" style="gap: 14px; margin-top: 22px">
+<label class="field">Caption<input class="input" value="{{cap}}" onChange="{{setCap}}" maxlength="28" placeholder="me, but glowing"></label>
+<div class="chips"><sc-for list="{{capIdeas}}" as="c" hint-placeholder-count="4"><button class="chip" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div>
+<button class="btn" onClick="{{sharePol}}" disabled="{{noPhoto}}">Share my polaroid</button>
+<sc-if value="{{photo}}"><label class="btn line" style="position: relative">Change photo<input type="file" accept="image/*" onChange="{{pickPhoto}}" style="position: absolute; inset: 0; opacity: 0"></label></sc-if>
+<p style="font-size: 13px; color: var(--muted); text-align: center">Your photo stays on your phone until you share it.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isBook}}">
+<sc-if value="{{sent}}"><div class="rise" style="text-align: center; padding-top: 24px"><div class="pol" style="width: 200px; margin: 0 auto; transform: rotate(3deg); cursor: default"><span class="tape"></span><img src="{{sent.img}}" alt=""><div class="cap">see you {{sent.day}}!</div></div><h1 class="h" style="font-size: 32px; margin-top: 22px">Request sent</h1><p style="color: var(--muted); margin-top: 8px">{{sent.what}}, {{sent.when}}. We'll email {{sent.email}} within 24 hours, Monday to Saturday.</p><div class="stack" style="gap: 10px; margin-top: 18px"><button class="btn" onClick="{{addCal}}">Add to my calendar</button><a href="#wall" class="btn line">Back to the wall</a></div></div></sc-if>
+<sc-if value="{{notSent}}">
+<section class="rise"><h1 class="h" style="font-size: 36px">Book your look</h1><sc-if value="{{savedCount}}"><p style="color: var(--muted); margin-top: 6px">We'll share your saved polaroids with your artist.</p></sc-if></section>
+<div class="chips rise d1" style="margin-top: 14px"><sc-for list="{{svcChips}}" as="c" hint-placeholder-count="8"><button class="chip" onClick="{{c.pick}}" aria-pressed="{{c.on}}">{{c.name}}</button></sc-for></div>
+<div class="stack rise d2" style="gap: 16px; margin-top: 18px">
+<label class="field">Date <span style="font-weight: 400; color: var(--muted); font-size: 13px">48 h+ away</span><input class="input" type="date" min="{{minDate}}" value="{{f.date}}" onChange="{{setDate}}"></label>
+<div class="field"><span>Time of day</span><div class="seg"><sc-for list="{{tods}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.name}}</button></sc-for></div></div>
+<label class="field">Neighbourhood<input class="input" value="{{f.area}}" onChange="{{setArea}}" placeholder="e.g. Roncesvalles"></label>
+<label class="field">Name<input class="input" value="{{f.name}}" onChange="{{setName}}" autocomplete="name"></label>
+<label class="field">Email<input class="input" type="email" inputmode="email" value="{{f.email}}" onChange="{{setEmail}}" autocomplete="email"></label>
+<sc-if value="{{err}}"><p class="error" role="alert">{{err}}</p></sc-if>
+<button class="btn split" onClick="{{send}}">Request booking<span class="pill-in">{{total}}</span></button>
+</div>
+</sc-if>
+</sc-if>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+<a class="tab" href="#wall" aria-current="{{tab.wall}}"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 16h16"/></svg>Wall</a>
+<a class="tab" href="#around" aria-current="{{tab.around}}"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Around</a>
+<a class="tab" href="#saved" aria-current="{{tab.saved}}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Saved</a>
+<a class="tab" href="#make" aria-current="{{tab.make}}"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Make</a>
+<a class="tab" href="#book" aria-current="{{tab.book}}"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Book</a>
+</nav>
+
+<sc-if value="{{lb}}">
+<div class="light" role="dialog" aria-modal="true" aria-label="{{lb.cap}}"><button onClick="{{closeLb}}" aria-label="Close" style="position: absolute; inset: 0; border: 0; background: none; cursor: pointer"></button>
+<div style="position: relative"><div class="pol" style="transform: rotate(-2deg)"><span class="tape"></span><img src="{{lb.img}}" alt="{{lb.alt}}"><div class="cap" style="font-size: 28px">{{lb.cap}}</div><button class="heart" onClick="{{lb.fav}}" aria-pressed="{{lb.saved}}" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+<div class="card" style="margin-top: 16px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px"><span><b>{{lb.svc}}</b><span style="display: block; font-size: 14px; color: var(--muted)">{{lb.where}} · {{lb.price}}</span></span><button class="btn" onClick="{{lb.book}}" style="width: auto; min-height: 44px; padding: 0 18px">Book this</button></div></div>
+</div>
+</sc-if>
+<sc-if value="{{toast}}"><div class="toast" role="status" data-key="{{toastKey}}">{{toast}}</div></sc-if>
+</div>
+<p class="desk-note">Concept 13 · Glow Wall. Open it on your phone for the real feel.</p>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  state = { screen: this.readHash(), filter: 'All', saved: MG.load('gw-saved', []), lb: -1, hood: 0, pin: 0, photo: '', cap: '', want: MG.load('gw-want', ['blowout']), f: { date: '', tod: '', area: '', name: '', email: '' }, err: '', sent: null, toast: '', toastKey: 0 };
+  readHash() { var h = location.hash.replace('#', ''); return ['wall', 'around', 'saved', 'make', 'book'].indexOf(h) >= 0 ? h : 'wall'; }
+  componentDidMount() { this.onHash = () => { this.setState({ screen: this.readHash(), lb: -1 }); window.scrollTo(0, 0); }; window.addEventListener('hashchange', this.onHash); this.onKey = (e) => { if (e.key === 'Escape') this.setState({ lb: -1 }); }; document.addEventListener('keydown', this.onKey); }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); document.removeEventListener('keydown', this.onKey); clearTimeout(this.tt); }
+  say(m) { clearTimeout(this.tt); this.setState({ toast: m, toastKey: this.state.toastKey + 1 }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2000); }
+  polaroidBlob() {
+    var st = this.state;
+    var fontsReady = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 96px Caveat'), document.fonts.load('500 34px "Schibsted Grotesk"')]).catch(() => null) : Promise.resolve();
+    return fontsReady.then(() => new Promise((res) => {
+      var img = new Image(); img.onload = () => {
+        var W = 1080, pad = 60, c = document.createElement('canvas'); c.width = W; c.height = W + 260; var x = c.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        var s = Math.min(img.width, img.height); x.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, pad, pad, W - pad * 2, W - pad * 2);
+        x.fillStyle = '#111317'; x.font = '700 96px Caveat, cursive'; x.textAlign = 'center'; x.fillText(st.cap.trim() || 'me, but glowing', W / 2, W + 90);
+        x.font = '500 34px "Schibsted Grotesk", sans-serif'; x.fillStyle = '#5E6672'; x.fillText('@mobileglow.to · they come to you', W / 2, W + 170);
+        c.toBlob(res, 'image/jpeg', .9);
+      }; img.src = st.photo;
+    }));
+  }
+  renderVals() {
+    var st = this.state, scr = st.screen, tabOf = (k) => scr === k ? 'page' : null;
+    var P = [['soft-glam-robe', 'birthday glam', 'occasion', 'Liberty Village', 'Makeup'], ['hero-blowout', 'sunday blowout', 'blowout', 'The Annex', 'Hair'], ['bridal-party-styling', 'the whole party', 'updo', 'Yorkville', 'Bridal'], ['nails', 'clean girl nails', 'manipedi', 'Leslieville', 'Nails'], ['brows-before-after', 'brows, finally', 'powder', 'North York', 'Brows'], ['glam-lashes', 'gala ready', 'occasion', 'King West', 'Makeup'], ['facial', 'skin day', 'facial', 'Midtown', 'Skin'], ['hair-waves', 'soft waves', 'cut', 'Roncesvalles', 'Hair'], ['bride-outdoor', 'i do', 'bridalglam', 'Oakville', 'Bridal'], ['lip-blush-closeup', 'lip blush', 'lipblush', 'Mississauga', 'Brows'], ['massage', 'melted', 'relax', 'Riverdale', 'Skin'], ['makeup-at-home', 'kitchen glam', 'occasion', 'Etobicoke', 'Makeup']];
+    var ROT = ['-3deg', '2.5deg', '1.5deg', '-2deg', '-1deg', '3deg', '2deg', '-3.5deg'], DECO = ['pin', 'tape', 'tape', 'pin'];
+    var isSaved = (k) => st.saved.indexOf(k) >= 0;
+    var item = (k, i) => { var p = P[k]; return { img: MG.photo(p[0]), cap: p[1], rot: ROT[i % ROT.length], deco: DECO[i % DECO.length], aria: p[1] + ', ' + p[3], open: () => this.setState({ lb: k }) }; };
+    var FC = { All: '#fff', Hair: '#FFE7A3', Makeup: '#FFD6E5', Nails: '#FFE0CC', Brows: '#E3D9FF', Bridal: '#fff', Skin: '#D3F3E1' };
+    var list = P.map((p, k) => k).filter(k => st.filter === 'All' || P[k][4] === st.filter);
+    var H = [['Downtown', [[30, 30, 0], [62, 46, 5], [44, 70, 3]]], ['West end', [[22, 40, 7], [40, 62, 1], [70, 30, 11]]], ['East end', [[60, 38, 3], [78, 58, 10], [35, 30, 6]]], ['GTA', [[18, 30, 8], [55, 52, 9], [82, 35, 4]]]];
+    var hood = H[st.hood], WHEN = ['2 days ago', 'yesterday', 'this week', 'last week'];
+    var pins = hood[1].map((m, i) => ({ x: m[0] + '%', y: m[1] + '%', img: MG.photo(P[m[2]][0]), on: st.pin === i, dot: i === 0 ? 'dot live' : 'dot', aria: MG.svc(P[m[2]][2]).name + ' in ' + P[m[2]][3], pick: () => this.setState({ pin: i }) }));
+    var ps = hood[1][st.pin] || hood[1][0], psP = P[ps[2]];
+    var lb = st.lb >= 0 ? P[st.lb] : null;
+    var want = st.want, total = want.reduce((t, id) => t + MG.svc(id).price, 0);
+    var f = st.f, setF = (k) => (e) => this.setState({ f: Object.assign({}, f, { [k]: e.target.value }), err: '' }), minDate = MG.minDate();
+    var setWant = (w) => { MG.save('gw-want', w); this.setState({ want: w }); };
+    return {
+      screen: scr, isWall: scr === 'wall', isAround: scr === 'around', isSaved: scr === 'saved', isMake: scr === 'make', isBook: scr === 'book',
+      tab: { wall: tabOf('wall'), around: tabOf('around'), saved: tabOf('saved'), make: tabOf('make'), book: tabOf('book') },
+      savedCount: st.saved.length, noSaved: !st.saved.length,
+      filter: st.filter, filters: Object.keys(FC).map(n => ({ name: n, on: st.filter === n, bg: st.filter === n ? '#111317' : FC[n], pick: () => this.setState({ filter: n }) })),
+      wall: list.map((k, i) => item(k, i)), savedList: st.saved.map((k, i) => item(k, i + 1)),
+      hoods: H.map((h, i) => ({ name: h[0], on: st.hood === i, pick: () => this.setState({ hood: i, pin: 0 }) })), hoodName: hood[0], pins: pins,
+      pinSel: { k: st.hood + '-' + st.pin, img: MG.photo(psP[0]), what: MG.svc(psP[2]).name, where: psP[3], when: WHEN[(st.pin + st.hood) % 4] },
+      lb: lb ? { img: MG.photo(lb[0]), alt: lb[1], cap: lb[1], svc: MG.svc(lb[2]).name, price: MG.money(MG.svc(lb[2]).price), where: lb[3], saved: isSaved(st.lb),
+        fav: () => { var on = isSaved(st.lb), n = on ? st.saved.filter(x => x !== st.lb) : st.saved.concat([st.lb]); MG.save('gw-saved', n); this.setState({ saved: n }); this.say(on ? 'Removed' : 'Saved to favourites'); },
+        book: () => { if (want.indexOf(lb[2]) < 0) setWant(want.concat([lb[2]])); location.hash = '#book'; } } : null,
+      closeLb: () => this.setState({ lb: -1 }),
+      photo: st.photo, noPhoto: !st.photo, cap: st.cap, capShown: st.cap.trim() || 'me, but glowing', setCap: (e) => this.setState({ cap: e.target.value.slice(0, 28) }),
+      capIdeas: ['me, but glowing', 'no salon, no stress', 'living room glam', 'ready for tonight'].map(t => ({ t: t, pick: () => this.setState({ cap: t }) })),
+      pickPhoto: (e) => { var file = e.target.files && e.target.files[0]; if (!file) return; var r = new FileReader(); r.onload = () => this.setState({ photo: r.result }); r.readAsDataURL(file); },
+      sharePol: () => { if (!st.photo) return; this.polaroidBlob().then(blob => { var file = new File([blob], 'my-glow-polaroid.jpg', { type: 'image/jpeg' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], text: 'Glowing, courtesy of @mobileglow.to' }).then(() => this.say('Shared — thank you!'), () => {}); } else { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-glow-polaroid.jpg'; a.click(); this.say('Saved to your downloads'); } }); },
+      svcChips: ['blowout', 'manipedi', 'occasion', 'cut', 'lashlift', 'facial', 'relax', 'bridalglam'].map(id => { var on = want.indexOf(id) >= 0; return { name: MG.svc(id).name, on: on, pick: () => setWant(on ? want.filter(x => x !== id) : want.concat([id])) }; }),
+      total: MG.money(total), f: f, minDate: minDate, setDate: setF('date'), setArea: setF('area'), setName: setF('name'), setEmail: setF('email'),
+      tods: ['Morning', 'Afternoon', 'Evening'].map(t => ({ name: t, on: f.tod === t, pick: () => this.setState({ f: Object.assign({}, f, { tod: t }), err: '' }) })),
+      err: st.err, sent: st.sent || null, notSent: !st.sent,
+      send: () => { var e = !want.length ? 'Pick at least one service.' : !f.date || f.date < minDate ? 'Pick a date at least 48 hours away.' : !f.tod ? 'Pick a time of day.' : !f.area.trim() ? 'Which neighbourhood?' : !f.name.trim() ? 'Add your name.' : !MG.emailOk(f.email) ? 'Add a valid email.' : ''; if (e) return this.setState({ err: e }); var nice = MG.nice(f.date); this.setState({ sent: { what: want.map(id => MG.svc(id).name).join(' + '), when: nice + ', ' + f.tod.toLowerCase(), day: nice.split(',')[0].toLowerCase(), email: f.email.trim(), date: f.date, img: MG.photo(MG.svc(want[0]).photo) } }); window.scrollTo(0, 0); },
+      addCal: () => MG.ics('Mobile Glow (requested)', st.sent.date, st.sent.what),
+      toast: st.toast, toastKey: 't' + st.toastKey
+    };
+  }
+}
+</script>
+</body>
+</html>

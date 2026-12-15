@@ -93,6 +93,67 @@ window.MG = (function () {
       }
       if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function () { return 'copied'; }, function () { return 'failed'; });
       return Promise.resolve('failed');
+    },
+    /* Drag a .sheet down by its grabber to dismiss it. Follows the finger 1:1, keeps release velocity,
+       snaps back if the throw is short. One call per page. */
+    dragToClose: function (close) {
+      var el = null, y0 = 0, lastY = 0, lastT = 0, vel = 0;
+      document.addEventListener('pointerdown', function (e) {
+        var g = e.target.closest && e.target.closest('.grabber');
+        if (!g) return;
+        el = g.closest('.sheet'); if (!el) return;
+        y0 = lastY = e.clientY; lastT = performance.now(); vel = 0;
+        el.style.transition = 'none'; el.style.animation = 'none';
+        try { g.setPointerCapture(e.pointerId); } catch (x) { /* older browsers */ }
+      });
+      document.addEventListener('pointermove', function (e) {
+        if (!el) return;
+        var now = performance.now(), dy = e.clientY - y0;
+        vel = (e.clientY - lastY) / Math.max(1, now - lastT); lastY = e.clientY; lastT = now;
+        var y = dy > 0 ? dy : dy / 6; // rubber-band upward
+        el.style.transform = 'translate(-50%,' + y + 'px)';
+      });
+      function end(e) {
+        if (!el) return;
+        var dy = e.clientY - y0, s = el; el = null;
+        s.style.transition = 'transform .32s cubic-bezier(.32,.72,0,1)';
+        if (dy > 110 || vel > 0.55) {
+          s.style.transform = 'translate(-50%,110%)';
+          setTimeout(function () { close(); s.style.transform = ''; s.style.transition = ''; s.style.animation = ''; }, 260);
+        } else { s.style.transform = 'translate(-50%,0)'; }
+      }
+      document.addEventListener('pointerup', end);
+      document.addEventListener('pointercancel', end);
+    },
+    /* Swipeable top card: drag sideways, fling or pass the threshold to decide. onDecide(+1 | -1). */
+    swipeDeck: function (selector, onDecide) {
+      var el = null, x0 = 0, y0 = 0, lastX = 0, lastT = 0, vel = 0;
+      document.addEventListener('pointerdown', function (e) {
+        var c = e.target.closest && e.target.closest(selector);
+        if (!c || e.target.closest('button')) return;
+        el = c; x0 = lastX = e.clientX; y0 = e.clientY; lastT = performance.now(); vel = 0;
+        el.style.transition = 'none';
+        try { c.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
+      });
+      document.addEventListener('pointermove', function (e) {
+        if (!el) return;
+        var now = performance.now(), dx = e.clientX - x0, dy = (e.clientY - y0) * .25;
+        vel = (e.clientX - lastX) / Math.max(1, now - lastT); lastX = e.clientX; lastT = now;
+        el.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + dx / 18 + 'deg)';
+        el.setAttribute('data-lean', dx > 40 ? 'yes' : dx < -40 ? 'no' : '');
+      });
+      function end(e) {
+        if (!el) return;
+        var dx = e.clientX - x0, c = el; el = null;
+        var dir = dx > 110 || vel > .6 ? 1 : dx < -110 || vel < -.6 ? -1 : 0;
+        c.style.transition = 'transform .35s cubic-bezier(.23,1,.32,1)';
+        if (dir) {
+          c.style.transform = 'translate(' + dir * 520 + 'px,40px) rotate(' + dir * 24 + 'deg)';
+          setTimeout(function () { c.style.transition = 'none'; c.style.transform = ''; c.removeAttribute('data-lean'); onDecide(dir); }, 220);
+        } else { c.style.transform = ''; c.removeAttribute('data-lean'); }
+      }
+      document.addEventListener('pointerup', end);
+      document.addEventListener('pointercancel', end);
     }
   };
 })();

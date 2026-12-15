@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#EAF3FF">
+<title>Glow Rhythm — Mobile Glow</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&amp;display=swap">
+<link rel="stylesheet" href="../shared/shell.css">
+<style>
+/* Radius scale: pills 999 · cards 22 · day cells 14 · inputs 14. One accent: cobalt #2457F5. Ritual colours label content only. */
+:root { --bg: #EAF3FF; --card: #FFFFFF; --ink: #14213D; --muted: #5D6B86; --line: #D6E3F5; --accent: #2457F5; --accent-ink: #FFFFFF; --chip: #DDEBFF; --display: 'Nunito', system-ui, sans-serif; --sans: 'Nunito', system-ui, sans-serif; --radius: 22px; --tab-on: #2457F5; }
+body { background: #D3E5FB; }
+.h { font-weight: 900; letter-spacing: -.02em; line-height: 1.05; }
+.glo { width: 84px; height: 84px; flex: none; }
+.glo .blink { animation: blink 4.5s infinite; transform-origin: center 44px; }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+.glo .bob { animation: bob 3.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .glo .blink, .glo .bob { animation: none; } }
+.say { position: relative; background: var(--card); border-radius: 20px; padding: 12px 14px; font-weight: 700; box-shadow: 0 6px 18px rgba(20, 33, 61, .08); }
+.say::before { content: ''; position: absolute; left: -6px; top: 22px; width: 14px; height: 14px; background: var(--card); transform: rotate(45deg); border-radius: 2px; }
+.next { border-radius: 22px; overflow: hidden; background: var(--card); display: grid; grid-template-columns: 96px minmax(0, 1fr); box-shadow: 0 10px 28px rgba(20, 33, 61, .08); }
+.next img { width: 96px; height: 100%; object-fit: cover; }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.wd { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; border-radius: 14px; background: var(--card); font-size: 12px; color: var(--muted); font-weight: 700; }
+.wd b { font-size: 17px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.wd.today { background: var(--accent); color: #CFE0FF; } .wd.today b { color: #fff; }
+.dots { display: flex; gap: 3px; min-height: 6px; } .dots i { width: 6px; height: 6px; border-radius: 50%; }
+.rit { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px; border-radius: 22px; background: var(--card); }
+.ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; }
+.ico svg { width: 22px; height: 22px; fill: none; stroke: #14213D; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bar2 { height: 8px; border-radius: 999px; background: var(--chip); overflow: hidden; margin-top: 8px; }
+.bar2 span { display: block; height: 100%; border-radius: 999px; transition: width .5s var(--ease); }
+.due { font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal .dow { text-align: center; font-size: 11px; font-weight: 800; color: var(--muted); padding: 4px 0; }
+.day { aspect-ratio: .78; border-radius: 14px; border: 0; background: var(--card); font: inherit; font-weight: 800; font-size: 14px; color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding: 6px 2px; cursor: pointer; font-variant-numeric: tabular-nums; transition: transform .12s ease-out; }
+.day:active { transform: scale(.94); }
+.day.off { background: transparent; color: #A9B7CC; }
+.day.today { box-shadow: inset 0 0 0 2px var(--accent); }
+.day[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.day .ev { width: 80%; height: 5px; border-radius: 999px; }
+.evcard { display: grid; grid-template-columns: 6px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px 12px 0; border-radius: 18px; background: var(--card); overflow: hidden; }
+.evcard .strip { height: 100%; min-height: 48px; }
+.stamps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.st { aspect-ratio: 1; border-radius: 22px; background: var(--card); display: grid; place-items: center; position: relative; }
+.st.on { background: var(--accent); }
+.st.on svg { animation: pop .5s var(--spring) both; }
+@keyframes pop { from { transform: scale(.3) rotate(-30deg); opacity: 0; } }
+.st svg { width: 44%; height: 44%; }
+.rowlock { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; font-weight: 800; font-size: 14px; }
+.rowlock.open { background: #DFF7E6; color: #11643A; } .rowlock.shut { background: var(--chip); color: var(--muted); }
+.stepper { display: flex; align-items: center; gap: 4px; background: var(--chip); border-radius: 999px; padding: 3px; }
+.stepper button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--card); font: inherit; font-size: 20px; font-weight: 800; color: var(--ink); cursor: pointer; }
+.stepper b { min-width: 52px; text-align: center; font-size: 14px; }
+.tgl { width: 52px; height: 32px; border-radius: 999px; border: 0; background: #C4D2E6; position: relative; cursor: pointer; transition: background .2s; flex: none; }
+.tgl::after { content: ''; position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); transition: transform .25s cubic-bezier(.32, .72, 0, 1); }
+.tgl[aria-checked="true"] { background: #2FBF71; } .tgl[aria-checked="true"]::after { transform: translateX(20px); }
+</style>
+<script src="../shared/menu.js"></script>
+<script src="../../runtime/dc-runtime.js" defer></script>
+<style>x-dc:not([data-ready]){visibility:hidden}</style>
+</head>
+<body>
+<x-dc><template>
+<div class="app">
+<header class="bar glass">
+<a href="#today" style="text-decoration: none; color: inherit"><b class="h" style="font-size: 20px">glow <span style="color: var(--accent)">rhythm</span></b></a>
+<span style="font-size: 13px; font-weight: 800; color: var(--muted)">by Mobile Glow</span>
+</header>
+
+<main class="screen" data-key="{{screen}}">
+
+<sc-if value="{{isToday}}">
+<section class="rise"><p style="color: var(--muted); font-weight: 800">{{greet}}</p><h1 class="h" style="font-size: 36px; margin-top: 2px">Your self-care, on a rhythm.</h1></section>
+<div class="rise d1" style="display: flex; gap: 12px; align-items: center; margin-top: 16px">
+<svg class="glo" viewBox="0 0 84 84" aria-hidden="true"><g class="bob"><path d="M42 8c18 0 32 12 32 32 0 18-12 34-32 34S10 58 10 40C10 20 24 8 42 8z" fill="#FF8E8E"/><ellipse cx="30" cy="22" rx="8" ry="5" fill="#FFC1C1" transform="rotate(-25 30 22)"/><g class="blink"><circle cx="33" cy="42" r="4.2" fill="#14213D"/><circle cx="52" cy="42" r="4.2" fill="#14213D"/></g><path d="M36 53c3 3 9 3 12 0" stroke="#14213D" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="26" cy="52" r="4" fill="#FF6F7D" opacity=".5"/><circle cx="60" cy="52" r="4" fill="#FF6F7D" opacity=".5"/></g></svg>
+<div class="say">{{glo}}</div>
+</div>
+
+<section class="sec">
+<div class="sec-head"><h2 class="h" style="font-size: 22px">This week</h2><a href="#plan" style="font-weight: 800; color: var(--accent); text-decoration: none">Month</a></div>
+<div class="week"><sc-for list="{{week}}" as="d" hint-placeholder-count="7"><div class="{{d.cls}}">{{d.dow}}<b>{{d.n}}</b><span class="dots"><sc-for list="{{d.dots}}" as="c" hint-placeholder-count="1"><i style="background: {{c}}"></i></sc-for></span></div></sc-for></div>
+</section>
+
+<section class="sec">
+<h2 class="h" style="font-size: 22px">Due soon</h2>
+<sc-if value="{{noRituals}}"><div class="say" style="text-align: center">No rituals yet. <a href="#rituals" style="color: var(--accent)">Set your first rhythm</a></div></sc-if>
+<sc-for list="{{dueList}}" as="r" hint-placeholder-count="3"><div class="rit"><span class="ico" style="background: {{r.col}}"><svg viewBox="0 0 24 24"><path d="{{r.icon}}"/></svg></span><span style="min-width: 0"><b>{{r.name}}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{r.sub}}</span><div class="bar2"><span style="width: {{r.pct}}; background: {{r.barCol}}"></span></div></span><span class="due" style="background: {{r.dueBg}}; color: {{r.dueFg}}">{{r.due}}</span></div></sc-for>
+<sc-if value="{{dueCount}}"><a href="#book" class="btn">Book what's due · {{dueTotal}}</a></sc-if>
+</section>
+
+<section class="sec">
+<h2 class="h" style="font-size: 22px">Coming up</h2>
+<sc-for list="{{upcoming}}" as="e" hint-placeholder-count="2"><div class="evcard"><span class="strip" style="background: {{e.col}}"></span><span><b>{{e.name}}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{e.when}}</span></span><span class="due" style="background: var(--chip); color: var(--ink)">{{e.tip}}</span></div></sc-for>
+<a href="#plan" class="btn line">Add an event</a>
+</section>
+</sc-if>
+
+<sc-if value="{{isPlan}}">
+<section class="rise" style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><h1 class="h" style="font-size: 30px">{{monthName}}</h1><div style="display: flex; gap: 6px"><button class="icon" onClick="{{prevM}}" aria-label="Previous month" disabled="{{atStart}}" style="background: var(--card)"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="icon" onClick="{{nextM}}" aria-label="Next month" style="background: var(--card)"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></section>
+<div class="cal rise d1" style="margin-top: 12px" data-key="{{monthName}}">
+<sc-for list="{{dows}}" as="w" hint-placeholder-count="7"><span class="dow">{{w}}</span></sc-for>
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="35"><button class="{{c.cls}}" onClick="{{c.pick}}" aria-pressed="{{c.on}}" aria-label="{{c.aria}}" disabled="{{c.dis}}">{{c.n}}<sc-for list="{{c.evs}}" as="e" hint-placeholder-count="1"><span class="ev" style="background: {{e}}"></span></sc-for></button></sc-for>
+</div>
+<section class="sec rise d2">
+<h2 class="h" style="font-size: 20px">{{selName}}</h2>
+<sc-for list="{{selEvents}}" as="e" hint-placeholder-count="1"><div class="evcard"><span class="strip" style="background: {{e.col}}"></span><span><b>{{e.name}}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{e.sub}}</span></span><sc-if value="{{e.del}}"><button class="icon" onClick="{{e.del}}" aria-label="Delete {{e.name}}" style="background: transparent"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></sc-if></div></sc-for>
+<sc-if value="{{selEmpty}}"><p style="color: var(--muted)">Nothing yet. Got something on?</p></sc-if>
+<sc-if value="{{canAdd}}">
+<div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 12px; background: var(--card)">
+<div class="chips"><sc-for list="{{evTypes}}" as="t" hint-placeholder-count="5"><button class="chip" onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.name}}</button></sc-for></div>
+<input class="input" value="{{evName}}" onChange="{{setEvName}}" placeholder="Name it (optional)" aria-label="Event name">
+<button class="btn" onClick="{{addEvent}}">Add to {{selShort}}</button>
+</div>
+<p style="font-size: 13px; color: var(--muted)">We'll suggest what to book before it.</p>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{isRituals}}">
+<section class="rise"><h1 class="h" style="font-size: 32px">Your rhythms</h1><p style="color: var(--muted); margin-top: 6px">Turn on what you keep up with. We'll tell you when it's due.</p></section>
+<div class="stack rise d1" style="gap: 10px; margin-top: 16px">
+<sc-for list="{{ritList}}" as="r" hint-placeholder-count="6"><div class="rit" style="grid-template-columns: 44px minmax(0, 1fr) auto"><span class="ico" style="background: {{r.col}}"><svg viewBox="0 0 24 24"><path d="{{r.icon}}"/></svg></span><span style="min-width: 0"><b>{{r.name}}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{r.price}} · {{r.hint}}</span></span><button class="tgl" role="switch" aria-checked="{{r.on}}" aria-label="{{r.name}} rhythm" onClick="{{r.toggle}}"></button>
+<sc-if value="{{r.on}}"><div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px"><span style="font-size: 14px; font-weight: 700">Every</span><div class="stepper"><button onClick="{{r.less}}" aria-label="Shorter">−</button><b>{{r.every}}</b><button onClick="{{r.more}}" aria-label="Longer">+</button></div><label style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; width: 100%">Last done<input class="input" type="date" max="{{todayIso}}" value="{{r.last}}" onChange="{{r.setLast}}" style="flex: 1; min-height: 44px"></label></div></sc-if></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isStamps}}">
+<section class="rise" style="display: flex; gap: 12px; align-items: center"><svg class="glo" viewBox="0 0 84 84" aria-hidden="true"><g class="bob"><path d="M42 8c18 0 32 12 32 32 0 18-12 34-32 34S10 58 10 40C10 20 24 8 42 8z" fill="#FF8E8E"/><g class="blink"><circle cx="33" cy="42" r="4.2" fill="#14213D"/><circle cx="52" cy="42" r="4.2" fill="#14213D"/></g><path d="M34 52c4 5 12 5 16 0" stroke="#14213D" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg><div><h1 class="h" style="font-size: 30px">Glow card</h1><p style="color: var(--muted)">Unlock row by row.</p></div></section>
+<div class="stamps rise d1" style="margin-top: 16px"><sc-for list="{{stampCells}}" as="s" hint-placeholder-count="9"><div class="{{s.cls}}" aria-label="{{s.aria}}"><sc-if value="{{s.on}}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></sc-if><sc-if value="{{s.off}}"><b style="color: #A9B7CC; font-size: 20px">{{s.n}}</b></sc-if></div></sc-for></div>
+<div class="stack rise d2" style="gap: 8px; margin-top: 14px"><sc-for list="{{rows}}" as="r" hint-placeholder-count="3"><div class="{{r.cls}}"><span>Row {{r.n}} · {{r.perk}}</span><span>{{r.state}}</span></div></sc-for></div>
+<p style="font-size: 13px; color: var(--muted); margin-top: 10px">Suggested perks — the owner sets the real ones. One stamp per visit.</p>
+<button class="btn line" onClick="{{addStamp}}" style="margin-top: 12px">Preview a visit stamp</button>
+</sc-if>
+
+<sc-if value="{{isBook}}">
+<sc-if value="{{sent}}"><div class="rise" style="text-align: center; padding-top: 30px"><svg class="glo" viewBox="0 0 84 84" aria-hidden="true" style="width: 110px; height: 110px"><g class="bob"><path d="M42 8c18 0 32 12 32 32 0 18-12 34-32 34S10 58 10 40C10 20 24 8 42 8z" fill="#FF8E8E"/><path d="M28 42c2-4 8-4 10 0M46 42c2-4 8-4 10 0" stroke="#14213D" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 52c4 5 12 5 16 0" stroke="#14213D" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg><h1 class="h" style="font-size: 30px; margin-top: 10px">On the calendar</h1><p style="color: var(--muted); margin-top: 8px">{{sent.what}} on {{sent.when}}. We'll email {{sent.email}} within 24 hours, Monday to Saturday.</p><sc-if value="{{sent.repeat}}"><p style="margin-top: 8px; font-weight: 800">We'll ask about holding the same slot every {{sent.repeat}}.</p></sc-if><div class="stack" style="gap: 10px; margin-top: 18px"><button class="btn" onClick="{{addCal}}">Add to my calendar</button><a href="#today" class="btn line">Back to today</a></div></div></sc-if>
+<sc-if value="{{notSent}}">
+<section class="rise"><h1 class="h" style="font-size: 32px">Book your rhythm</h1></section>
+<div class="stack rise d1" style="gap: 8px; margin-top: 14px"><sc-for list="{{bookList}}" as="b" hint-placeholder-count="3"><button class="rit" onClick="{{b.toggle}}" aria-pressed="{{b.on}}" style="border: 2px solid {{b.bd}}; font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%"><span class="ico" style="background: {{b.col}}"><svg viewBox="0 0 24 24"><path d="{{b.icon}}"/></svg></span><span><b>{{b.name}}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{b.sub}}</span></span><b style="font-variant-numeric: tabular-nums">{{b.price}}</b></button></sc-for></div>
+<div class="stack rise d2" style="gap: 16px; margin-top: 18px">
+<label class="field">Date <span style="font-weight: 500; color: var(--muted); font-size: 13px">48 h+ away</span><input class="input" type="date" min="{{minDate}}" value="{{f.date}}" onChange="{{setDate}}"></label>
+<div class="field"><span>Time of day</span><div class="seg"><sc-for list="{{tods}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.name}}</button></sc-for></div></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--card); padding: 14px; border-radius: 18px"><span><b>Make it a standing visit</b><span style="display: block; font-size: 13px; color: var(--muted)">Same day and time, on your rhythm</span></span><button class="tgl" role="switch" aria-checked="{{f.repeat}}" aria-label="Standing visit" onClick="{{toggleRepeat}}"></button></div>
+<label class="field">Neighbourhood<input class="input" value="{{f.area}}" onChange="{{setArea}}" placeholder="e.g. Leslieville"></label>
+<label class="field">Name<input class="input" value="{{f.name}}" onChange="{{setName}}" autocomplete="name"></label>
+<label class="field">Email<input class="input" type="email" inputmode="email" value="{{f.email}}" onChange="{{setEmail}}" autocomplete="email"></label>
+<sc-if value="{{err}}"><p class="error" role="alert">{{err}}</p></sc-if>
+<button class="btn split" onClick="{{send}}">Request booking<span class="pill-in">{{bookTotal}}</span></button>
+</div>
+</sc-if>
+</sc-if>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+<a class="tab" href="#today" aria-current="{{tab.today}}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>Today</a>
+<a class="tab" href="#plan" aria-current="{{tab.plan}}"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Plan</a>
+<a class="tab" href="#rituals" aria-current="{{tab.rituals}}"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg>Rhythms</a>
+<a class="tab" href="#stamps" aria-current="{{tab.stamps}}"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Card</a>
+<a class="tab" href="#book" aria-current="{{tab.book}}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Book</a>
+</nav>
+<sc-if value="{{toast}}"><div class="toast" role="status" data-key="{{toastKey}}">{{toast}}</div></sc-if>
+</div>
+<p class="desk-note">Concept 12 · Glow Rhythm. Open it on your phone for the real feel.</p>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  state = (() => { var t = MG.iso(new Date()); return { screen: this.readHash(), rits: MG.load('gr-rits', { nails: { on: true, every: 21, last: MG.addDays(t, -17) }, blowout: { on: true, every: 7, last: MG.addDays(t, -6) }, brows: { on: true, every: 42, last: MG.addDays(t, -20) } }), events: MG.load('gr-events', [{ date: MG.addDays(t, 12), type: 'Wedding', name: "Maya's wedding" }]), mo: 0, sel: t, evType: 'Event', evName: '', stamps: MG.load('gr-stamps', 4), pick: null, f: { date: '', tod: '', area: '', name: '', email: '', repeat: true }, err: '', sent: null, toast: '', toastKey: 0 }; })();
+  readHash() { var h = location.hash.replace('#', ''); return ['today', 'plan', 'rituals', 'stamps', 'book'].indexOf(h) >= 0 ? h : 'today'; }
+  componentDidMount() { this.onHash = () => { this.setState({ screen: this.readHash() }); window.scrollTo(0, 0); }; window.addEventListener('hashchange', this.onHash); }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); clearTimeout(this.tt); }
+  say(m) { clearTimeout(this.tt); this.setState({ toast: m, toastKey: this.state.toastKey + 1 }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2000); }
+  renderVals() {
+    var st = this.state, scr = st.screen, tabOf = (k) => scr === k ? 'page' : null, today = MG.iso(new Date());
+    var R = [
+      ['nails', 'Nails', 'mani', '#FFD9C2', 'M8 3h8v7a4 4 0 0 1-8 0z M12 14v7', 21, 'every 2–3 weeks is typical'],
+      ['blowout', 'Blowout', 'blowout', '#FFE59A', 'M4 9h10a3 3 0 0 1 0 6H4z M14 12h6 M7 15v5', 7, 'weekly, or before plans'],
+      ['brows', 'Lash lift', 'lashlift', '#D9CCFF', 'M3 12c4-5 14-5 18 0 M6 9L5 6 M10 7.5V4.5 M14 7.5V4.5 M18 9l1-3', 42, 'every 6–8 weeks'],
+      ['facial', 'Facial', 'facial', '#C9F0DA', 'M12 3c5 0 8 4 8 9s-3 9-8 9-8-4-8-9 3-9 8-9z M9 11h.01 M15 11h.01 M10 15c1 1 3 1 4 0', 28, 'monthly'],
+      ['massage', 'Massage', 'relax', '#CFE3FF', 'M3 15h18 M5 15V9a2 2 0 0 1 4 0v6 M14 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z', 30, 'monthly'],
+      ['cut', 'Haircut', 'cut', '#FFCFE0', 'M6 6a2 2 0 1 0 0 .1z M6 18a2 2 0 1 0 0 .1z M8 7l12 10 M8 17L20 7', 56, 'every 6–10 weeks']
+    ];
+    var rits = st.rits, saveR = (n) => { MG.save('gr-rits', n); this.setState({ rits: n }); };
+    var active = R.filter(r => rits[r[0]] && rits[r[0]].on).map(r => { var x = rits[r[0]], since = -MG.daysUntil(x.last), left = x.every - since; return { r: r, x: x, since: since, left: left, pct: Math.max(4, Math.min(100, since / x.every * 100)) }; }).sort((a, b) => a.left - b.left);
+    var dueTxt = (l) => l < 0 ? Math.abs(l) + 'd over' : l === 0 ? 'today' : 'in ' + l + 'd';
+    var dueList = active.map(a => ({ name: a.r[1], col: a.r[3], icon: a.r[4], sub: 'Every ' + a.x.every + ' days · last ' + MG.nice(a.x.last).replace(/^\w+, /, ''), pct: a.pct + '%', barCol: a.left <= 3 ? '#FF7A59' : '#2457F5', due: dueTxt(a.left), dueBg: a.left <= 3 ? '#FFE3DA' : 'var(--chip)', dueFg: a.left <= 3 ? '#B23A16' : 'var(--ink)' }));
+    var dueNow = active.filter(a => a.left <= 7);
+    var soonEv = st.events.filter(e => e.date >= today).sort((a, b) => a.date < b.date ? -1 : 1)[0];
+    var glo = soonEv && MG.daysUntil(soonEv.date) <= 14 ? soonEv.name + ' is ' + (MG.daysUntil(soonEv.date) === 0 ? 'today' : 'in ' + MG.daysUntil(soonEv.date) + ' days') + '. Book a blowout for the day before?' : dueNow.length ? dueNow[0].r[1] + ' is ' + dueTxt(dueNow[0].left) + '. Want me to line it up?' : active.length ? "You're all caught up. Nice rhythm." : 'Tell me what you keep up with and I’ll keep track.';
+    var EC = { Wedding: '#FF8E8E', Birthday: '#FFC94D', 'Date night': '#C07CFF', Trip: '#4DB6FF', Work: '#2FBF71', Event: '#2457F5' };
+    var TIP = { Wedding: 'Glam + hair', Birthday: 'Blowout', 'Date night': 'Glam', Trip: 'Mani + pedi', Work: 'Blowout', Event: 'Blowout' };
+    var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var dueOn = {}; active.forEach(a => { for (var k = 0; k < 4; k++) { var d = MG.addDays(a.x.last, a.x.every * (k + 1)); (dueOn[d] = dueOn[d] || []).push(a.r); } });
+    var dotsFor = (iso) => (dueOn[iso] || []).map(r => r[3]).concat(st.events.filter(e => e.date === iso).map(e => EC[e.type]));
+    var now = new Date(), week = [];
+    for (var i = 0; i < 7; i++) { var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i), di = MG.iso(d); week.push({ dow: DOW[d.getDay()][0], n: d.getDate(), cls: i === 0 ? 'wd today' : 'wd', dots: dotsFor(di).slice(0, 3) }); }
+    var m0 = new Date(now.getFullYear(), now.getMonth() + st.mo, 1), first = m0.getDay(), dim = new Date(m0.getFullYear(), m0.getMonth() + 1, 0).getDate(), cells = [];
+    for (var c = 0; c < first; c++) cells.push({ n: '', cls: 'day off', dis: true, evs: [], on: false, aria: '', pick: null });
+    for (var dd = 1; dd <= dim; dd++) { var di2 = MG.iso(new Date(m0.getFullYear(), m0.getMonth(), dd)); (function (iso, n, self) { var past = iso < today; cells.push({ n: n, cls: 'day' + (past ? ' off' : '') + (iso === today ? ' today' : ''), dis: false, on: st.sel === iso, evs: dotsFor(iso).slice(0, 2), aria: MG.nice(iso), pick: () => self.setState({ sel: iso }) }); })(di2, dd, this); }
+    var selEvents = st.events.map((e, k) => ({ e: e, k: k })).filter(o => o.e.date === st.sel).map(o => ({ name: o.e.name, col: EC[o.e.type], sub: o.e.type + ' · suggested: ' + TIP[o.e.type].toLowerCase() + ' the day of or before', del: () => { var ne = st.events.filter((_, j) => j !== o.k); MG.save('gr-events', ne); this.setState({ events: ne }); } })).concat((dueOn[st.sel] || []).map(r => ({ name: r[1] + ' due', col: r[3], sub: 'On your ' + rits[r[0]].every + '-day rhythm', del: null })));
+    var bookIds = st.pick || (dueNow.length ? dueNow.map(a => a.r[0]) : active.slice(0, 1).map(a => a.r[0]));
+    var bookTotal = bookIds.reduce((t, k) => t + MG.svc(R.filter(r => r[0] === k)[0][2]).price, 0);
+    var f = st.f, setF = (k) => (e) => this.setState({ f: Object.assign({}, f, { [k]: e.target.value }), err: '' }), minDate = MG.minDate();
+    var PERKS = ['free scalp massage add-on', '$20 off any visit', 'free blowout'];
+    return {
+      screen: scr, isToday: scr === 'today', isPlan: scr === 'plan', isRituals: scr === 'rituals', isStamps: scr === 'stamps', isBook: scr === 'book',
+      tab: { today: tabOf('today'), plan: tabOf('plan'), rituals: tabOf('rituals'), stamps: tabOf('stamps'), book: tabOf('book') },
+      greet: MG.greeting(), glo: glo, week: week, dueList: dueList, noRituals: !active.length, dueCount: dueNow.length, dueTotal: MG.money(dueNow.reduce((t, a) => t + MG.svc(a.r[2]).price, 0)),
+      upcoming: st.events.filter(e => e.date >= today).sort((a, b) => a.date < b.date ? -1 : 1).slice(0, 3).map(e => ({ name: e.name, col: EC[e.type], when: MG.nice(e.date) + ' · in ' + MG.daysUntil(e.date) + ' days', tip: TIP[e.type] })),
+      monthName: MON[m0.getMonth()] + ' ' + m0.getFullYear(), atStart: st.mo <= 0, prevM: () => this.setState({ mo: Math.max(0, st.mo - 1) }), nextM: () => this.setState({ mo: Math.min(11, st.mo + 1) }),
+      dows: DOW.map(x => x[0]), cells: cells, selName: MG.nice(st.sel), selShort: MG.nice(st.sel).replace(/^\w+, /, ''), selEvents: selEvents, selEmpty: !selEvents.length, canAdd: st.sel >= today,
+      evTypes: Object.keys(EC).map(t => ({ name: t, on: st.evType === t, pick: () => this.setState({ evType: t }) })),
+      evName: st.evName, setEvName: (e) => this.setState({ evName: e.target.value }),
+      addEvent: () => { var ne = st.events.concat([{ date: st.sel, type: st.evType, name: st.evName.trim() || st.evType }]); MG.save('gr-events', ne); this.setState({ events: ne, evName: '' }); this.say('Added. Suggested: ' + TIP[st.evType].toLowerCase()); },
+      todayIso: today,
+      ritList: R.map(r => { var x = rits[r[0]] || { on: false, every: r[5], last: MG.addDays(today, -7) }, upd = (p) => saveR(Object.assign({}, rits, { [r[0]]: Object.assign({}, x, p) })); return { name: r[1], col: r[3], icon: r[4], hint: r[6], price: MG.money(MG.svc(r[2]).price), on: !!x.on, every: x.every + ' days', last: x.last, toggle: () => upd({ on: !x.on }), less: () => upd({ every: Math.max(7, x.every - 7) }), more: () => upd({ every: Math.min(91, x.every + 7) }), setLast: (e) => e.target.value && upd({ last: e.target.value }) }; }),
+      stampCells: Array.from({ length: 9 }, (_, k) => ({ n: k + 1, on: k < st.stamps, off: k >= st.stamps, cls: k < st.stamps ? 'st on' : 'st', aria: k < st.stamps ? 'Stamp ' + (k + 1) + ' earned' : 'Stamp ' + (k + 1) })),
+      rows: PERKS.map((p, k) => { var open = st.stamps >= (k + 1) * 3; return { n: k + 1, perk: p, cls: open ? 'rowlock open' : 'rowlock shut', state: open ? 'Unlocked' : (k + 1) * 3 - st.stamps + ' to go' }; }),
+      addStamp: () => { var n = st.stamps >= 9 ? 0 : st.stamps + 1; MG.save('gr-stamps', n); this.setState({ stamps: n }); this.say(n === 0 ? 'New card started' : n % 3 === 0 ? 'Row ' + n / 3 + ' unlocked' : 'Stamped'); },
+      bookList: (active.length ? active : R.slice(0, 2).map(r => ({ r: r, left: 0 }))).map(a => { var on = bookIds.indexOf(a.r[0]) >= 0; return { name: a.r[1], col: a.r[3], icon: a.r[4], price: MG.money(MG.svc(a.r[2]).price), sub: a.x ? 'Due ' + dueTxt(a.left) : 'Not on a rhythm yet', on: on, bd: on ? '#2457F5' : 'transparent', toggle: () => this.setState({ pick: on ? bookIds.filter(x => x !== a.r[0]) : bookIds.concat([a.r[0]]) }) }; }),
+      bookTotal: MG.money(bookTotal), f: f, minDate: minDate, setDate: setF('date'), setArea: setF('area'), setName: setF('name'), setEmail: setF('email'), toggleRepeat: () => this.setState({ f: Object.assign({}, f, { repeat: !f.repeat }) }),
+      tods: ['Morning', 'Afternoon', 'Evening'].map(t => ({ name: t, on: f.tod === t, pick: () => this.setState({ f: Object.assign({}, f, { tod: t }), err: '' }) })),
+      err: st.err, sent: st.sent || null, notSent: !st.sent,
+      send: () => { var e = !bookIds.length ? 'Pick at least one ritual.' : !f.date || f.date < minDate ? 'Pick a date at least 48 hours away.' : !f.tod ? 'Pick a time of day.' : !f.area.trim() ? 'Which neighbourhood?' : !f.name.trim() ? 'Add your name.' : !MG.emailOk(f.email) ? 'Add a valid email.' : ''; if (e) return this.setState({ err: e }); var first = R.filter(r => r[0] === bookIds[0])[0], every = rits[bookIds[0]] ? rits[bookIds[0]].every : first[5]; this.setState({ sent: { what: bookIds.map(k => R.filter(r => r[0] === k)[0][1]).join(' + '), when: MG.nice(f.date) + ', ' + f.tod.toLowerCase(), email: f.email.trim(), date: f.date, repeat: f.repeat ? every + ' days' : '' } }); window.scrollTo(0, 0); },
+      addCal: () => MG.ics('Mobile Glow (requested)', st.sent.date, st.sent.what),
+      toast: st.toast, toastKey: 't' + st.toastKey
+    };
+  }
+}
+</script>
+</body>
+</html>

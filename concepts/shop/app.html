@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F7F4FC">
+<title>Glow Shop — Mobile Glow</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="../shared/shell.css">
+<style>
+/* Radius scale: pills 999 · cards 20 · tiles 16 · inputs 14. One accent: violet #5A22CF. Pastel tiles are category colours, never actions. */
+:root { --bg: #F7F4FC; --card: #FFFFFF; --ink: #1B1530; --muted: #6B6580; --line: #E7E1F3; --accent: #5A22CF; --accent-ink: #FFFFFF; --chip: #EEE8FA; --display: 'Plus Jakarta Sans', system-ui, sans-serif; --sans: 'Plus Jakarta Sans', system-ui, sans-serif; --radius: 20px; --tab-on: #5A22CF; }
+body { background: #E9E2F6; }
+.h { font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+.search { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 16px; color: var(--ink); }
+.search svg { width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 2; flex: none; }
+.promo { position: relative; overflow: hidden; border-radius: 24px; background: #1B1530; color: #fff; padding: 22px; min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.gc { position: absolute; right: -28px; top: 26px; width: 170px; aspect-ratio: 1.6; border-radius: 16px; background: linear-gradient(135deg, #7C4DFF, #5A22CF 60%, #3B138F); transform: rotate(-12deg); box-shadow: 0 20px 40px rgba(0, 0, 0, .35); padding: 14px; font-weight: 800; animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: rotate(-9deg) translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .gc { animation: none; } }
+.cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cat { aspect-ratio: 1; border-radius: 16px; border: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 12px; font: inherit; font-weight: 700; font-size: 14px; color: var(--ink); cursor: pointer; text-align: left; position: relative; overflow: hidden; transition: transform .14s ease-out; text-decoration: none; }
+.cat:active { transform: scale(.96); }
+.cat img { position: absolute; right: -14px; top: -14px; width: 70%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.cat span { position: relative; }
+.rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -18px; padding: 0 18px 4px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; flex: none; }
+.pc { position: relative; background: var(--card); border-radius: 20px; overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; text-align: left; font: inherit; color: inherit; padding: 0; cursor: pointer; transition: transform .14s ease-out; }
+.pc:active { transform: scale(.97); }
+.pc img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: var(--chip); }
+.pc .meta { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; }
+.pc .meta b { font-size: 15px; line-height: 1.2; }
+.pc .price { font-weight: 800; font-variant-numeric: tabular-nums; }
+.heart { position: absolute; right: 8px; top: 8px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); display: grid; place-items: center; cursor: pointer; }
+.heart svg { width: 20px; height: 20px; fill: none; stroke: #1B1530; stroke-width: 2; transition: transform .3s var(--spring); }
+.heart[aria-pressed="true"] svg { fill: #5A22CF; stroke: #5A22CF; transform: scale(1.12); }
+.tag { position: absolute; left: 8px; top: 8px; background: #5A22CF; color: #fff; font-size: 12px; font-weight: 800; padding: 5px 9px; border-radius: 999px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sheet .hero { margin: 0 -18px; height: 240px; position: relative; overflow: hidden; border-radius: 28px 28px 0 0; margin-top: -10px; }
+.sheet .hero img { width: 100%; height: 100%; object-fit: cover; }
+.sheet .grabber { position: absolute; left: 0; right: 0; top: 0; z-index: 2; margin: 0; }
+.sheet .grabber::after { background: rgba(255, 255, 255, .85); }
+.addon { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; gap: 10px; align-items: center; min-height: 54px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.box { width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--line); display: grid; place-items: center; transition: background .15s, border-color .15s; }
+.box.on { background: #5A22CF; border-color: #5A22CF; } .box:not(.on) svg { opacity: 0; }
+.box svg { width: 14px; height: 14px; stroke: #fff; stroke-width: 3; fill: none; }
+.sheet-foot { position: sticky; bottom: calc(-24px - var(--safe-b)); margin: 18px -18px calc(-24px - var(--safe-b)); padding: 12px 18px calc(14px + var(--safe-b)); background: var(--card); border-top: 1px solid var(--line); }
+.giftcard { aspect-ratio: 1.6; border-radius: 22px; padding: 20px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 24px 48px rgba(27, 21, 48, .25); transition: background .4s; position: relative; overflow: hidden; }
+.giftcard::after { content: ''; position: absolute; right: -40px; bottom: -60px; width: 200px; height: 200px; border-radius: 50%; border: 22px solid rgba(255, 255, 255, .12); }
+.amt { min-height: 48px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); font: inherit; font-weight: 800; font-variant-numeric: tabular-nums; cursor: pointer; color: var(--ink); }
+.amt[aria-pressed="true"] { background: #1B1530; color: #fff; border-color: #1B1530; }
+.sw { width: 44px; height: 44px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
+.sw[aria-pressed="true"] { border-color: #1B1530; box-shadow: inset 0 0 0 3px #fff; }
+.line-item { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.line-item img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; }
+.empty { text-align: center; padding: 40px 10px; }
+.empty .ring { width: 88px; height: 88px; border-radius: 50%; background: var(--chip); display: grid; place-items: center; margin: 0 auto 16px; }
+.empty .ring svg { width: 36px; height: 36px; fill: none; stroke: #5A22CF; stroke-width: 1.8; }
+</style>
+<script src="../shared/menu.js"></script>
+<script src="../../runtime/dc-runtime.js" defer></script>
+<style>x-dc:not([data-ready]){visibility:hidden}</style>
+</head>
+<body>
+<x-dc><template>
+<div class="app">
+<header class="bar glass">
+<a href="#home" style="text-decoration: none; color: inherit; display: flex; flex-direction: column"><span style="font-size: 12px; color: var(--muted); font-weight: 600">We come to Toronto + GTA</span><b class="h" style="font-size: 20px">mobile glow</b></a>
+<a href="#bag" class="icon" aria-label="Bag, {{count}} items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><sc-if value="{{count}}"><span class="{{countCls}}">{{count}}</span></sc-if></a>
+</header>
+
+<main class="screen" data-key="{{screen}}">
+
+<sc-if value="{{isHome}}">
+<label class="search rise"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input value="{{q}}" onChange="{{setQ}}" placeholder="Search nails, blowout, facial…" enterkeyhint="search" aria-label="Search services"></label>
+<sc-if value="{{q}}"><section class="sec"><p style="color: var(--muted); font-size: 14px">{{hitsTxt}}</p><div class="grid"><sc-for list="{{hits}}" as="p" hint-placeholder-count="2"><button class="pc" onClick="{{p.open}}"><img src="{{p.img}}" alt="" loading="lazy"><span class="meta"><b>{{p.name}}</b><span class="price">{{p.price}}</span></span></button></sc-for></div></section></sc-if>
+<sc-if value="{{noQ}}">
+<div class="promo rise d1" style="margin-top: 16px"><div class="gc" aria-hidden="true">mobile glow<div style="font-size: 26px; margin-top: 30px">$150</div></div>
+<div style="max-width: 62%"><span style="font-size: 12px; letter-spacing: .1em; font-weight: 800; color: #C9B5FF">HOLIDAY GIFTING</span><h1 class="h" style="font-size: 30px; margin-top: 8px">Give a glow, delivered.</h1></div>
+<a href="#gifts" class="btn" style="width: auto; align-self: flex-start; background: #fff; color: #1B1530">Make a gift card</a></div>
+
+<section class="sec"><div class="sec-head"><h2 class="h" style="font-size: 22px">Categories</h2></div>
+<div class="cats">
+<sc-for list="{{catTiles}}" as="c" hint-placeholder-count="6"><button class="cat" onClick="{{c.go}}" style="background: {{c.bg}}"><img src="{{c.img}}" alt="" loading="lazy"><span>{{c.name}}</span></button></sc-for>
+</div></section>
+
+<section class="sec"><div class="sec-head"><h2 class="h" style="font-size: 22px">Good places to start</h2><a href="#shop" style="font-weight: 700; color: var(--accent); text-decoration: none">See all</a></div>
+<div class="rail"><sc-for list="{{picks}}" as="p" hint-placeholder-count="4"><div class="pc" style="width: 168px"><button onClick="{{p.open}}" style="border: 0; padding: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer"><img src="{{p.img}}" alt="" loading="lazy"><span class="meta"><b>{{p.name}}</b><span class="price">{{p.price}}</span></span></button><button class="heart" onClick="{{p.fav}}" aria-pressed="{{p.saved}}" aria-label="Save {{p.name}}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div></sc-for></div></section>
+
+<section class="sec"><h2 class="h" style="font-size: 22px">Bundles</h2>
+<button class="pc" onClick="{{openManipedi}}" style="flex-direction: row; align-items: center; gap: 12px; padding: 10px"><img src="../../assets/photos/nails.jpg" alt="" style="width: 76px; height: 76px; border-radius: 14px; flex: none"><span style="flex: 1"><b style="display: block">Mani + Pedi</b><span style="font-size: 14px; color: var(--muted)">$120 instead of $150</span></span><span class="tag" style="position: static">−$30</span></button>
+<button class="pc" onClick="{{openBridal}}" style="flex-direction: row; align-items: center; gap: 12px; padding: 10px"><img src="../../assets/photos/bridal-red.jpg" alt="" style="width: 76px; height: 76px; border-radius: 14px; flex: none"><span style="flex: 1"><b style="display: block">Bridal styling + glam</b><span style="font-size: 14px; color: var(--muted)">$250 instead of $290</span></span><span class="tag" style="position: static">−$40</span></button>
+</section>
+<div class="chips" style="margin-top: 24px; justify-content: center; color: var(--muted); font-size: 13px; gap: 6px 16px"><span>48 h notice</span><span>Reply in 24 h, Mon–Sat</span><span>Homes, offices, hotels</span></div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isShop}}">
+<section class="rise"><h1 class="h" style="font-size: 34px">Shop the menu</h1></section>
+<div class="chips rise d1" style="margin-top: 12px; flex-wrap: nowrap; overflow-x: auto; margin-left: -18px; margin-right: -18px; padding: 0 18px; scrollbar-width: none"><sc-for list="{{catChips}}" as="c" hint-placeholder-count="8"><button class="chip" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="flex: none">{{c.name}}</button></sc-for></div>
+<div class="grid rise d2" style="margin-top: 14px" data-key="{{cat}}">
+<sc-for list="{{grid}}" as="p" hint-placeholder-count="6"><div class="pc"><button onClick="{{p.open}}" style="border: 0; padding: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer"><img src="{{p.img}}" alt="" loading="lazy"><span class="meta"><b>{{p.name}}</b><span class="price">{{p.price}}</span></span></button><button class="heart" onClick="{{p.fav}}" aria-pressed="{{p.saved}}" aria-label="Save {{p.name}}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><sc-if value="{{p.inBag}}"><span class="tag">In bag</span></sc-if></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isSaved}}">
+<section class="rise"><h1 class="h" style="font-size: 34px">Saved</h1><p style="color: var(--muted); margin-top: 6px">Your wishlist. Send it to someone who asks what you want.</p></section>
+<sc-if value="{{noSaved}}"><div class="empty rise d1"><div class="ring"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><b style="font-size: 18px">Nothing saved yet</b><p style="color: var(--muted); margin-top: 6px">Tap the heart on any service.</p><a href="#shop" class="btn" style="margin-top: 18px">Shop the menu</a></div></sc-if>
+<sc-if value="{{savedCount}}"><div class="grid rise d1" style="margin-top: 16px"><sc-for list="{{savedList}}" as="p" hint-placeholder-count="2"><div class="pc"><button onClick="{{p.open}}" style="border: 0; padding: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer"><img src="{{p.img}}" alt="" loading="lazy"><span class="meta"><b>{{p.name}}</b><span class="price">{{p.price}}</span></span></button><button class="heart" onClick="{{p.fav}}" aria-pressed="true" aria-label="Remove {{p.name}} from saved"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div></sc-for></div>
+<button class="btn line" onClick="{{shareWish}}" style="margin-top: 16px">Share my wishlist</button></sc-if>
+</sc-if>
+
+<sc-if value="{{isGifts}}">
+<sc-if value="{{giftSent}}"><div class="empty rise"><div class="ring"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1 class="h" style="font-size: 30px">Gift request sent</h1><p style="color: var(--muted); margin-top: 8px">A {{giftAmt}} glow for {{giftTo}}. We'll email you within 24 hours, Monday to Saturday, with payment and delivery.</p><button class="btn line" onClick="{{giftAgain}}" style="margin-top: 18px">Make another</button></div></sc-if>
+<sc-if value="{{giftOpen}}">
+<div class="giftcard rise" style="background: {{g.bg}}"><span style="font-weight: 800; font-size: 18px">mobile glow</span><div><b class="h" style="font-size: 40px; font-variant-numeric: tabular-nums">{{giftAmt}}</b><p style="opacity: .85; font-size: 14px; margin-top: 4px">For {{giftTo}} · {{covers}}</p></div></div>
+<div class="stack rise d1" style="gap: 16px; margin-top: 20px">
+<div class="field"><span>Amount</span><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><sc-for list="{{amts}}" as="a" hint-placeholder-count="4"><button class="amt" onClick="{{a.pick}}" aria-pressed="{{a.on}}">{{a.label}}</button></sc-for></div><input class="input" inputmode="numeric" value="{{g.custom}}" onChange="{{setCustom}}" placeholder="Or any amount" aria-label="Custom amount"></div>
+<div class="field"><span>Design</span><div style="display: flex; gap: 10px"><sc-for list="{{designs}}" as="d" hint-placeholder-count="4"><button class="sw" onClick="{{d.pick}}" aria-pressed="{{d.on}}" aria-label="{{d.name}}" style="background: {{d.bg}}"></button></sc-for></div></div>
+<label class="field">To<input class="input" value="{{g.to}}" onChange="{{setTo}}" placeholder="Their name"></label>
+<label class="field">Message<textarea class="input" rows="3" value="{{g.msg}}" onChange="{{setMsg}}" placeholder="You deserve an hour that's all yours."></textarea></label>
+<label class="field">Your email<input class="input" type="email" inputmode="email" value="{{g.email}}" onChange="{{setGEmail}}" autocomplete="email"></label>
+<sc-if value="{{gErr}}"><p class="error" role="alert">{{gErr}}</p></sc-if>
+<button class="btn" onClick="{{sendGift}}">Request {{giftAmt}} gift card</button>
+<p style="font-size: 13px; color: var(--muted); text-align: center">Redeemable on every service. We reply with payment details.</p>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isBag}}">
+<sc-if value="{{sent}}"><div class="empty rise"><div class="ring"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1 class="h" style="font-size: 30px">Request sent</h1><p style="color: var(--muted); margin-top: 8px">{{sent.what}} on {{sent.when}}. We'll email {{sent.email}} within 24 hours, Monday to Saturday.</p><div class="stack" style="gap: 10px; margin-top: 18px"><button class="btn" onClick="{{addCal}}">Add to my calendar</button><a href="#home" class="btn line">Back to the shop</a></div></div></sc-if>
+<sc-if value="{{notSent}}">
+<section class="rise"><h1 class="h" style="font-size: 34px">Your bag</h1></section>
+<sc-if value="{{emptyBag}}"><div class="empty rise d1"><div class="ring"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></div><b style="font-size: 18px">Your bag is empty</b><p style="color: var(--muted); margin-top: 6px">Add a service and it'll wait here.</p><a href="#shop" class="btn" style="margin-top: 18px">Shop the menu</a></div></sc-if>
+<sc-if value="{{count}}">
+<div class="rise d1"><sc-for list="{{bagRows}}" as="b" hint-placeholder-count="2"><div class="line-item"><img src="{{b.img}}" alt=""><span style="min-width: 0"><b style="display: block">{{b.name}}</b><span style="font-size: 13px; color: var(--muted)">{{b.extras}}</span><button onClick="{{b.remove}}" style="display: block; border: 0; background: none; padding: 6px 0 0; font: inherit; font-size: 13px; font-weight: 700; color: var(--accent); cursor: pointer; min-height: 32px">Remove</button></span><b style="font-variant-numeric: tabular-nums">{{b.price}}</b></div></sc-for>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0"><span style="color: var(--muted)">Estimated total</span><b class="h" style="font-size: 28px; font-variant-numeric: tabular-nums">{{total}}</b></div></div>
+<div class="stack rise d2" style="gap: 16px">
+<label class="field">Date <span style="font-weight: 400; color: var(--muted); font-size: 13px">48 h+ away</span><input class="input" type="date" min="{{minDate}}" value="{{f.date}}" onChange="{{setDate}}"></label>
+<div class="field"><span>Time of day</span><div class="seg"><sc-for list="{{tods}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.name}}</button></sc-for></div></div>
+<label class="field">Neighbourhood<input class="input" value="{{f.area}}" onChange="{{setArea}}" placeholder="e.g. Yorkville"></label>
+<label class="field">Name<input class="input" value="{{f.name}}" onChange="{{setName}}" autocomplete="name"></label>
+<label class="field">Email<input class="input" type="email" inputmode="email" value="{{f.email}}" onChange="{{setEmail}}" autocomplete="email"></label>
+<sc-if value="{{err}}"><p class="error" role="alert">{{err}}</p></sc-if>
+<button class="btn split" onClick="{{send}}">Request booking<span class="pill-in">{{total}}</span></button>
+<p style="font-size: 13px; color: var(--muted); text-align: center">No payment to request. We confirm by email.</p>
+</div>
+</sc-if>
+</sc-if>
+</sc-if>
+</main>
+
+<sc-if value="{{showDock}}"><div class="dock"><a href="#bag" class="btn split" style="box-shadow: 0 12px 28px rgba(90, 34, 207, .35)">View bag · {{count}}<span class="pill-in">{{total}}</span></a></div></sc-if>
+
+<nav class="tabs" aria-label="Sections">
+<a class="tab" href="#home" aria-current="{{tab.home}}"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+<a class="tab" href="#shop" aria-current="{{tab.shop}}"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Shop</a>
+<a class="tab" href="#gifts" aria-current="{{tab.gifts}}"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S9 9 12 9c3 0 6-.5 6-1.5S14 5 12 9z"/></svg>Gifts</a>
+<a class="tab" href="#saved" aria-current="{{tab.saved}}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Saved</a>
+<a class="tab" href="#bag" aria-current="{{tab.bag}}"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Bag</a>
+</nav>
+
+<sc-if value="{{d}}">
+<button class="scrim" onClick="{{closeSheet}}" aria-label="Close"></button>
+<div class="sheet" role="dialog" aria-modal="true" aria-label="{{d.name}}">
+<div class="hero"><div class="grabber" aria-hidden="true"></div><img src="{{d.img}}" alt="{{d.alt}}"></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-top: 16px"><span><span style="font-size: 13px; font-weight: 700; color: var(--accent)">{{d.cat}}</span><h2 class="h" style="font-size: 28px; margin-top: 2px">{{d.name}}</h2></span><b class="h" style="font-size: 24px; font-variant-numeric: tabular-nums">{{d.price}}</b></div>
+<p style="color: var(--muted); margin-top: 8px">{{d.line}}</p>
+<sc-if value="{{d.hasAddons}}"><h3 style="font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 18px 0 2px">Add-ons</h3>
+<sc-for list="{{d.addons}}" as="a" hint-placeholder-count="3"><button class="addon" onClick="{{a.toggle}}" aria-pressed="{{a.on}}"><span>{{a.name}}</span><span style="color: var(--muted); font-variant-numeric: tabular-nums">+{{a.price}}</span><span class="{{a.box}}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></sc-for></sc-if>
+<div class="sheet-foot"><button class="btn split" onClick="{{d.add}}">{{d.cta}}<span class="pill-in">{{d.total}}</span></button></div>
+</div>
+</sc-if>
+<sc-if value="{{toast}}"><div class="toast" role="status" data-key="{{toastKey}}">{{toast}}</div></sc-if>
+</div>
+<p class="desk-note">Concept 04 · Glow Shop, phone-first. Open it on your phone for the real feel.</p>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  state = { screen: this.readHash(), q: '', cat: 'all', bag: MG.load('shop-bag', []), saved: MG.load('shop-saved', []), detail: null, picks: [], g: { amt: 150, custom: '', design: 0, to: '', msg: '', email: '' }, gErr: '', giftSent: false, f: { date: '', tod: '', area: '', name: '', email: '' }, err: '', sent: null, toast: '', toastKey: 0, bump: 0 };
+  readHash() { var h = location.hash.replace('#', ''); return ['home', 'shop', 'gifts', 'saved', 'bag'].indexOf(h) >= 0 ? h : 'home'; }
+  componentDidMount() { this.onHash = () => { this.setState({ screen: this.readHash(), detail: null }); window.scrollTo(0, 0); }; window.addEventListener('hashchange', this.onHash); MG.dragToClose(() => this.setState({ detail: null })); this.onKey = (e) => { if (e.key === 'Escape') this.setState({ detail: null }); }; document.addEventListener('keydown', this.onKey); }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); document.removeEventListener('keydown', this.onKey); clearTimeout(this.tt); }
+  say(m) { clearTimeout(this.tt); this.setState({ toast: m, toastKey: this.state.toastKey + 1 }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2000); }
+  renderVals() {
+    var st = this.state, scr = st.screen, tabOf = (k) => scr === k ? 'page' : null;
+    var CB = { nails: '#FFEBD8', hair: '#FDE3EC', makeup: '#F6E9FB', massage: '#E2EAFD', brows: '#E9DEFB', facials: '#DDF2E6', bridal: '#FFF1C9' };
+    var catName = (id) => MG.cats.filter(c => c.id === id)[0].name;
+    var open = (s) => () => { var inBag = st.bag.filter(b => b.id === s.id)[0]; this.setState({ detail: s.id, picks: inBag ? inBag.a.slice() : [] }); };
+    var isSaved = (id) => st.saved.indexOf(id) >= 0;
+    var fav = (s) => () => { var on = isSaved(s.id), nx = on ? st.saved.filter(x => x !== s.id) : st.saved.concat([s.id]); MG.save('shop-saved', nx); this.setState({ saved: nx }); this.say(on ? 'Removed from saved' : 'Saved'); };
+    var card = (s) => ({ name: s.name, price: MG.money(s.price), img: MG.photo(s.photo), open: open(s), fav: fav(s), saved: isSaved(s.id), inBag: st.bag.some(b => b.id === s.id) });
+    var addOf = (s) => MG.addons[s.cat] || [], lineTotal = (b) => { var s = MG.svc(b.id); return s.price + addOf(s).filter(a => b.a.indexOf(a[0]) >= 0).reduce((t, a) => t + a[2], 0); };
+    var total = st.bag.reduce((t, b) => t + lineTotal(b), 0), count = st.bag.length;
+    var q = st.q.trim().toLowerCase(), hits = q ? MG.services.filter(s => (s.name + ' ' + s.cat + ' ' + s.line).toLowerCase().indexOf(q) >= 0) : [];
+    var ds = st.detail ? MG.svc(st.detail) : null, inBag = ds && st.bag.some(b => b.id === ds.id);
+    var D = [['Violet', 'linear-gradient(135deg, #7C4DFF, #5A22CF 60%, #3B138F)'], ['Midnight', 'linear-gradient(135deg, #2E2550, #1B1530)'], ['Rose', 'linear-gradient(135deg, #E879A6, #B4387A)'], ['Sage', 'linear-gradient(135deg, #7FA68C, #3F6B52)']];
+    var g = st.g, amt = g.custom ? Math.max(0, parseInt(g.custom, 10) || 0) : g.amt, cheapest = MG.services.filter(s => s.price <= amt && s.price >= 70).sort((a, b) => b.price - a.price)[0];
+    var setG = (k) => (e) => this.setState({ g: Object.assign({}, g, { [k]: e.target.value }), gErr: '' });
+    var f = st.f, setF = (k) => (e) => this.setState({ f: Object.assign({}, f, { [k]: e.target.value }), err: '' }), minDate = MG.minDate();
+    var setBag = (b, m) => { MG.save('shop-bag', b); this.setState({ bag: b, bump: st.bump + 1 }); if (m) this.say(m); };
+    return {
+      screen: scr, isHome: scr === 'home', isShop: scr === 'shop', isGifts: scr === 'gifts', isSaved: scr === 'saved', isBag: scr === 'bag',
+      tab: { home: tabOf('home'), shop: tabOf('shop'), gifts: tabOf('gifts'), saved: tabOf('saved'), bag: tabOf('bag') },
+      count: count, countCls: st.bump % 2 ? 'count bump' : 'count', total: MG.money(total),
+      q: st.q, noQ: !q, setQ: (e) => this.setState({ q: e.target.value }), hits: hits.map(card), hitsTxt: hits.length ? hits.length + (hits.length === 1 ? ' service' : ' services') : 'No match — try "nails", "massage" or "brows".',
+      catTiles: ['nails', 'hair', 'makeup', 'massage', 'brows', 'facials'].map(c => ({ name: catName(c), bg: CB[c], img: MG.photo(MG.services.filter(s => s.cat === c)[0].photo), go: () => { this.setState({ cat: c }); location.hash = '#shop'; } })),
+      picks: ['blowout', 'manipedi', 'occasion', 'relax', 'lashlift', 'facial'].map(id => card(MG.svc(id))),
+      openManipedi: open(MG.svc('manipedi')), openBridal: open(MG.svc('bridalpkg')),
+      cat: st.cat, catChips: [{ id: 'all', name: 'All' }].concat(MG.cats).map(c => ({ name: c.name, on: st.cat === c.id, pick: () => this.setState({ cat: c.id }) })),
+      grid: MG.services.filter(s => st.cat === 'all' || s.cat === st.cat).map(card),
+      savedList: st.saved.map(id => card(MG.svc(id))), savedCount: st.saved.length, noSaved: !st.saved.length,
+      shareWish: () => MG.copy('My Mobile Glow wishlist: ' + st.saved.map(id => MG.svc(id).name).join(', ') + '. Gift cards: ' + location.href.split('#')[0] + '#gifts').then(r => this.say(r === 'shared' ? 'Shared' : r === 'copied' ? 'Wishlist copied' : 'Could not share')),
+      d: ds ? { name: ds.name, cat: catName(ds.cat), price: MG.money(ds.price), line: ds.line, img: MG.photo(ds.photo), alt: ds.name + ' at home', hasAddons: addOf(ds).length > 0,
+        addons: addOf(ds).map(a => { var on = st.picks.indexOf(a[0]) >= 0; return { name: a[1], price: MG.money(a[2]), on: on, box: on ? 'box on' : 'box', toggle: () => this.setState({ picks: on ? st.picks.filter(x => x !== a[0]) : st.picks.concat([a[0]]) }) }; }),
+        total: MG.money(lineTotal({ id: ds.id, a: st.picks })), cta: inBag ? 'Update bag' : 'Add to bag',
+        add: () => { var nb = st.bag.filter(b => b.id !== ds.id).concat([{ id: ds.id, a: st.picks.slice() }]); setBag(nb, inBag ? 'Bag updated' : ds.name + ' added'); this.setState({ detail: null }); } } : null,
+      closeSheet: () => this.setState({ detail: null }),
+      showDock: count > 0 && (scr === 'home' || scr === 'shop' || scr === 'saved') && !st.detail,
+      bagRows: st.bag.map(b => { var s = MG.svc(b.id); return { name: s.name, img: MG.photo(s.photo), price: MG.money(lineTotal(b)), extras: addOf(s).filter(a => b.a.indexOf(a[0]) >= 0).map(a => a[1]).join(', ') || 'No add-ons', remove: () => setBag(st.bag.filter(x => x.id !== b.id), s.name + ' removed') }; }),
+      emptyBag: !count, f: f, minDate: minDate, setDate: setF('date'), setArea: setF('area'), setName: setF('name'), setEmail: setF('email'),
+      tods: ['Morning', 'Afternoon', 'Evening'].map(t => ({ name: t, on: f.tod === t, pick: () => this.setState({ f: Object.assign({}, f, { tod: t }), err: '' }) })),
+      err: st.err, sent: st.sent || null, notSent: !st.sent,
+      send: () => { var e = !f.date || f.date < minDate ? 'Pick a date at least 48 hours away.' : !f.tod ? 'Pick a time of day.' : !f.area.trim() ? 'Which neighbourhood?' : !f.name.trim() ? 'Add your name.' : !MG.emailOk(f.email) ? 'Add a valid email.' : ''; if (e) return this.setState({ err: e }); this.setState({ sent: { what: st.bag.map(b => MG.svc(b.id).name).join(', '), when: MG.nice(f.date) + ', ' + f.tod.toLowerCase(), email: f.email.trim(), date: f.date } }); MG.save('shop-bag', []); this.setState({ bag: [] }); window.scrollTo(0, 0); },
+      addCal: () => MG.ics('Mobile Glow (requested)', st.sent.date, st.sent.what),
+      g: { bg: D[g.design][1], custom: g.custom, to: g.to, msg: g.msg, email: g.email }, giftAmt: MG.money(amt), giftTo: g.to.trim() || 'someone lovely',
+      covers: cheapest ? 'covers a ' + cheapest.name.toLowerCase() : 'any amount, any service',
+      amts: [75, 150, 250, 400].map(a => ({ label: '$' + a, on: !g.custom && g.amt === a, pick: () => this.setState({ g: Object.assign({}, g, { amt: a, custom: '' }) }) })),
+      setCustom: (e) => this.setState({ g: Object.assign({}, g, { custom: e.target.value.replace(/[^0-9]/g, '').slice(0, 4) }), gErr: '' }),
+      designs: D.map((d, i) => ({ name: d[0], bg: d[1], on: g.design === i, pick: () => this.setState({ g: Object.assign({}, g, { design: i }) }) })),
+      setTo: setG('to'), setMsg: setG('msg'), setGEmail: setG('email'), gErr: st.gErr, giftSent: st.giftSent, giftOpen: !st.giftSent,
+      sendGift: () => { var e = amt < 25 ? 'Gift cards start at $25.' : !g.to.trim() ? 'Who is it for?' : !MG.emailOk(g.email) ? 'Add your email so we can send payment details.' : ''; if (e) return this.setState({ gErr: e }); this.setState({ giftSent: true }); window.scrollTo(0, 0); },
+      giftAgain: () => this.setState({ giftSent: false, g: { amt: 150, custom: '', design: 0, to: '', msg: '', email: g.email } }),
+      toast: st.toast, toastKey: 't' + st.toastKey
+    };
+  }
+}
+</script>
+</body>
+</html>

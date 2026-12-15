@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FBF8F3">
+<title>Glow Lines — Mobile Glow</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;display=swap">
+<link rel="stylesheet" href="../shared/shell.css">
+<style>
+/* Radius scale: pills 999 · cards 14 · inputs 12. One accent: line yellow #E8A400 on ink. */
+:root { --bg: #FBF8F3; --card: #FFFFFF; --ink: #111111; --muted: #5C5750; --line: #E7E0D5; --accent: #111111; --accent-ink: #FBF8F3; --chip: #F1ECE3; --y: #E8A400; --display: 'Bricolage Grotesque', system-ui, sans-serif; --sans: 'Bricolage Grotesque', system-ui, sans-serif; --radius: 14px; --btn-radius: 12px; --tab-on: #111; }
+body { background: #E9E2D6; }
+.h { font-weight: 800; letter-spacing: -.035em; line-height: .92; }
+.card { border: 2px solid var(--ink); }
+.chip { border: 2px solid var(--ink); font-weight: 700; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.hero { position: relative; height: 230px; margin: 6px -18px 0; overflow: hidden; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.hero path { stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 1.8s cubic-bezier(.23, 1, .32, 1) forwards; }
+.hero path:nth-of-type(2) { animation-delay: .2s; } .hero path:nth-of-type(3) { animation-delay: .4s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.bus { animation: bus 7s ease-in-out infinite alternate; }
+@keyframes bus { to { transform: translateX(180px); } }
+.badge { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: none; }
+.lrow { width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 64px; padding: 10px 0; border: 0; border-top: 2px solid var(--ink); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.lrow:active { background: var(--chip); }
+.stop { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 72px; }
+.stop::before { content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 8px; background: var(--lc); }
+.stop:first-child::before { top: 50%; } .stop:last-child::before { bottom: 50%; }
+.dot { position: relative; width: 30px; height: 30px; border-radius: 50%; border: 6px solid var(--ink); background: #fff; box-sizing: border-box; transition: background .2s, transform .25s var(--spring); }
+.dot.on { background: var(--lc); transform: scale(1.15); }
+.slot { min-height: 48px; border-radius: 10px; border: 2px solid transparent; font: inherit; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; transition: transform .12s; }
+.slot:active { transform: scale(.96); }
+.slot:disabled { cursor: not-allowed; }
+.board { background: #111; color: #F5C84B; border-radius: 16px; padding: 12px; }
+.brow { display: grid; grid-template-columns: 62px repeat(3, minmax(0, 1fr)); gap: 6px; align-items: center; padding: 8px 0; border-top: 1px solid #2A2A2A; }
+.brow:first-child { border-top: 0; }
+.ticket { background: #fff; border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; position: relative; }
+.stamp { position: absolute; right: 14px; top: 70px; border: 4px solid #1F8A4C; color: #1F8A4C; padding: 6px 12px; border-radius: 10px; font-weight: 800; font-size: 20px; letter-spacing: .08em; transform: rotate(-12deg); background: rgba(255, 255, 255, .85); animation: stampIn .5s var(--spring) both; }
+@keyframes stampIn { from { transform: scale(2.2) rotate(-16deg); opacity: 0; } }
+.region { width: 100%; display: grid; grid-template-columns: 36px minmax(0, 1fr) 24px; gap: 12px; align-items: center; min-height: 60px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; position: relative; padding: 0; }
+.region::before { content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 8px; background: #1F8A4C; }
+.nb { padding: 8px 12px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 600; font-size: 14px; background: #fff; }
+.tab svg { stroke-width: 2.2; }
+</style>
+<script src="../shared/menu.js"></script>
+<script src="../../runtime/dc-runtime.js" defer></script>
+<style>x-dc:not([data-ready]){visibility:hidden}</style>
+</head>
+<body>
+<x-dc><template>
+<div class="app">
+<header class="bar" style="border-bottom: 2px solid var(--ink)">
+<a href="#home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit"><span style="width: 26px; height: 26px; border-radius: 50%; border: 5px solid #111; background: #fff; box-sizing: border-box"></span><b class="h" style="font-size: 21px; letter-spacing: -.02em">Mobile Glow</b></a>
+<a href="#ticket" class="icon" aria-label="Your trip, {{count}} stops" style="background: var(--y); color: #111"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/></svg><sc-if value="{{count}}"><span class="{{countCls}}" style="background: #111; color: #FBF8F3">{{count}}</span></sc-if></a>
+</header>
+
+<main class="screen" data-key="{{screen}}">
+
+<sc-if value="{{isHome}}">
+<div class="hero" aria-hidden="true">
+<svg viewBox="0 0 390 230" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; background: #FBF8F3">
+<path d="M-10 60 H170 Q200 60 200 90 V240" fill="none" stroke="#E8A400" stroke-width="14"/>
+<path d="M-10 150 H400" fill="none" stroke="#1F8A4C" stroke-width="14"/>
+<path d="M300 -10 V80 Q300 110 330 110 H400" fill="none" stroke="#B0306A" stroke-width="14"/>
+<circle cx="200" cy="150" r="13" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="300" cy="150" r="13" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="90" cy="60" r="11" fill="#fff" stroke="#111" stroke-width="5"/>
+<g class="bus"><rect x="20" y="139" width="34" height="22" rx="6" fill="#111"/></g>
+</svg>
+</div>
+<section class="rise" style="margin-top: 20px"><span style="display: inline-block; background: #111; color: #FBF8F3; padding: 6px 10px; border-radius: 8px; font-weight: 700; font-size: 13px">Toronto + GTA · we come to you</span>
+<h1 class="h" style="font-size: clamp(52px, 16vw, 68px); margin-top: 14px">Next stop:<br>you.</h1>
+<p style="margin-top: 12px; font-size: 17px; color: var(--muted)">Hair, makeup, nails, massage, brows and facials. Artists ride to your neighbourhood so you don't have to.</p></section>
+
+<section class="sec rise d1">
+<div style="background: var(--y); border: 2px solid #111; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<b class="h" style="font-size: 26px">Do we come to you?</b>
+<input class="input" value="{{q}}" onChange="{{setQ}}" placeholder="Your neighbourhood or city" aria-label="Neighbourhood or city" style="border: 2px solid #111">
+<p role="status" style="font-weight: 700; min-height: 24px">{{answer}}</p>
+<a href="#times" class="btn" style="background: #111; color: #FBF8F3">See open times</a>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-head"><h2 class="h" style="font-size: 30px">Next departures</h2><a href="#times" style="font-weight: 800; color: #111">All times</a></div>
+<div class="board">
+<sc-for list="{{nextOpen}}" as="n" hint-placeholder-count="3"><button onClick="{{n.pick}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; padding: 0 6px; border: 0; border-top: 1px solid #2A2A2A; background: none; color: #F5C84B; font: inherit; cursor: pointer; text-align: left"><span><b style="color: #FBF8F3">{{n.day}}</b> · {{n.time}}</span><span style="background: #1F8A4C; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 800">OPEN →</span></button></sc-for>
+<p style="font-size: 12px; color: #9A9A9A; padding: 8px 6px 2px">Sample times — connect the real calendar before launch.</p>
+</div>
+</section>
+
+<section class="sec">
+<h2 class="h" style="font-size: 30px">Six lines. One stop.</h2>
+<div style="border-bottom: 2px solid #111">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="6"><button class="lrow" onClick="{{l.open}}"><span class="badge" style="background: {{l.col}}; color: {{l.tx}}">{{l.no}}</span><span><b class="h" style="font-size: 24px; letter-spacing: -.02em">{{l.name}}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{l.stops}}</span></span><b>{{l.from}}</b></button></sc-for>
+</div>
+</section>
+
+<section class="sec">
+<h2 class="h" style="font-size: 30px">The route</h2>
+<div>
+<div class="stop" style="--lc: #E8A400"><span class="dot on"></span><span><b>Request</b><span style="display: block; font-size: 14px; color: var(--muted)">Pick a line and a time. No payment to send a request.</span></span><span></span></div>
+<div class="stop" style="--lc: #E8A400"><span class="dot on"></span><span><b>Confirm</b><span style="display: block; font-size: 14px; color: var(--muted)">Reply within 24 hours, Mon–Sat. Exact time by email.</span></span><span></span></div>
+<div class="stop" style="--lc: #E8A400"><span class="dot on"></span><span><b>Arrive</b><span style="display: block; font-size: 14px; color: var(--muted)">We bring the kit. You bring a clear space and an outlet.</span></span><span></span></div>
+</div>
+</section>
+
+<section class="sec"><img src="../../assets/photos/hair-and-makeup-duo.jpg" alt="Two artists doing hair and makeup at a client's home" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; border: 2px solid #111; display: block" loading="lazy">
+<div class="card" style="padding: 18px"><p class="h" style="font-size: 22px; letter-spacing: -.01em; line-height: 1.2; font-weight: 700">“[A real review that names the neighbourhood and how easy it was.]”</p><p style="margin-top: 10px; font-weight: 700">[Name] · [Neighbourhood]</p></div></section>
+</sc-if>
+
+<sc-if value="{{isTimes}}">
+<section class="rise"><h1 class="h" style="font-size: 52px">Departures.</h1><p style="color: var(--muted); margin-top: 8px">Board starts 48 hours from now. Tap an open slot.</p></section>
+<div class="chips rise d1" style="margin-top: 14px"><sc-for list="{{lineChips}}" as="c" hint-placeholder-count="4"><button class="chip" onClick="{{c.pick}}" aria-pressed="{{c.on}}"><span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: {{c.col}}; border: 1.5px solid #111"></span>{{c.name}}</button></sc-for></div>
+<div class="board rise d2" style="margin-top: 14px">
+<div class="brow" style="font-size: 10px; letter-spacing: .06em; color: #9A9A9A; text-transform: uppercase"><span>Day</span><span>Morning</span><span>Afternoon</span><span>Evening</span></div>
+<sc-for list="{{days}}" as="d" hint-placeholder-count="8">
+<div class="brow"><span><b style="display: block; color: #FBF8F3; font-size: 15px">{{d.dow}}</b><span style="font-size: 12px; color: #9A9A9A">{{d.date}}</span></span>
+<sc-for list="{{d.slots}}" as="s" hint-placeholder-count="3"><button class="slot" disabled="{{s.full}}" onClick="{{s.pick}}" aria-pressed="{{s.on}}" aria-label="{{s.aria}}" style="background: {{s.bg}}; color: {{s.fg}}; border-color: {{s.bd}}">{{s.t}}</button></sc-for>
+</div>
+</sc-for>
+</div>
+<p style="font-size: 13px; color: #B0306A; font-weight: 700; margin-top: 10px">Sample data — connect the real calendar before launch.</p>
+</sc-if>
+
+<sc-if value="{{isPrices}}">
+<section class="rise"><h1 class="h" style="font-size: 52px">Price board.</h1><p style="color: var(--muted); margin-top: 8px">Per person. Tap stops to add them to your trip.</p></section>
+<div class="chips rise d1" style="margin-top: 14px"><sc-for list="{{linePick}}" as="c" hint-placeholder-count="7"><button class="chip" onClick="{{c.pick}}" aria-pressed="{{c.on}}">{{c.name}}</button></sc-for></div>
+<div class="rise d2" style="margin-top: 18px; display: flex; align-items: center; gap: 12px"><span class="badge" style="background: {{cur.col}}; color: {{cur.tx}}">{{cur.no}}</span><h2 class="h" style="font-size: 34px">{{cur.name}} line</h2></div>
+<div style="margin-top: 10px" data-key="{{cur.no}}">
+<sc-for list="{{cur.stops}}" as="s" hint-placeholder-count="3">
+<button class="stop rise" onClick="{{s.toggle}}" aria-pressed="{{s.on}}" style="--lc: {{cur.col}}; width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 0"><span class="{{s.dot}}"></span><span><b style="font-size: 17px">{{s.name}}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{s.line}}</span></span><b style="font-size: 18px">{{s.price}}</b></button>
+</sc-for>
+</div>
+<section class="sec"><h3 class="h" style="font-size: 22px; letter-spacing: -.02em">Transfers (add-ons)</h3><div class="chips"><sc-for list="{{addons}}" as="a" hint-placeholder-count="4"><span class="nb">{{a}}</span></sc-for></div><p style="font-size: 13px; color: var(--muted)">Add any of these in your ticket notes.</p></section>
+</sc-if>
+
+<sc-if value="{{isAreas}}">
+<section class="rise"><h1 class="h" style="font-size: 52px">The whole map.</h1><p style="color: var(--muted); margin-top: 8px">Tap a stop to see the neighbourhoods we serve there.</p></section>
+<div style="margin-top: 16px">
+<sc-for list="{{regions}}" as="r" hint-placeholder-count="10">
+<div>
+<button class="region" onClick="{{r.toggle}}" aria-expanded="{{r.open}}"><span class="{{r.dot}}" style="--lc: #1F8A4C"></span><b style="font-size: 18px">{{r.name}}</b><span aria-hidden="true" style="font-weight: 800">{{r.sign}}</span></button>
+<sc-if value="{{r.open}}"><div class="rise" style="padding: 4px 0 14px 48px; position: relative; display: flex; flex-wrap: wrap; gap: 6px"><span style="position: absolute; left: 14px; top: 0; bottom: 0; width: 8px; background: #1F8A4C"></span><sc-for list="{{r.areas}}" as="a" hint-placeholder-count="5"><span class="nb">{{a}}</span></sc-for></div></sc-if>
+</div>
+</sc-for>
+</div>
+<div class="card" style="padding: 16px; margin-top: 18px"><b>Not on the map?</b><p style="font-size: 14px; color: var(--muted); margin-top: 4px">If you're in the GTA, send a request and tell us where — we'll confirm.</p></div>
+</sc-if>
+
+<sc-if value="{{isTicket}}">
+<sc-if value="{{sent}}">
+<section class="rise" style="padding-top: 8px">
+<div class="ticket">
+<div style="background: #111; color: #FBF8F3; padding: 14px 18px; display: flex; justify-content: space-between"><b>MOBILE GLOW</b><span style="color: #F5C84B; font-size: 12px; letter-spacing: .1em">GLOW PASS</span></div>
+<div style="display: flex; height: 8px" aria-hidden="true"><sc-for list="{{bars}}" as="b" hint-placeholder-count="2"><span style="flex: 1; background: {{b}}"></span></sc-for></div>
+<div style="padding: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<span style="grid-column: 1 / -1"><span style="font-size: 11px; letter-spacing: .12em; color: #777; display: block">STOPS</span><b style="font-size: 18px">{{sent.stops}}</b></span>
+<span><span style="font-size: 11px; letter-spacing: .12em; color: #777; display: block">WHEN</span><b>{{sent.when}}</b></span>
+<span><span style="font-size: 11px; letter-spacing: .12em; color: #777; display: block">WHERE</span><b>{{sent.where}}</b></span>
+<span style="grid-column: 1 / -1"><span style="font-size: 11px; letter-spacing: .12em; color: #777; display: block">PASSENGER</span><b>{{sent.name}}</b></span>
+</div>
+<div style="border-top: 2px dashed #111; margin: 0 14px"></div>
+<div style="padding: 14px 18px; display: flex; justify-content: space-between; font-size: 14px"><span>{{sent.total}}</span><span style="font-family: ui-monospace, monospace">{{sent.ref}}</span></div>
+<span class="stamp">REQUESTED</span>
+</div>
+<p style="margin-top: 16px; font-size: 16px">We'll email {{sent.email}} within 24 hours, Monday to Saturday, with your exact time.</p>
+<div class="stack" style="gap: 10px; margin-top: 16px"><button class="btn" onClick="{{addCal}}" style="background: var(--y); color: #111; border: 2px solid #111">Add to my calendar</button><button class="btn line" onClick="{{newTrip}}">Plan another trip</button></div>
+</section>
+</sc-if>
+<sc-if value="{{notSent}}">
+<section class="rise"><h1 class="h" style="font-size: 52px">Your ticket.</h1></section>
+<sc-if value="{{emptyTrip}}"><div class="card rise" style="padding: 20px; margin-top: 16px; text-align: center"><b class="h" style="font-size: 24px; letter-spacing: -.02em">No stops yet</b><p style="color: var(--muted); margin-top: 6px">Add services from the price board.</p><a href="#prices" class="btn" style="margin-top: 14px">Open the price board</a></div></sc-if>
+<sc-if value="{{count}}">
+<div class="card rise d1" style="padding: 6px 16px; margin-top: 14px">
+<sc-for list="{{tripRows}}" as="t" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 14px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; min-height: 54px; border-bottom: 1px solid var(--line)"><span style="width: 12px; height: 12px; border-radius: 50%; background: {{t.col}}; border: 2px solid #111"></span><b>{{t.name}}</b><b>{{t.price}}</b><button class="icon" onClick="{{t.remove}}" aria-label="Remove {{t.name}}" style="background: transparent; width: 40px; height: 40px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></sc-for>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0"><span style="color: var(--muted)">{{transferTxt}}</span><b class="h" style="font-size: 30px">{{total}}</b></div>
+</div>
+<div class="stack" style="gap: 16px; margin-top: 16px">
+<sc-if value="{{slot}}"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #111; color: #F5C84B; border-radius: 12px; padding: 12px 14px"><b>{{slot}}</b><a href="#times" style="color: #FBF8F3; font-weight: 700">Change</a></div></sc-if>
+<sc-if value="{{noSlot}}"><div class="field"><span>When?</span><div class="seg"><sc-for list="{{tods}}" as="t" hint-placeholder-count="4"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.name}}</button></sc-for></div></div>
+<label class="field">Day <span style="font-weight: 400; color: var(--muted); font-size: 13px">48 h+ away, or <a href="#times" style="color: #111">pick from the board</a></span><input class="input" type="date" min="{{minDate}}" value="{{f.date}}" onChange="{{setDate}}"></label></sc-if>
+<label class="field">Neighbourhood<input class="input" value="{{f.area}}" onChange="{{setArea}}" placeholder="e.g. Leslieville"></label>
+<div class="field"><span>At</span><div class="seg"><sc-for list="{{places}}" as="p" hint-placeholder-count="4"><button onClick="{{p.pick}}" aria-pressed="{{p.on}}">{{p.name}}</button></sc-for></div></div>
+<label class="field">Name<input class="input" value="{{f.name}}" onChange="{{setName}}" autocomplete="name"></label>
+<label class="field">Email<input class="input" type="email" inputmode="email" value="{{f.email}}" onChange="{{setEmail}}" autocomplete="email"></label>
+<sc-if value="{{err}}"><p class="error" role="alert">{{err}}</p></sc-if>
+<button class="btn split" onClick="{{send}}" style="background: var(--y); color: #111; border: 2px solid #111">Issue my ticket<span class="pill-in" style="background: #111; color: var(--y)">{{total}}</span></button>
+<p style="font-size: 13px; color: var(--muted); text-align: center">No payment to send a request. Clear space and an outlet, please.</p>
+</div>
+</sc-if>
+</sc-if>
+</sc-if>
+</main>
+
+<sc-if value="{{showDock}}"><div class="dock"><a href="#ticket" class="btn split" style="background: var(--y); color: #111; border: 2px solid #111; box-shadow: 0 12px 24px rgba(0, 0, 0, .18)">{{dockLabel}}<span class="pill-in" style="background: #111; color: var(--y)">{{total}}</span></a></div></sc-if>
+
+<nav class="tabs" aria-label="Sections" style="border-top: 2px solid #111">
+<a class="tab" href="#home" aria-current="{{tab.home}}"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+<a class="tab" href="#times" aria-current="{{tab.times}}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Times</a>
+<a class="tab" href="#prices" aria-current="{{tab.prices}}"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="10" cy="17" r="1.5"/></svg>Prices</a>
+<a class="tab" href="#areas" aria-current="{{tab.areas}}"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Areas</a>
+<a class="tab" href="#ticket" aria-current="{{tab.ticket}}"><svg viewBox="0 0 24 24"><path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/></svg>Ticket</a>
+</nav>
+<sc-if value="{{toast}}"><div class="toast" role="status" data-key="{{toastKey}}">{{toast}}</div></sc-if>
+</div>
+<p class="desk-note">Concept 06 · Glow Lines, phone-first. Open it on your phone for the real feel.</p>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  state = { screen: this.readHash(), q: '', line: 0, filter: 0, trip: MG.load('gl-trip', []), slot: null, open: 0, f: { tod: '', date: '', area: '', place: 'Home', name: '', email: '' }, err: '', sent: null, toast: '', toastKey: 0, bump: 0 };
+  readHash() { var h = location.hash.replace('#', ''); return ['home', 'times', 'prices', 'areas', 'ticket'].indexOf(h) >= 0 ? h : 'home'; }
+  componentDidMount() { this.onHash = () => { this.setState({ screen: this.readHash() }); window.scrollTo(0, 0); }; window.addEventListener('hashchange', this.onHash); }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); clearTimeout(this.tt); }
+  say(m) { clearTimeout(this.tt); this.setState({ toast: m, toastKey: this.state.toastKey + 1 }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2000); }
+  setTrip(t, m) { MG.save('gl-trip', t); this.setState({ trip: t, bump: this.state.bump + 1 }); if (m) this.say(m); }
+  renderVals() {
+    var st = this.state, scr = st.screen, tabOf = (k) => scr === k ? 'page' : null;
+    var L = [['1', 'Nails', '#E8A400', '#111', 'nails'], ['2', 'Hair', '#1F8A4C', '#fff', 'hair'], ['3', 'Makeup', '#B0306A', '#fff', 'makeup'], ['4', 'Massage', '#2C6BB5', '#fff', 'massage'], ['5', 'Brows & PMU', '#6E4B9E', '#fff', 'brows'], ['6', 'Facials', '#D3542A', '#fff', 'facials'], ['B', 'Bridal', '#111', '#fff', 'bridal']];
+    var lineOf = (id) => L.filter(l => l[4] === MG.svc(id).cat)[0];
+    var A = ['toronto', 'downtown', 'yorkville', 'liberty village', 'leslieville', 'annex', 'kensington', 'queen west', 'king west', 'distillery', 'midtown', 'north york', 'etobicoke', 'scarborough', 'east york', 'mississauga', 'brampton', 'vaughan', 'markham', 'richmond hill', 'oakville', 'pickering', 'ajax', 'whitby', 'oshawa', 'milton', 'burlington', 'thornhill', 'woodbridge', 'aurora', 'newmarket', 'beaches', 'riverdale', 'junction', 'high park', 'roncesvalles', 'mimico', 'port credit', 'danforth', 'forest hill', 'rosedale', 'willowdale', 'don mills'];
+    var q = st.q.trim().toLowerCase(), name = st.q.trim();
+    var hit = q.length > 2 && A.some(a => a.indexOf(q) >= 0 || q.indexOf(a) >= 0);
+    var answer = !q ? 'Type where you are.' : q.length <= 2 ? 'Keep typing…' : hit ? 'Yes — we come to ' + name + '.' : 'Not sure about ' + name + ' — send a request and we’ll confirm.';
+    // times (sample, deterministic)
+    var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], T = ['Morning', 'Afternoon', 'Evening'];
+    var base = Date.now() + 48 * 3600e3, days = [], opens = [];
+    for (var i = 0; i < 8; i++) {
+      var d = new Date(base + i * 864e5), key = d.getDate() + d.getMonth() * 31, wk = d.getDay() === 0 || d.getDay() === 6;
+      var slots = T.map((t, k) => {
+        var v = (key * 7 + k * 13 + st.filter * 5) % 10, state = v < (wk ? 4 : 2) ? 'full' : v < (wk ? 7 : 5) ? 'few' : 'open';
+        var id = MG.iso(d) + '|' + t, on = st.slot && st.slot.id === id, label = DOW[d.getDay()] + ' ' + MON[d.getMonth()] + ' ' + d.getDate() + ' · ' + t.toLowerCase();
+        var pick = () => { this.setState({ slot: { id: id, label: label, date: MG.iso(d), tod: t } }); this.say('Slot held on your ticket'); };
+        if (state === 'open' && opens.length < 3) opens.push({ day: DOW[d.getDay()] + ' ' + MON[d.getMonth()] + ' ' + d.getDate(), time: t.toLowerCase(), pick: () => { pick(); location.hash = '#ticket'; } });
+        return { t: on ? '✓' : state === 'full' ? 'Full' : state === 'few' ? 'Few' : 'Open', full: state === 'full', on: on, aria: label + (state === 'full' ? ', full' : ''), bg: on ? '#FBF8F3' : state === 'full' ? '#2A2A2A' : state === 'few' ? '#E8A400' : '#1F8A4C', fg: on ? '#111' : state === 'full' ? '#777' : state === 'few' ? '#111' : '#fff', bd: on ? '#F5C84B' : 'transparent', pick: pick };
+      });
+      days.push({ dow: DOW[d.getDay()], date: MON[d.getMonth()] + ' ' + d.getDate(), slots: slots });
+    }
+    var cl = L[st.line], svcs = MG.services.filter(s => s.cat === cl[4]);
+    var R = [['Downtown', ['Financial District', 'King West', 'Queen West', 'Liberty Village', 'Distillery', 'St. Lawrence']], ['Midtown', ['Yorkville', 'The Annex', 'Rosedale', 'Yonge & Eglinton', 'Forest Hill']], ['East End', ['Leslieville', 'Riverdale', 'The Beaches', 'Danforth', 'East York']], ['West End', ['High Park', 'Roncesvalles', 'The Junction', 'Bloor West']], ['North York', ['Willowdale', 'Don Mills', 'Bayview Village', 'Lawrence Park']], ['Scarborough', ['Agincourt', 'Guildwood', 'Rouge']], ['Etobicoke', ['Mimico', 'Humber Bay', 'The Kingsway', 'Islington']], ['Peel', ['Mississauga', 'Brampton', 'Port Credit']], ['York Region', ['Vaughan', 'Markham', 'Richmond Hill', 'Thornhill', 'Aurora', 'Newmarket']], ['Halton + Durham', ['Oakville', 'Burlington', 'Milton', 'Pickering', 'Ajax', 'Whitby']]];
+    var trip = st.trip, total = trip.reduce((t, id) => t + MG.svc(id).price, 0), count = trip.length;
+    var nLines = {}; trip.forEach(id => { nLines[lineOf(id)[0]] = 1; }); var lineCount = Object.keys(nLines).length;
+    var f = st.f, setF = (k) => (e) => this.setState({ f: Object.assign({}, f, { [k]: e.target.value }), err: '' }), minDate = MG.minDate();
+    var send = () => {
+      var date = st.slot ? st.slot.date : f.date, when = st.slot ? st.slot.label : (MG.nice(f.date) + ' · ' + (f.tod || '').toLowerCase());
+      var e = !count ? 'Add at least one stop.' : (!st.slot && !f.tod) ? 'Pick a time of day.' : (!date || date < minDate) ? 'Pick a day at least 48 hours away.' : !f.area.trim() ? 'Which neighbourhood?' : !f.name.trim() ? 'Add your name.' : !MG.emailOk(f.email) ? 'Add a valid email.' : '';
+      if (e) return this.setState({ err: e });
+      this.setState({ sent: { stops: trip.map(id => MG.svc(id).name).join(' → '), when: when, where: f.area.trim() + ' · ' + f.place, name: f.name.trim(), email: f.email.trim(), total: MG.money(total) + ' estimated', ref: 'MG-' + Math.random().toString(36).slice(2, 7).toUpperCase(), date: date, bars: trip.map(id => lineOf(id)[2]) } });
+      MG.save('gl-trip', []);
+      window.scrollTo(0, 0);
+    };
+    return {
+      screen: scr, isHome: scr === 'home', isTimes: scr === 'times', isPrices: scr === 'prices', isAreas: scr === 'areas', isTicket: scr === 'ticket',
+      tab: { home: tabOf('home'), times: tabOf('times'), prices: tabOf('prices'), areas: tabOf('areas'), ticket: tabOf('ticket') },
+      q: st.q, setQ: (e) => this.setState({ q: e.target.value }), answer: answer, nextOpen: opens,
+      lines: L.slice(0, 6).map((l, i) => { var s = MG.services.filter(x => x.cat === l[4]); return { no: l[0], name: l[1], col: l[2], tx: l[3], stops: s.map(x => x.name).join(' · '), from: 'from ' + MG.money(Math.min.apply(null, s.map(x => x.price))), open: () => { this.setState({ line: i }); location.hash = '#prices'; } }; }),
+      lineChips: [['All lines', '#FBF8F3'], ['Nails', '#E8A400'], ['Hair & makeup', '#B0306A'], ['Spa', '#2C6BB5']].map((c, i) => ({ name: c[0], col: c[1], on: st.filter === i, pick: () => this.setState({ filter: i }) })),
+      days: days,
+      linePick: L.map((l, i) => ({ name: l[1], on: st.line === i, pick: () => this.setState({ line: i }) })),
+      cur: { no: cl[0], name: cl[1], col: cl[2], tx: cl[3], stops: svcs.map(s => { var on = trip.indexOf(s.id) >= 0; return { name: s.name, line: s.line, price: MG.money(s.price), on: on, dot: on ? 'dot on' : 'dot', toggle: () => this.setTrip(on ? trip.filter(x => x !== s.id) : trip.concat([s.id]), on ? s.name + ' removed' : s.name + ' added to your trip') }; }) },
+      addons: ['Shellac +$10', 'Hand massage +$10', 'Gel removal +$7', 'Nail design +$10', 'Foot massage +$15', 'Long hair +$15', 'Hot tool +$25', 'False lashes +$25', 'Massage +15 min $30', '+30 min $40'],
+      regions: R.map((r, i) => ({ name: r[0], areas: r[1], open: st.open === i, sign: st.open === i ? '–' : '+', dot: st.open === i ? 'dot on' : 'dot', toggle: () => this.setState({ open: st.open === i ? -1 : i }) })),
+      count: count, countCls: st.bump % 2 ? 'count bump' : 'count', total: MG.money(total),
+      dockLabel: count + (count === 1 ? ' stop' : ' stops') + (lineCount > 1 ? ' · ' + lineCount + ' lines' : ''),
+      showDock: count > 0 && scr !== 'ticket',
+      tripRows: trip.map(id => { var s = MG.svc(id); return { name: s.name, price: MG.money(s.price), col: lineOf(id)[2], remove: () => this.setTrip(trip.filter(x => x !== id), s.name + ' removed') }; }),
+      transferTxt: lineCount > 1 ? lineCount + ' lines, one visit' : 'Estimated',
+      emptyTrip: !count, slot: st.slot ? st.slot.label : '', noSlot: !st.slot,
+      tods: ['Morning', 'Afternoon', 'Evening', 'Flexible'].map(t => ({ name: t, on: f.tod === t, pick: () => this.setState({ f: Object.assign({}, f, { tod: t }), err: '' }) })),
+      places: ['Home', 'Office', 'Hotel', 'Venue'].map(p => ({ name: p, on: f.place === p, pick: () => this.setState({ f: Object.assign({}, f, { place: p }) }) })),
+      f: f, minDate: minDate, setDate: setF('date'), setArea: setF('area'), setName: setF('name'), setEmail: setF('email'), err: st.err, send: send,
+      sent: st.sent || null, notSent: !st.sent, bars: st.sent ? st.sent.bars : [],
+      addCal: () => MG.ics('Mobile Glow — your glow trip (requested)', st.sent.date, st.sent.stops),
+      newTrip: () => { this.setState({ sent: null, trip: [], slot: null }); location.hash = '#prices'; },
+      toast: st.toast, toastKey: 't' + st.toastKey
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -200,6 +200,7 @@
     if (parts[0] === 'import' && parts[1]) return importFlow(parts.slice(1).join('/'));
     if (parts[0] === 'c' && byId(parts[1])) return viewer(parts[1], decodeURIComponent(parts[2] || ''));
     if (parts[0] === 'compare') return compare();
+    if (parts[0] === 'playbook') return playbook();
     if (parts[0] === 'build') return build();
     return home();
   }
@@ -219,7 +220,8 @@
   function home() {
     setNav('home');
     var n = C.filter(function (c) { return reviewed(c.id); }).length;
-    var ORDER = C.filter(function (c) { return c.batch === 2; }).concat(C.filter(function (c) { return c.batch !== 2; }));
+    var B3 = C.filter(function (c) { return c.batch === 3; }), RB = C.filter(function (c) { return c.rebuilt; }), B2 = C.filter(function (c) { return c.batch === 2; }), B1 = C.filter(function (c) { return c.batch === 1 && !c.rebuilt; });
+    var ORDER = B3.concat(RB, B2, B1);
     var firstUnreviewed = ORDER.filter(function (c) { return !reviewed(c.id); })[0] || ORDER[0];
     var cta = n === 0
       ? '<a class="btn" href="#/c/' + ORDER[0].id + '">Start with ' + esc(ORDER[0].name) + ' →</a>'
@@ -229,15 +231,15 @@
     show(
       '<div class="wrap view">' +
       '<section class="hero"><div>' +
-      '<span class="eyebrow">mobileglow.ca · 10 directions · 50 screens</span>' +
+      '<span class="eyebrow">mobileglow.ca · ' + C.length + ' directions · ' + C.length * 5 + ' screens</span>' +
       '<h1>Find the website that feels like <em>your glow.</em></h1>' +
-      '<p>Ten complete directions for Mobile Glow. The newest four are built phone-first for the women who book from their phones. Click through every screen, react to what you love, and your picks turn into the plan for the real site.</p>' +
+      '<p>' + C.length + ' complete directions for Mobile Glow, most of them built phone-first for the women who book from their phones. Click through every screen, react to what you love, and your picks turn into the plan for the real site.</p>' +
       '</div>' +
       '<div class="who">' +
       '<label for="who">Who’s choosing?</label>' +
       '<input id="who" autocomplete="given-name" placeholder="Your name" value="' + esc(S.name) + '">' +
       '<div class="progress"><div class="ring" style="--p:' + Math.round(n / C.length * 100) + '"><span>' + n + '/' + C.length + '</span></div>' +
-      '<div><b>' + (n === C.length ? 'All ten reviewed' : n === 0 ? 'Nothing reviewed yet' : n + ' of ' + C.length + ' reviewed') + '</b><br><span style="font-size:14px;color:var(--muted)">Your picks save on this device as you go.</span></div></div>' +
+      '<div><b>' + (n === C.length ? 'All reviewed' : n === 0 ? 'Nothing reviewed yet' : n + ' of ' + C.length + ' reviewed') + '</b><br><span style="font-size:14px;color:var(--muted)">Your picks save on this device as you go.</span></div></div>' +
       cta +
       '</div></section>' +
       '<section class="steps" aria-label="How it works">' +
@@ -245,10 +247,14 @@
       '<div class="step"><i>2</i><div><b>React</b><span>Rate it, mark what you love, and tick the features you want.</span></div></div>' +
       '<div class="step"><i>3</i><div><b>Build</b><span>Mix your favourite style with features from any concept, then send the brief.</span></div></div>' +
       '</section>' +
-      '<section class="batch-head"><div><span class="pill">New · Batch 2</span><h2>Made for her. Built for her phone.</h2><p>Four app-like concepts designed at iPhone size first, each built around a reason she books: rest, a big moment, comfort, and her people.</p></div></section>' +
-      '<section class="grid" aria-label="Batch 2 concepts">' + C.filter(function (c) { return c.batch === 2; }).map(card).join('') + '</section>' +
-      '<section class="batch-head"><div><span class="pill soft">Batch 1</span><h2>Six directions, desktop first.</h2><p>The first round, now fixed to fit phones without side-scrolling.</p></div></section>' +
-      '<section class="grid" aria-label="Batch 1 concepts">' + C.filter(function (c) { return c.batch !== 2; }).map(card).join('') + '</section>' +
+      '<section class="batch-head"><div><span class="pill">New · Batch 3</span><h2>Get found. Get booked. Get shared.</h2><p>Three app-style concepts built from the patterns that winning beauty apps use to bring clients in and back: swipe-to-match with referrals, a self-care calendar with a stamp card, and a polaroid wall clients add to. <a href="#/playbook">See the growth playbook →</a></p></div></section>' +
+      '<section class="grid" aria-label="Batch 3 concepts">' + B3.map(card).join('') + '</section>' +
+      '<section class="batch-head"><div><span class="pill">Rebuilt phone-first</span><h2>Your three favourites, made for her phone.</h2><p>Glow Lines, Glow Squad and Glow Shop, rebuilt as phone apps with tab bars, sheets you can swipe away, and booking in a few taps.</p></div></section>' +
+      '<section class="grid" aria-label="Rebuilt concepts">' + RB.map(card).join('') + '</section>' +
+      '<section class="batch-head"><div><span class="pill soft">Batch 2</span><h2>Made for her. Built for her phone.</h2><p>Four app-like concepts, each built around a reason she books: rest, a big moment, comfort, and her people.</p></div></section>' +
+      '<section class="grid" aria-label="Batch 2 concepts">' + B2.map(card).join('') + '</section>' +
+      '<section class="batch-head"><div><span class="pill soft">Batch 1</span><h2>Desktop-first directions.</h2><p>The rest of the first round, fixed to fit phones without side-scrolling.</p></div></section>' +
+      '<section class="grid" aria-label="Batch 1 concepts">' + B1.map(card).join('') + '</section>' +
       '</div>' + footer()
     );
   }
@@ -277,6 +283,36 @@
   }
   function footer() {
     return '<footer class="foot"><div class="wrap">Concept studio for <a href="https://mobileglow.ca">mobileglow.ca</a> · Prices from the live site · Photos from <a href="https://www.instagram.com/mobileglow.to/">@mobileglow.to</a></div></footer>';
+  }
+
+  // ------------------------------------------------------------------ playbook
+  function playbook() {
+    setNav('playbook');
+    var P = [
+      ['Make booking a three-step habit', 'Glamsquad, Priv and Secret Spa all reduce booking to service → time → place, and say “book in minutes”. Address first tells her right away if you come to her.', 'Glow Lines checks her neighbourhood on the home screen; every concept books in one screen with 48-hour notice built in.', ['city', 'shop']],
+      ['Show who is coming', 'Zeel sends the therapist’s photo and bio with the confirmation; Secret Spa lets clients book into a favourite therapist’s diary. Letting a stranger into your home is the biggest worry.', 'Glow Crush ends on an artist card; At Ease builds a comfort card. Add real artist photos and bios before launch.', ['match', 'ease']],
+      ['Give and get referrals', 'Soothe gives a new friend $50 off and the referrer $50 once the friend has been. It is their main growth loop and it lives inside the app.', 'Glow Crush has a give-$20-get-$20 code (suggested amount). Glow Circle turns friends into a group booking.', ['match', 'circle']],
+      ['Sell groups and parties', 'Glamsquad, Soothe and Priv all push group sessions, bridal parties and office events; one visit, many clients, one trip.', 'Glow Squad: group builder, bridal morning schedule and office budgets, all ending in a quote.', ['squad']],
+      ['Gift cards and gift bookings', 'Glamsquad lets you book for someone else at their address or send a gift card; Zeel and Soothe sell gift cards in-app.', 'Glow Shop has a live gift-card builder; Her Hour has ready-made notes for moms and new moms.', ['shop', 'hour']],
+      ['Bring her back on a rhythm', 'LeSalon reviews praise “keeps track of my bookings” and a favourite therapist. Soothe and Zeel sell memberships for regular visits.', 'Glow Rhythm knows when nails or lashes are due, offers standing visits, and has a stamp card that unlocks row by row.', ['rhythm']],
+      ['Prep her for the first visit', 'Glamsquad publishes what to expect and how to prepare (light, space, a clean face). First-timers are nervous; prep cuts no-shows and surprises.', 'At Ease walks through a visit step by step; every confirmation says what to have ready.', ['ease']],
+      ['Let clients do the marketing', 'Every app above leans on ratings and reviews. The strongest proof for a mobile service is real photos in real homes.', 'Glow Wall turns client photos into a polaroid wall and lets her make her own polaroid to post and tag @mobileglow.to.', ['wall', 'moment']]
+    ];
+    var L = [
+      ['Glamsquad — how it works', 'https://glamsquad.com/how-it-works'], ['Soothe — referral program', 'https://help.soothe.com/docs/client-referral-program'], ['Zeel — App Store listing', 'https://apps.apple.com/us/app/id621692157'],
+      ['Priv — App Store listing', 'https://apps.apple.com/app/id796726649'], ['Secret Spa', 'https://secretspa.co.uk/'], ['LeSalon — App Store listing', 'https://apps.apple.com/app/id946475548'], ['Blys — mobile hair in Canada', 'https://getblys.com/ca/services/hair/']
+    ];
+    var cname = function (id) { var c = byId(id); return '<a class="pill soft" href="#/c/' + id + '">' + c.no + ' ' + esc(c.name) + '</a>'; };
+    show(
+      '<div class="wrap view">' +
+      '<section class="batch-head" style="margin-top:8px"><div><span class="eyebrow">Growth playbook</span><h2>What the best at-home beauty apps do to win clients.</h2><p>Eight patterns from Glamsquad, Priv, Soothe, Zeel, Secret Spa, LeSalon and Blys, which competes for Toronto clients, and where each one shows up in these concepts.</p></div></section>' +
+      '<section class="playbook">' + P.map(function (p, i) {
+        return '<article class="play"><span class="play-no">' + (i + 1) + '</span><div><h3>' + esc(p[0]) + '</h3><p><b>What they do.</b> ' + esc(p[1]) + '</p><p><b>For Mobile Glow.</b> ' + esc(p[2]) + '</p><div class="play-links">' + p[3].map(cname).join('') + '</div></div></article>';
+      }).join('') + '</section>' +
+      '<section class="batch-head"><div><h2>Before launch</h2><p>The concepts mark every placeholder in [brackets] and every suggested program as “suggested”. To go live: real reviews, artist photos and bios, the owner’s referral and loyalty amounts, and a calendar connected to the times boards.</p></div></section>' +
+      '<section class="play-sources"><b>Sources</b>' + L.map(function (l) { return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>'; }).join('') + '</section>' +
+      '</div>' + footer()
+    );
   }
 
   // ------------------------------------------------------------------ viewer
