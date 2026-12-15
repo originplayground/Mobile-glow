@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Shop — Nails detail</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#F3EEFB}
+a{color:#5A22CF}a:hover{color:#3D1590}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:999px;text-decoration:none;font:inherit;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.var{flex:1 1 120px;min-height:56px;border-radius:16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background .2s,border-color .2s}
+.ao{width:100%;display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border-radius:14px;border:1.5px solid #E5DCF5;background:#fff;font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.tb{min-height:44px;padding:0 16px;border-radius:12px;border:0;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.heart{animation:hp .35s}@keyframes hp{50%{transform:scale(1.3)}}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; color: #1B1530; background: #F3EEFB; min-height: 100vh">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 80px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<a href="Menu.html" aria-label="Back to menu" style="width: 48px; height: 48px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #1B1530">←</a>
+<span style="font-weight: 700">Nails</span>
+<button onClick="{{fav}}" aria-pressed="{{faved}}" aria-label="Save to favourites" style="width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg class="{{heartCls}}" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="{{heartFill}}" stroke="#5A22CF" stroke-width="2"></path></svg></button>
+</header>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<div style="flex: 1 1 420px; display: flex; gap: 12px">
+<img src="../../assets/photos/nails.jpg" alt="Manicure in progress" loading="lazy" style="flex: 1; aspect-ratio: 4 / 5; border-radius: 28px; background: #E9DEFB;; display: block; object-fit: cover; ">
+<div style="display: flex; flex-direction: column; gap: 10px; width: 72px">
+<img src="../../assets/photos/nails.jpg" alt="Manicure detail" loading="lazy" style="width: 72px; height: 72px; border-radius: 16px; background: #DCCBF7;   display: flex; align-items: center; justify-content: center; display: block; object-fit: cover; object-position: 30% 50%;">
+<img src="../../assets/photos/artist-in-uniform.jpg" alt="A Mobile Glow artist" loading="lazy" style="width: 72px; height: 72px; border-radius: 16px; background: #EADFFB;   display: flex; align-items: center; justify-content: center; display: block; object-fit: cover; ">
+<img src="../../assets/photos/hair-and-makeup-duo.jpg" alt="Artists setting up at home" loading="lazy" style="width: 72px; height: 72px; border-radius: 16px; background: #F1E8FC;   display: flex; align-items: center; justify-content: center; display: block; object-fit: cover; ">
+</div>
+</div>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px"><h1 style="margin: 0; font-size: clamp(30px, 4vw, 44px); letter-spacing: -.03em">{{vName}}</h1><span style="font-size: 15px; color: #6E6487">At your home, office or hotel · Toronto &amp; GTA</span></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<sc-for list="{{vars}}" as="v" hint-placeholder-count="3"><button class="var" onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="background: {{v.bg}}; color: {{v.fg}}; border: 1.5px solid {{v.bd}}">{{v.n}}<span style="font-weight: 600; font-size: 13px; opacity: .8">{{v.p}}</span></button></sc-for>
+</div>
+<sc-if value="{{isCombo}}" hint-placeholder-val="{{true}}"><span style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: #DDF2E6; color: #1E6B40; font-size: 13px; font-weight: 700">You save $30 versus booking separately</span></sc-if>
+<div style="display: flex; gap: 6px; background: #fff; padding: 6px; border-radius: 16px; align-self: flex-start">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button class="tb" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button></sc-for>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #4A4060; min-height: 72px">{{tabText}}</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-weight: 700; font-size: 15px">Add-ons</span>
+<sc-for list="{{addons}}" as="a" hint-placeholder-count="5"><button class="ao" onClick="{{a.toggle}}" aria-pressed="{{a.on}}" style="border-color: {{a.bd}}"><span style="width: 22px; height: 22px; border-radius: 7px; border: 2px solid #5A22CF; background: {{a.box}}; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center" aria-hidden="true">{{a.mark}}</span><span style="flex: 1">{{a.n}}</span><strong>{{a.p}}</strong></button></sc-for>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 16px; padding: 8px 8px 8px 16px">
+<span style="font-weight: 600">People</span>
+<span style="display: flex; align-items: center; gap: 10px"><button class="btn" onClick="{{dec}}" aria-label="Fewer people" style="width: 44px; min-height: 44px; padding: 0; background: #F3EEFB; color: #5A22CF">–</button><strong aria-live="polite">{{ppl}}</strong><button class="btn" onClick="{{inc}}" aria-label="More people" style="width: 44px; min-height: 44px; padding: 0; background: #F3EEFB; color: #5A22CF">+</button></span>
+</div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border-top: 1px solid #E5DCF5; padding-top: 18px">
+<span style="flex: 1 1 140px; display: flex; flex-direction: column"><span style="font-size: 13px; color: #6E6487">Total</span><strong style="font-size: 30px; letter-spacing: -.02em">{{total}}</strong></span>
+<a href="Cart.html" class="btn" style="background: #EDE4FC; color: #5A22CF">Add to visit</a>
+<a href="Cart.html" class="btn" style="background: #5A22CF; color: #fff">Book now</a>
+</div>
+</div>
+</div>
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 20px">Pairs well with</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<a href="Menu.html" style="background: #fff; border-radius: 20px; padding: 18px; text-decoration: none; color: #1B1530; display: flex; justify-content: space-between; align-items: center"><span><strong style="display: block">Blowout</strong><span style="font-size: 13px; color: #6E6487">Same visit</span></span><strong style="color: #5A22CF">$90</strong></a>
+<a href="Menu.html" style="background: #fff; border-radius: 20px; padding: 18px; text-decoration: none; color: #1B1530; display: flex; justify-content: space-between; align-items: center"><span><strong style="display: block">Classic facial</strong><span style="font-size: 13px; color: #6E6487">Same visit</span></span><strong style="color: #5A22CF">$190</strong></a>
+<a href="Menu.html" style="background: #fff; border-radius: 20px; padding: 18px; text-decoration: none; color: #1B1530; display: flex; justify-content: space-between; align-items: center"><span><strong style="display: block">Relaxing massage</strong><span style="font-size: 13px; color: #6E6487">Same visit</span></span><strong style="color: #5A22CF">$125</strong></a>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1350}}'>
+class Component extends DCLogic {
+  state = { v: 2, tab: 0, ao: [0], ppl: 1, fav: false, fc: 0 };
+  renderVals() {
+    const V = [['Manicure', 70], ['Pedicure', 80], ['Mani + Pedi', 120]];
+    const A = [['Shellac', 10], ['Gel removal', 7], ['Nail design', 10], ['Hand massage', 10], ['Foot massage', 15]];
+    const TX = ['Shaping, cuticle care and polish for hands and feet, done at your place. Book them together and save $30 compared with separate appointments.', 'Please have a clear space and a power outlet ready. Wearing gel? Add gel removal so we can start fresh.', 'Mix and match: shellac, nail design, gel removal, and hand or foot massage. Added to the same appointment.'];
+    const s = this.state;
+    const per = V[s.v][1] + A.reduce((t, a, i) => t + (s.ao.includes(i) ? a[1] : 0), 0);
+    const pick = (b, on) => ({ bg: on ? '#5A22CF' : '#fff', fg: on ? '#fff' : '#1B1530', bd: on ? '#5A22CF' : '#E5DCF5' });
+    return {
+      vName: V[s.v][0], isCombo: s.v === 2,
+      vars: V.map(([n, p], i) => ({ n, p: '$' + p, on: i === s.v, ...pick(0, i === s.v), pick: () => this.setState({ v: i }) })),
+      tabs: ['Description', 'How to prepare', 'Add-ons'].map((label, i) => ({ label, on: i === s.tab, bg: i === s.tab ? '#1B1530' : 'transparent', fg: i === s.tab ? '#fff' : '#1B1530', pick: () => this.setState({ tab: i }) })),
+      tabText: TX[s.tab],
+      addons: A.map(([n, p], i) => { const on = s.ao.includes(i); return { n, p: '+$' + p, on, mark: on ? '✓' : '', box: on ? '#5A22CF' : '#fff', bd: on ? '#5A22CF' : '#E5DCF5', toggle: () => this.setState({ ao: on ? s.ao.filter(x => x !== i) : [...s.ao, i] }) }; }),
+      ppl: s.ppl, inc: () => this.setState({ ppl: Math.min(10, s.ppl + 1) }), dec: () => this.setState({ ppl: Math.max(1, s.ppl - 1) }),
+      total: '$' + (per * s.ppl).toLocaleString('en-CA'),
+      faved: s.fav, heartFill: s.fav ? '#5A22CF' : 'none', heartCls: s.fc % 2 ? 'heart' : '', fav: () => this.setState({ fav: !s.fav, fc: s.fc + 1 })
+    };
+  }
+}
+</script>
+</body>
+</html>

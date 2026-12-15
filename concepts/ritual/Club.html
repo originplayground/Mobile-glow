@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ritual — Glow Club</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Jost:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F8F2EC}
+a{color:#7A4E31}a:hover{color:#3B2618}
+.s{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.08}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;text-decoration:none;font-size:14px;letter-spacing:.08em;text-transform:uppercase;transition:transform .2s}
+.pill:hover{transform:translateY(-2px)}
+.tier{border-radius:28px;padding:32px 28px;display:flex;flex-direction:column;gap:14px;cursor:pointer;border:2px solid transparent;font:inherit;text-align:left;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.tier:hover{transform:translateY(-4px)}
+.seg{min-height:46px;padding:0 20px;border-radius:999px;border:0;font:inherit;font-size:14px;cursor:pointer}
+</style>
+</helmet>
+<div style="font-family: 'Jost', sans-serif; color: #3B2618; background: #F8F2EC; min-height: 100vh">
+<nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 4vw, 56px)">
+<a href="Home.html" class="s" style="font-size: 26px; text-decoration: none; color: #3B2618; letter-spacing: .12em">Mobile Glow</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: 15px">
+<a href="Rituals.html" style="text-decoration: none">Rituals</a>
+<a href="Club.html" style="text-decoration: underline; text-underline-offset: 6px">Glow Club</a>
+<a href="Bridal.html" style="text-decoration: none">Bridal</a>
+<a href="Book.html" class="pill" style="background: #7A4E31; color: #FFF8F2; min-height: 44px; padding: 0 22px">Book</a>
+</div>
+</nav>
+<header style="max-width: 1180px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 56px) 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #A5765A">The Glow Club · suggested membership</span>
+<h1 class="s" style="margin: 0; font-size: clamp(48px, 6.5vw, 84px); color: #7A4E31">Glow on a<br>standing date.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #5B3F2E; max-width: 480px">One ritual a month, at your place, at a time that's always yours. Member pricing, a free extra every visit, and first pick of weekend slots.</p>
+</div>
+<div style="flex: 1 1 320px; display: flex; justify-content: center">
+<div style="width: 280px; height: 280px; border-radius: 50%; background: #F3CDB4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; outline: 1px dashed #A5765A; outline-offset: 14px">
+<span style="font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #7A4E31">Members save</span>
+<span class="s" style="font-size: 92px; color: #7A4E31">{{pct}}</span>
+<span style="font-size: 14px; color: #7A4E31">on every ritual</span>
+</div>
+</div>
+</header>
+<section style="max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px) 72px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<h2 class="s" style="margin: 0; font-size: 40px">Choose your ritual</h2>
+<div style="display: flex; gap: 4px; background: #F0E2D6; padding: 5px; border-radius: 999px">
+<sc-for list="{{rhythms}}" as="r" hint-placeholder-count="2"><button class="seg" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="background: {{r.bg}}; color: {{r.fg}}">{{r.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px">
+<sc-for list="{{tiers}}" as="t" hint-placeholder-count="3">
+<button class="tier" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="background: {{t.bg}}; color: {{t.fg}}; border-color: {{t.bd}}">
+<span style="font-size: 12px; letter-spacing: .2em; text-transform: uppercase; opacity: .75">{{t.kicker}}</span>
+<span class="s" style="font-size: 38px">{{t.name}}</span>
+<span style="font-size: 15px; line-height: 1.55; opacity: .85">{{t.what}}</span>
+<span style="display: flex; align-items: baseline; gap: 10px"><span class="s" style="font-size: 52px">{{t.member}}</span><span style="font-size: 14px; text-decoration: line-through; opacity: .6">{{t.value}}</span><span style="font-size: 14px; opacity: .75">per visit</span></span>
+<span style="font-size: 14px; opacity: .8">+ free extra: {{t.extra}}</span>
+</button>
+</sc-for>
+</div>
+<div style="background: #3B2618; color: #F8F2EC; border-radius: 28px; padding: clamp(24px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #D9C3B3">{{sumLine}}</span>
+<span class="s" style="font-size: clamp(36px, 4vw, 54px); color: #F3CDB4">Save {{yearSave}} a year</span>
+<span style="font-size: 14px; color: #D9C3B3">Including the free extra on each visit · {{visits}} visits a year</span>
+</div>
+<a href="Book.html" class="pill" style="background: #F3CDB4; color: #3B2618">Start my membership</a>
+</div>
+</section>
+<section style="background: #FFFBF7; padding: 80px clamp(20px, 4vw, 56px)">
+<div style="max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C12 8 16 12 24 12 C16 12 12 16 12 24 C12 16 8 12 0 12 C8 12 12 8 12 0 Z" fill="#7A4E31"></path></svg><strong style="font-weight: 500; font-size: 19px">A standing time</strong><span style="font-size: 15px; line-height: 1.6; color: #5B3F2E">Same artist, same slot, held for you — no re-booking each month.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C12 8 16 12 24 12 C16 12 12 16 12 24 C12 16 8 12 0 12 C8 12 12 8 12 0 Z" fill="#7A4E31"></path></svg><strong style="font-weight: 500; font-size: 19px">Swap any month</strong><span style="font-size: 15px; line-height: 1.6; color: #5B3F2E">Trade your ritual for any service of similar value. Top up the difference.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C12 8 16 12 24 12 C16 12 12 16 12 24 C12 16 8 12 0 12 C8 12 12 8 12 0 Z" fill="#7A4E31"></path></svg><strong style="font-weight: 500; font-size: 19px">Bring a friend</strong><span style="font-size: 15px; line-height: 1.6; color: #5B3F2E">Add a second person to any visit at the two-person rate.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C12 8 16 12 24 12 C16 12 12 16 12 24 C12 16 8 12 0 12 C8 12 12 8 12 0 Z" fill="#7A4E31"></path></svg><strong style="font-weight: 500; font-size: 19px">Pause or cancel</strong><span style="font-size: 15px; line-height: 1.6; color: #5B3F2E">[Membership terms — minimum term, pause and cancellation notice.]</span></div>
+</div>
+</section>
+<section style="text-align: center; padding: 64px 20px; display: flex; flex-direction: column; align-items: center; gap: 16px">
+<span class="s" style="font-size: 34px; color: #7A4E31">Gift a membership</span>
+<span style="font-size: 16px; color: #5B3F2E; max-width: 480px; line-height: 1.6">Three months of rituals makes a generous gift. Gift certificates are available in any amount.</span>
+<a href="Book.html" class="pill" style="border: 1px solid #7A4E31">Request a gift certificate</a>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"discount":{"editor":"range","min":0,"max":25,"step":1,"unit":"%","default":10},"$preview":{"width":1280,"height":1900}}'>
+class Component extends DCLogic {
+  state = { t: 0, r: 0 };
+  renderVals() {
+    const d = (this.props.discount ?? 10) / 100;
+    const T = [
+      ['Hands & feet', 'Polished', 'Mani + Pedi every visit', 120, 'Shellac or nail design', 10],
+      ['Most chosen', 'Restore', 'Relaxing massage with scalp massage', 145, '+15 min massage', 30],
+      ['Skin first', 'Radiant', 'Classic facial every visit', 190, 'Scalp massage', 20]
+    ];
+    const R = [['Every 4 weeks', 13], ['Every 6 weeks', 9]];
+    const s = this.state, t = T[s.t], visits = R[s.r][1];
+    const member = Math.round(t[3] * (1 - d));
+    const save = (t[3] - member + t[5]) * visits;
+    return {
+      pct: Math.round(d * 100) + '%',
+      rhythms: R.map((r, i) => ({ label: r[0], on: i === s.r, bg: i === s.r ? '#7A4E31' : 'transparent', fg: i === s.r ? '#FFF8F2' : '#7A4E31', pick: () => this.setState({ r: i }) })),
+      tiers: T.map((x, i) => ({ kicker: x[0], name: x[1], what: x[2], value: '$' + x[3], member: '$' + Math.round(x[3] * (1 - d)), extra: x[4], on: i === s.t, bg: i === s.t ? '#7A4E31' : '#FFFBF7', fg: i === s.t ? '#FFF8F2' : '#3B2618', bd: i === s.t ? '#7A4E31' : '#EAD8CA', pick: () => this.setState({ t: i }) })),
+      sumLine: t[1] + ' · ' + R[s.r][0].toLowerCase(), yearSave: '$' + save.toLocaleString('en-CA'), visits
+    };
+  }
+}
+</script>
+</body>
+</html>

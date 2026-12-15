@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Lines — Times board</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;display=swap">
+<style>
+body{margin:0;background:#FBF8F3}
+a{color:#111}a:hover{color:#1F8A4C}
+.h{font-weight:800;letter-spacing:-.035em;line-height:.92}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:12px;text-decoration:none;font:inherit;font-weight:700;font-size:16px;border:0;cursor:pointer}
+.row{display:grid;grid-template-columns:minmax(110px,1.2fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center;padding:10px 0;border-top:1px solid #2A2A2A}
+.sl{min-height:52px;border-radius:8px;font:inherit;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;font-variant-numeric:tabular-nums;transition:transform .15s,background .2s}
+.sl:not([disabled]):hover{transform:translateY(-2px)}
+.sl[disabled]{cursor:not-allowed}
+.flip{animation:fl .5s cubic-bezier(.2,.8,.2,1)}@keyframes fl{from{transform:rotateX(90deg);opacity:0}}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #111;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+</style>
+</helmet>
+<div style="font-family: 'Bricolage Grotesque', sans-serif; color: #111; background: #FBF8F3; min-height: 100vh">
+<nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(20px, 4vw, 56px); border-bottom: 2px solid #111">
+<a href="Home.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 22px; letter-spacing: -.02em"><span style="width: 28px; height: 28px; border-radius: 50%; border: 5px solid #111; background: #fff; box-sizing: border-box"></span>Mobile Glow</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 16px; font-weight: 600"><a href="Coverage.html" style="text-decoration: none">Coverage</a><a href="Times.html" style="text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px">Times</a><a href="Prices.html" style="text-decoration: none">Prices</a><a href="Book.html" class="btn" style="background: #111; color: #FBF8F3; min-height: 46px">Book</a></div>
+</nav>
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 56px) 72px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h1 class="h" style="margin: 0; font-size: clamp(52px, 8vw, 112px)">Departures.</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{lines}}" as="l" hint-placeholder-count="4"><button class="chip" onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="background: {{l.bg}}; color: {{l.fg}}"><span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: {{l.col}}; margin-right: 6px"></span>{{l.n}}</button></sc-for></div>
+</div>
+<div style="background: #111; color: #F5C84B; border-radius: 18px; padding: clamp(16px, 3vw, 28px); overflow-x: auto">
+<div style="min-width: 560px">
+<div class="row" style="border-top: 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #9A9A9A"><span>Day</span><span>Morning</span><span>Afternoon</span><span>Evening</span></div>
+<sc-for list="{{days}}" as="d" hint-placeholder-count="10">
+<div class="row"><span style="display: flex; flex-direction: column"><strong style="font-size: 18px; color: #FBF8F3">{{d.dow}}</strong><span style="font-size: 13px; color: #9A9A9A">{{d.date}}</span></span>
+<sc-for list="{{d.slots}}" as="s" hint-placeholder-count="3"><button class="sl" disabled="{{s.full}}" onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="background: {{s.bg}}; color: {{s.fg}}; border: 2px solid {{s.bd}}">{{s.t}}</button></sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: #3A3A3A; align-items: center"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 4px; background: #1F8A4C"></span>Open</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 4px; background: #E8A400"></span>Filling</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 4px; background: #3A3A3A"></span>Full</span><span style="margin-left: auto; font-weight: 700; color: #B0306A">Sample data — connect to the real calendar before launch.</span></div>
+<sc-if value="{{picked}}" hint-placeholder-val="{{false}}">
+<div class="flip" style="border: 2px solid #111; border-radius: 16px; background: #fff; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 700; color: #1F8A4C; text-transform: uppercase; letter-spacing: .08em">Your stop</span><strong class="h" style="font-size: 30px; letter-spacing: -.02em">{{pickTxt}}</strong><span style="font-size: 14px; color: #555">Exact time confirmed by email within 24 hours (Mon–Sat).</span></span>
+<a href="Book.html" class="btn" style="background: #111; color: #FBF8F3">Request this time →</a>
+</div>
+</sc-if>
+<sc-if value="{{notPicked}}" hint-placeholder-val="{{true}}"><p style="margin: 0; font-size: 16px; color: #3A3A3A">Board starts 48 hours from now. Tap an open slot to request it.</p></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+  state = { line: 0, pick: null };
+  renderVals() {
+    const L = [['All lines', '#FBF8F3'], ['Nails', '#E8A400'], ['Hair & makeup', '#B0306A'], ['Massage & facials', '#2C6BB5']];
+    const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const T = ['Morning', 'Afternoon', 'Evening'];
+    const s = this.state, base = Date.now() + 48 * 3600e3;
+    const days = [];
+    for (let i = 0; i < 10; i++) {
+      const d = new Date(base + i * 864e5), key = d.getDate() + d.getMonth() * 31;
+      const slots = T.map((t, k) => {
+        const v = (key * 7 + k * 13 + s.line * 5) % 10, wk = d.getDay() === 0 || d.getDay() === 6;
+        const st = v < (wk ? 4 : 2) ? 'full' : v < (wk ? 7 : 5) ? 'few' : 'open';
+        const id = i + '-' + k, on = s.pick === id;
+        return { t: on ? '✓ Chosen' : st === 'full' ? 'Full' : st === 'few' ? 'Filling' : 'Open', full: st === 'full', on, bg: on ? '#FBF8F3' : st === 'full' ? '#2A2A2A' : st === 'few' ? '#E8A400' : '#1F8A4C', fg: on ? '#111' : st === 'full' ? '#777' : st === 'few' ? '#111' : '#fff', bd: on ? '#F5C84B' : 'transparent', pick: () => this.setState({ pick: id, label: DOW[d.getDay()] + ' ' + MON[d.getMonth()] + ' ' + d.getDate() + ' · ' + t }) };
+      });
+      days.push({ dow: DOW[d.getDay()], date: MON[d.getMonth()] + ' ' + d.getDate(), slots });
+    }
+    return {
+      lines: L.map((l, i) => ({ n: l[0], col: i ? l[1] : '#111', on: i === s.line, bg: i === s.line ? '#111' : '#fff', fg: i === s.line ? '#FBF8F3' : '#111', pick: () => this.setState({ line: i, pick: null }) })),
+      days, picked: !!s.pick, notPicked: !s.pick, pickTxt: (s.label || '') + (s.line ? ' · ' + L[s.line][0] : '')
+    };
+  }
+}
+</script>
+</body>
+</html>

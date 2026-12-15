@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atelier — Brows &amp; PMU</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&amp;display=swap">
+<style>
+body{margin:0;background:#EDE6DD}
+a{color:#16110E}a:hover{color:#8C6A52}
+.x{font-stretch:125%;font-weight:800;letter-spacing:-.035em;line-height:.92}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:0 22px;text-decoration:none;font-weight:600;font-size:15px}
+.tab{flex:1 1 160px;min-height:64px;border:0;border-right:1px solid #CDBDAD;font:inherit;font-size:16px;font-weight:600;cursor:pointer;text-align:left;padding:0 22px;transition:background .25s,color .25s}
+.fade{animation:fd .45s cubic-bezier(.2,.8,.2,1)}@keyframes fd{from{opacity:0;transform:translateY(8px)}}
+</style>
+</helmet>
+<div style="font-family: 'Archivo', sans-serif; color: #16110E; background: #EDE6DD; min-height: 100vh">
+<nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px clamp(20px, 4vw, 56px); border-bottom: 1px solid #CDBDAD">
+<a href="Home.html" class="x" style="font-size: 22px; text-decoration: none; letter-spacing: .02em">MOBILE GLOW</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<a href="Services.html" style="text-decoration: none">Menu</a>
+<a href="Treatment.html" style="text-decoration: underline; text-underline-offset: 6px">Brows &amp; PMU</a>
+<a href="Bridal.html" style="text-decoration: none">Bridal</a>
+<a href="Book.html" class="btn" style="background: #16110E; color: #EDE6DD; min-height: 44px">Reserve <span aria-hidden="true">↗</span></a>
+</div>
+</nav>
+<div style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #CDBDAD" role="tablist">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3">
+<button class="tab" role="tab" aria-selected="{{tb.on}}" onClick="{{tb.pick}}" style="background: {{tb.bg}}; color: {{tb.fg}}">{{tb.label}} <span style="opacity: .6; font-weight: 400">· {{tb.p}}</span></button>
+</sc-for>
+</div>
+<header class="fade" style="display: flex; flex-wrap: wrap; min-height: 640px">
+<div style="flex: 1 1 440px; padding: clamp(32px, 5vw, 72px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #6E5242">Brows &amp; PMU · at home</p>
+<h1 class="x" style="margin: 0; font-size: clamp(56px, 8vw, 116px)">{{t.name}}</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.5; font-weight: 300; max-width: 460px">{{t.lede}}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px; border-top: 1px solid #16110E; padding-top: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #6E5242">Investment</span><span class="x" style="font-size: 64px">{{t.price}}</span></div>
+<a href="Book.html" class="btn" style="background: #16110E; color: #EDE6DD">Book a consultation <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+<div style="flex: 1 1 420px; position: relative; min-height: 520px; background: #B89A84">
+<img src="../../assets/photos/brows-before-after.jpg" alt="Brows before and after" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #B89A84;; display: block; object-fit: cover; ">
+<div style="position: absolute; left: 24px; bottom: 24px; background: rgba(237,230,221,.86); padding: 14px 18px; font-size: 14px; display: flex; gap: 10px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: #8C6A52"></span>{{t.tag}}</div>
+</div>
+</header>
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px clamp(20px, 4vw, 56px); display: flex; flex-direction: column; gap: 40px">
+<h2 class="x" style="margin: 0; font-size: clamp(40px, 5vw, 64px)">How it unfolds</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #16110E; padding-top: 18px"><span class="x" style="font-size: 44px; color: #8C6A52">I</span><strong style="font-size: 20px">Consult</strong><span style="font-size: 15px; line-height: 1.55; color: #4D3A2E">We talk through the shape and shade you want, at your place.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #16110E; padding-top: 18px"><span class="x" style="font-size: 44px; color: #8C6A52">II</span><strong style="font-size: 20px">Design</strong><span style="font-size: 15px; line-height: 1.55; color: #4D3A2E">{{t.step2}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #16110E; padding-top: 18px"><span class="x" style="font-size: 44px; color: #8C6A52">III</span><strong style="font-size: 20px">Treatment</strong><span style="font-size: 15px; line-height: 1.55; color: #4D3A2E">Session length: [DURATION]. You need a clear space and an outlet.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #16110E; padding-top: 18px"><span class="x" style="font-size: 44px; color: #8C6A52">IV</span><strong style="font-size: 20px">Aftercare</strong><span style="font-size: 15px; line-height: 1.55; color: #4D3A2E">[Aftercare and touch-up terms — add your policy.]</span></div>
+</div>
+</section>
+<section style="background: #E3D8CB; padding: 88px clamp(20px, 4vw, 56px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #6E5242">Pairs well with</p>
+<h2 class="x" style="margin: 0; font-size: clamp(36px, 4vw, 56px)">{{t.pairName}}</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4D3A2E; max-width: 440px">{{t.pairWhy}}</p>
+</div>
+<div style="flex: 1 1 360px; background: #16110E; color: #EDE6DD; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; font-size: 16px"><span>{{t.name}}</span><span>{{t.price}}</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 16px"><span>{{t.pairName}}</span><span>{{t.pairPrice}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #3A2C23; padding-top: 14px"><span>Same visit</span><span class="x" style="font-size: 40px">{{t.sum}}</span></div>
+<a href="Book.html" class="btn" style="background: #EDE6DD; color: #16110E">Reserve both <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 300px"><h2 class="x" style="margin: 0; font-size: clamp(36px, 4vw, 56px)">Reserve with confidence</h2></div>
+<div style="flex: 2 1 480px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; font-size: 16px; line-height: 1.55; color: #4D3A2E">
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #16110E">48-hour notice</strong>Book at least two days ahead so we can plan your artist and kit.</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #16110E">Reply in 24 hours</strong>Monday to Saturday, with the exact time confirmed by email.</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #16110E">Deposit (suggested)</strong>A [DEPOSIT] deposit holds PMU appointments and comes off the final price.</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><strong style="color: #16110E">Your privacy</strong>Contact details are used only to answer requests and schedule services.</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2400}}'>
+class Component extends DCLogic {
+  state = { k: 0 };
+  renderVals() {
+    const T = [
+      { label: 'Powder brows', p: '$650', name: 'Powder brows', price: '$650', tag: 'Soft, filled-in finish', lede: 'A soft, powdered brow that looks like your best makeup day — without the pencil every morning.', step2: 'We map your brow shape to your face and choose a shade before anything begins.', pairName: 'Lash lift', pairPrice: '$120', pairWhy: 'Defined brows and lifted lashes frame the eyes together. One visit, one setup.', sum: '$770' },
+      { label: 'Lip blush', p: '$700', name: 'Lip blush', price: '$700', tag: 'Subtle, lasting colour', lede: 'A gentle wash of colour that defines your lips and lasts — your natural tone, a little more awake.', step2: 'We choose a shade with you and outline the shape you want.', pairName: 'Powder brows', pairPrice: '$650', pairWhy: 'The full wake-up-ready face. Ask us about booking both in one appointment.', sum: '$1,350' },
+      { label: 'Lash lift', p: '$120', name: 'Lash lift', price: '$120', tag: 'Lifted, natural lashes', lede: 'Your own lashes, lifted and curled — no extensions, no daily curler.', step2: 'We choose the curl that suits your eye shape and lash length.', pairName: 'Classic facial', pairPrice: '$190', pairWhy: 'Lie back for both: skin and lashes refreshed in a single, slow appointment.', sum: '$310' }
+    ];
+    const t = T[this.state.k];
+    return { t, tabs: T.map((x, i) => ({ label: x.label, p: x.p, on: i === this.state.k, bg: i === this.state.k ? '#16110E' : 'transparent', fg: i === this.state.k ? '#EDE6DD' : '#16110E', pick: () => this.setState({ k: i }) })) };
+  }
+}
+</script>
+</body>
+</html>

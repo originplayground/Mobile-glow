@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Match — Quiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#1F1612}
+a{color:#CDB8F2}a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;text-decoration:none;font:inherit;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.ans{min-height:84px;padding:18px 22px;border-radius:20px;border:1.5px solid #4A3B33;background:#2A1F1A;color:#F6EFE9;font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:border-color .2s,background .2s,transform .2s}
+.ans:hover{border-color:#CDB8F2;transform:translateY(-2px)}
+.q{animation:qi .45s cubic-bezier(.2,.8,.2,1)}@keyframes qi{from{opacity:0;transform:translateY(14px)}}
+.ring{transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+</style>
+</helmet>
+<div style="font-family: 'Sora', sans-serif; color: #F6EFE9; background: #1F1612; min-height: 100vh">
+<nav style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 4vw, 48px)">
+<a href="Home.html" style="color: #F6EFE9; text-decoration: none; font-weight: 700; font-size: 20px; display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; border: 2px solid #CDB8F2; display: inline-block"></span>mobile glow</a>
+<a href="Home.html" style="font-size: 14px">Exit quiz</a>
+</nav>
+<main style="max-width: 1100px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 48px) 80px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: center; gap: 16px">
+<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="#3A2C24" stroke-width="5"></circle><circle class="ring" cx="28" cy="28" r="24" fill="none" stroke="#CDB8F2" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="{{dash}}" transform="rotate(-90 28 28)"></circle></svg>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #B5A79C">{{stepTxt}}</span><span style="font-size: 15px; font-weight: 600">Glow Match</span></div>
+</div>
+<sc-if value="{{asking}}" hint-placeholder-val="{{true}}">
+<div class="q" style="display: flex; flex-direction: column; gap: 28px">
+<h1 style="margin: 0; font-size: clamp(32px, 4.4vw, 56px); letter-spacing: -.03em; line-height: 1.08; max-width: 760px">{{q.title}}</h1>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px">
+<sc-for list="{{q.opts}}" as="o" hint-placeholder-count="4">
+<button class="ans" onClick="{{o.pick}}" style="border-color: {{o.bd}}; background: {{o.bg}}"><span style="font-weight: 600; font-size: 17px">{{o.label}}</span><span style="font-size: 13px; color: #B5A79C">{{o.sub}}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{canBack}}" hint-placeholder-val="{{false}}"><button class="btn" onClick="{{back}}" style="background: transparent; color: #CDB8F2; border: 1px solid #4A3B33; align-self: flex-start">← Back</button></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+<div class="q" style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px">
+<span style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: rgba(205,184,242,.14); color: #CDB8F2; font-size: 13px; font-weight: 600">Your Glow Match</span>
+<h1 style="margin: 0; font-size: clamp(36px, 5vw, 64px); letter-spacing: -.03em; line-height: 1.04">{{r.name}}</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #D9CFC7; max-width: 520px">{{r.why}}</p>
+<div style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{r.reasons}}" as="x" hint-placeholder-count="3"><span style="display: flex; gap: 10px; align-items: center; font-size: 15px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #CDB8F2; color: #1F1612; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">✓</span>{{x}}</span></sc-for></div>
+</div>
+<div style="flex: 1 1 340px; background: #F6EFE9; color: #1F1612; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{r.items}}" as="it" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding-bottom: 10px; border-bottom: 1px solid #E5DAD0"><span><span style="font-size: 11px; font-weight: 700; color: #6B4FB0; text-transform: uppercase; letter-spacing: .08em; display: block">{{it.role}}</span>{{it.n}}</span><span style="font-weight: 600">{{it.p}}</span></div></sc-for>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 14px">Per person</span><span style="font-size: 36px; font-weight: 700">{{r.per}}</span></div>
+<sc-if value="{{r.group}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; color: #5B4B40">{{r.group}}</span></sc-if>
+<a href="Book.html" class="btn" style="background: #1F1612; color: #F6EFE9">Book this match →</a>
+<a href="Plan.html" class="btn" style="border: 1px solid #1F1612; color: #1F1612">See the full plan</a>
+<button class="btn" onClick="{{restart}}" style="background: transparent; color: #4E3790; min-height: 44px">Retake the quiz</button>
+</div>
+</div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  state = { step: 0, a: [] };
+  renderVals() {
+    const Q = [
+      ['What is the occasion?', [['Everyday treat', 'Because it is Tuesday'], ['Event or night out', 'Party, shoot, date'], ['My wedding', 'Bride or bridal party'], ['Wind down', 'Stress, tension, rest']]],
+      ['Where should we focus?', [['Skin', 'Facials and peels'], ['Hair', 'Blowouts, cuts, updos'], ['Makeup', 'Glam for the moment'], ['Nails', 'Hands and feet'], ['Brows & lashes', 'Lifts and PMU'], ['Body', 'Massage']]],
+      ['How far do you want to go?', [['Quick refresh', 'Around $150 or less'], ['Treat myself', 'Around $150–$350'], ['Investment', 'Lasting results, $350+']]],
+      ['Who is getting glowed?', [['Just me', 'Solo appointment'], ['Two of us', 'Same visit, one trip'], ['A group', 'Three or more']]]
+    ];
+    const P = {
+      Skin: [[['Chemical peel', 140]], [['Classic facial', 190]], [['Microneedling', 350]]],
+      Hair: [[['Blowout', 90]], [['Haircut & blow', 110]], [['Updo / bridal styling', 140], ['Hot tool', 25]]],
+      Makeup: [[['Special occasion makeup', 130]], [['Special occasion makeup', 130], ['Blowout', 90]], [['Bridal glam', 150], ['Updo / bridal styling', 140]]],
+      Nails: [[['Manicure', 70]], [['Mani + Pedi', 120]], [['Mani + Pedi', 120], ['Shellac', 10], ['Foot massage', 15]]],
+      'Brows & lashes': [[['Lash lift', 120]], [['Lash lift', 120], ['Chemical peel', 140]], [['Powder brows', 650]]],
+      Body: [[['Relaxing massage', 125]], [['Deep tissue massage', 135], ['Scalp massage', 20]], [['Relaxing massage', 125], ['+30 minutes', 40], ['Scalp massage', 20]]]
+    };
+    const B = [['Hand massage', 10], ['False lashes', 25], ['False lashes', 25], ['Scalp massage', 20]];
+    const N = ['The Everyday Glow', 'The Main Event', 'The Bride', 'The Slow Down'];
+    const s = this.state, step = s.step, done = step >= 4;
+    const pick = (i) => () => this.setState({ a: [...s.a.slice(0, step), i], step: step + 1 });
+    let r = { name: '', items: [], reasons: [], per: '', why: '', group: '' };
+    if (done) {
+      const [occ, foc, tier, ppl] = s.a, fKey = Q[1][1][foc][0];
+      let core = occ === 2 ? (tier === 2 ? [['Styling trial', 115], ['Trial glam', 120], ['Styling + glam package', 250]] : [['Styling + glam package', 250]]) : P[fKey][tier];
+      const boost = B[occ];
+      const items = [...core.map(([n, p]) => ({ role: 'Core', n, p: '$' + p, v: p })), { role: 'Boost', n: boost[0], p: '+$' + boost[1], v: boost[1] }];
+      const per = items.reduce((t, x) => t + x.v, 0), count = [1, 2, 3][ppl];
+      r = {
+        name: N[occ], items, per: '$' + per,
+        why: occ === 2 ? 'Bridal styling and glam on the morning, at your home or venue.' : 'Built around ' + fKey.toLowerCase() + ', sized to ' + Q[2][1][tier][0].toLowerCase() + '.',
+        reasons: ['Matches your ' + Q[0][1][occ][0].toLowerCase() + ' occasion', 'Focus: ' + fKey, count > 1 ? 'Everyone in one visit — fewer trips' : 'At your place, with 48 h notice'],
+        group: count > 1 ? (count === 2 ? 'Two people: about $' + per * 2 + ' before any two-person rate.' : 'Groups from 3: from $' + per * 3 + ' before group rates — we quote exactly.') : ''
+      };
+    }
+    const q = done ? { title: '', opts: [] } : { title: Q[step][0], opts: Q[step][1].map(([label, sub], i) => ({ label, sub, bd: s.a[step] === i ? '#CDB8F2' : '#4A3B33', bg: s.a[step] === i ? '#3A2C40' : '#2A1F1A', pick: pick(i) })) };
+    return {
+      asking: !done, done, q, r, canBack: step > 0 && !done,
+      back: () => this.setState({ step: step - 1 }), restart: () => this.setState({ step: 0, a: [] }),
+      stepTxt: done ? 'Complete' : 'Question ' + (step + 1) + ' of 4', dash: 150.8 * (1 - Math.min(step, 4) / 4)
+    };
+  }
+}
+</script>
+</body>
+</html>

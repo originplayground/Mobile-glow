@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Squad — Offices &amp; teams</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,500;1,9..144,700;1,9..144,900&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#FBF3EC}
+a{color:#9A4A30}a:hover{color:#2B1A14}
+.d{font-family:'Fraunces',serif;font-style:italic;font-weight:700;letter-spacing:-.02em;line-height:.95}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;text-decoration:none;font:inherit;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:transform .2s cubic-bezier(.2,1.4,.4,1)}
+.btn:hover{transform:scale(1.03)}
+.pk{border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:12px;font:inherit;text-align:left;cursor:pointer;border:2px solid transparent;transition:transform .3s cubic-bezier(.2,1.2,.4,1),border-color .2s}
+.pk:hover{transform:translateY(-4px)}
+input[type=range]{width:100%;accent-color:#C76A4C;height:44px}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; color: #2B1A14; background: #FBF3EC; min-height: 100vh">
+<nav style="background: #2B1A14; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(20px, 4vw, 56px)">
+<a href="Home.html" class="d" style="font-size: 26px; color: #FBF3EC; text-decoration: none">mobile glow<span style="color: #F6B9A0">.</span></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
+<a href="Builder.html" style="color: #FBF3EC; text-decoration: none">Group builder</a><a href="Bridal.html" style="color: #FBF3EC; text-decoration: none">Bridal party</a><a href="Corporate.html" style="color: #F6B9A0; text-decoration: none">Offices</a>
+</div>
+</nav>
+<header style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 48px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 20px">
+<span style="align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: #2B1A14; color: #F6B9A0; font-size: 13px; font-weight: 700">For HR, office managers &amp; event leads</span>
+<h1 class="d" style="margin: 0; font-size: clamp(52px, 7.5vw, 104px)">The team perk<br>people <span style="color: #C76A4C">actually use.</span></h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #5A4033; max-width: 540px">Scalp massages on a Friday, manicures for appreciation week, hair and makeup before team headshots. We set up in your office anywhere in the GTA.</p>
+</div>
+<img src="../../assets/photos/bridal-party-styling.jpg" alt="Artists styling a group indoors" loading="lazy" style="flex: 1 1 340px; aspect-ratio: 4 / 3; border-radius: 28px; background: #E8D7C9;; display: block; object-fit: cover; ">
+</header>
+<section style="max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 56px) 64px; display: flex; flex-direction: column; gap: 24px">
+<h2 class="d" style="margin: 0; font-size: clamp(36px, 5vw, 60px)">Pick a format</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<sc-for list="{{packs}}" as="p" hint-placeholder-count="3">
+<button class="pk" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="background: {{p.bg}}; color: {{p.fg}}; border-color: {{p.bd}}">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .75">{{p.k}}</span>
+<span class="d" style="font-size: 38px">{{p.n}}</span>
+<span style="font-size: 15px; line-height: 1.5; opacity: .85">{{p.d}}</span>
+<strong style="font-size: 20px">{{p.p}} per person</strong>
+</button>
+</sc-for>
+</div>
+<div style="background: #2B1A14; color: #FBF3EC; border-radius: 28px; padding: clamp(24px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 500">Team size: <strong style="font-size: 22px">{{team}} people</strong><input type="range" min="5" max="80" step="5" value="{{team}}" onChange="{{setTeam}}"></label>
+<span style="font-size: 14px; color: #C9A898">{{pkName}} · {{perTxt}} per person at menu price</span>
+</div>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; color: #C9A898">Budget estimate</span>
+<span class="d" style="font-size: 64px; color: #F6B9A0">{{budget}}</span>
+<span style="font-size: 13px; color: #C9A898">Before any group rate. [Invoicing and tax details on your quote.]</span>
+</div>
+<a href="Quote.html" class="btn" style="background: #F6B9A0; color: #2B1A14">Request a proposal →</a>
+</div>
+</section>
+<section style="background: #F6B9A0; padding: 72px clamp(20px, 4vw, 56px)">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 18px">What do you need from us?</strong><span style="font-size: 15px; line-height: 1.55">A room or corner with space and power outlets. We bring the rest.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 18px">How far ahead?</strong><span style="font-size: 15px; line-height: 1.55">At least 48 hours — more for big teams so we can schedule enough artists.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 18px">Where?</strong><span style="font-size: 15px; line-height: 1.55">Offices, hotels and venues across Toronto and the GTA.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 18px">Recurring?</strong><span style="font-size: 15px; line-height: 1.55">Monthly or quarterly wellness days on a standing schedule — ask in your request.</span></div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1600}}'>
+class Component extends DCLogic {
+  state = { p: 0, team: 20 };
+  renderVals() {
+    const P = [['Fast &amp; easy', 'Reset Hour', 'A scalp massage for everyone. Quick, no mess, back to the desk refreshed.', 20], ['Appreciation', 'Polish Day', 'Manicures for the team — the classic thank-you.', 70], ['Headshots &amp; launches', 'Camera Ready', 'Blowout and special-occasion makeup before photos or an event.', 220]];
+    const s = this.state, p = P[s.p];
+    return {
+      packs: P.map((x, i) => ({ k: x[0].replace('&amp;', '&'), n: x[1], d: x[2], p: '$' + x[3], on: i === s.p, bg: i === s.p ? '#2B1A14' : '#fff', fg: i === s.p ? '#FBF3EC' : '#2B1A14', bd: i === s.p ? '#2B1A14' : '#EBDDD1', pick: () => this.setState({ p: i }) })),
+      team: s.team, setTeam: e => this.setState({ team: Number(e.target.value) }),
+      pkName: p[1], perTxt: '$' + p[3], budget: '$' + (p[3] * s.team).toLocaleString('en-CA')
+    };
+  }
+}
+</script>
+</body>
+</html>

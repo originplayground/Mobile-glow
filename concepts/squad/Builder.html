@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Squad — Group builder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,500;1,9..144,700;1,9..144,900&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#FBF3EC}
+a{color:#9A4A30}a:hover{color:#2B1A14}
+.d{font-family:'Fraunces',serif;font-style:italic;font-weight:700;letter-spacing:-.02em;line-height:.95}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;text-decoration:none;font:inherit;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:transform .2s cubic-bezier(.2,1.4,.4,1)}
+.btn:hover{transform:scale(1.03)}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.chip:active{transform:scale(.94)}
+.gc{background:#fff;border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:14px;animation:gi .4s cubic-bezier(.2,1.2,.4,1)}@keyframes gi{from{opacity:0;transform:scale(.96)}}
+.nm{flex:1;min-width:0;min-height:44px;border:0;border-bottom:2px solid #EBDDD1;font-family:'Fraunces',serif;font-style:italic;font-weight:700;font-size:24px;background:transparent;color:#2B1A14}
+.nm:focus{outline:none;border-color:#C76A4C}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; color: #2B1A14; background: #FBF3EC; min-height: 100vh">
+<nav style="background: #2B1A14; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(20px, 4vw, 56px)">
+<a href="Home.html" class="d" style="font-size: 26px; color: #FBF3EC; text-decoration: none">mobile glow<span style="color: #F6B9A0">.</span></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
+<a href="Builder.html" style="color: #F6B9A0; text-decoration: none">Group builder</a><a href="Bridal.html" style="color: #FBF3EC; text-decoration: none">Bridal party</a><a href="Corporate.html" style="color: #FBF3EC; text-decoration: none">Offices</a>
+</div>
+</nav>
+<div style="max-width: 1240px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 56px) 88px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px"><h1 class="d" style="margin: 0; font-size: clamp(48px, 7vw, 96px)">Build your squad.</h1><p style="margin: 0; font-size: 18px; color: #5A4033; max-width: 600px; line-height: 1.5">Add everyone, tap what they want. Your quote updates as you go — one booking, one trip.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<main style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px">
+<sc-for list="{{guests}}" as="g" hint-placeholder-count="3">
+<div class="gc">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 44px; height: 44px; border-radius: 50%; background: {{g.col}}; color: #2B1A14; display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none">{{g.init}}</span>
+<input class="nm" value="{{g.name}}" onChange="{{g.rename}}" aria-label="Guest name">
+<button onClick="{{g.rm}}" aria-label="Remove guest" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #F4E8DE; cursor: pointer; font-size: 18px; color: #7A5A4A">×</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{g.svcs}}" as="s" hint-placeholder-count="8"><button class="chip" onClick="{{s.toggle}}" aria-pressed="{{s.on}}" style="background: {{s.bg}}; color: {{s.fg}}; border: 1.5px solid {{s.bd}}">{{s.n}}</button></sc-for></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px; border-top: 1px dashed #EBDDD1; padding-top: 10px"><span style="color: #7A5A4A">{{g.cnt}}</span><strong>{{g.sub}}</strong></div>
+</div>
+</sc-for>
+<button onClick="{{add}}" style="min-height: 200px; border-radius: 26px; border: 2px dashed #D9B8A6; background: transparent; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #9A4A30"><span class="d" style="font-size: 56px">+</span><strong>Add a person</strong></button>
+</main>
+<aside style="flex: 1 1 320px; position: sticky; top: 24px; background: #2B1A14; color: #FBF3EC; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #F6B9A0">Your squad</span>
+<span class="d" style="font-size: 56px">{{people}}</span>
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span>Services ({{svcCount}})</span><span>{{subTxt}}</span></div>
+<sc-if value="{{hasDisc}}" hint-placeholder-val="{{true}}"><div style="display: flex; justify-content: space-between; font-size: 15px; color: #F6B9A0"><span>Group rate · suggested {{rateTxt}}</span><span>{{discTxt}}</span></div></sc-if>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #4A2E24; padding-top: 14px"><span>Estimated</span><span class="d" style="font-size: 48px; color: #F6B9A0">{{totalTxt}}</span></div>
+<span style="font-size: 14px; color: #C9A898">{{perTxt}}</span>
+<sc-if value="{{nudge}}" hint-placeholder-val="{{false}}"><span style="background: #4A2E24; border-radius: 16px; padding: 12px 14px; font-size: 14px; line-height: 1.45">{{nudge}}</span></sc-if>
+<a href="Quote.html" class="btn" style="background: #F6B9A0; color: #2B1A14">Send for a quote →</a>
+<span style="font-size: 12px; color: #A88A7A">Final quote by email within 24 hours (Mon–Sat). 48 hours' notice needed.</span>
+</aside>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"groupRate":{"editor":"range","min":0,"max":25,"step":1,"unit":"%","default":10},"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  state = { G: [{ id: 1, name: 'Maya', s: ['Mani + Pedi', 'Blowout'] }, { id: 2, name: 'Jo', s: ['Makeup'] }, { id: 3, name: 'Priya', s: ['Manicure', 'Blowout'] }], next: 4 };
+  renderVals() {
+    const S = [['Manicure', 70], ['Pedicure', 80], ['Mani + Pedi', 120], ['Blowout', 90], ['Makeup', 130], ['Massage', 125], ['Lash lift', 120], ['Facial', 190]];
+    const P = Object.fromEntries(S);
+    const COL = ['#F6B9A0', '#E8D7C9', '#F2D48F', '#C9DCC0', '#D9C6EE', '#F4C6CF'];
+    const rate = (this.props.groupRate ?? 10) / 100;
+    const G = this.state.G;
+    const upd = (id, fn) => this.setState({ G: G.map(g => g.id === id ? fn(g) : g) });
+    const guests = G.map((g, i) => ({
+      name: g.name, init: (g.name.trim()[0] || '?').toUpperCase(), col: COL[i % COL.length],
+      rename: e => upd(g.id, x => ({ ...x, name: e.target.value })),
+      rm: () => this.setState({ G: G.filter(x => x.id !== g.id) }),
+      svcs: S.map(([n]) => { const on = g.s.includes(n); return { n, on, bg: on ? '#2B1A14' : '#fff', fg: on ? '#FBF3EC' : '#2B1A14', bd: on ? '#2B1A14' : '#EBDDD1', toggle: () => upd(g.id, x => ({ ...x, s: on ? x.s.filter(y => y !== n) : [...x.s, n] })) }; }),
+      cnt: g.s.length ? g.s.join(', ') : 'Pick a service', sub: '$' + g.s.reduce((t, n) => t + P[n], 0)
+    }));
+    const sub = G.reduce((t, g) => t + g.s.reduce((a, n) => a + P[n], 0), 0);
+    const svcCount = G.reduce((t, g) => t + g.s.length, 0);
+    const disc = G.length >= 2 ? Math.round(sub * rate) : 0, total = sub - disc;
+    const mp = G.filter(g => g.s.includes('Manicure') && g.s.includes('Pedicure')).length;
+    const nudge = mp ? mp + ' guest' + (mp > 1 ? 's have' : ' has') + ' a manicure and pedicure — switch to Mani + Pedi and save $30 each.' : G.length === 1 ? 'Add one more person to unlock group pricing.' : '';
+    return {
+      guests, add: () => this.setState({ G: [...G, { id: this.state.next, name: 'Guest ' + (G.length + 1), s: [] }], next: this.state.next + 1 }),
+      people: G.length + (G.length === 1 ? ' person' : ' people'), svcCount, subTxt: '$' + sub.toLocaleString('en-CA'),
+      hasDisc: disc > 0, rateTxt: Math.round(rate * 100) + '%', discTxt: '–$' + disc.toLocaleString('en-CA'), totalTxt: '$' + total.toLocaleString('en-CA'),
+      perTxt: G.length ? 'About $' + Math.round(total / G.length) + ' per person' : 'Add someone to begin', nudge
+    };
+  }
+}
+</script>
+</body>
+</html>

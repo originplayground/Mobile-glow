@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Match — Book</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F6EFE9}
+a{color:#4E3790}a:hover{color:#1F1612}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;text-decoration:none;font:inherit;font-weight:600;font-size:15px;border:0;cursor:pointer}
+.qr{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid #6B4FB0;background:#fff;color:#4E3790;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.qr:hover{background:#6B4FB0;color:#fff}
+.bub{max-width:78%;padding:14px 18px;font-size:16px;line-height:1.5;animation:bi .4s cubic-bezier(.2,.8,.2,1)}@keyframes bi{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.f{flex:1 1 200px;min-height:50px;padding:0 18px;border-radius:999px;border:1px solid #D8CBE9;font:inherit;font-size:15px;background:#fff}
+.dots i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#B5A79C;animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes dt{50%{transform:translateY(-4px)}}
+</style>
+</helmet>
+<div style="font-family: 'Sora', sans-serif; color: #1F1612; background: #F6EFE9; min-height: 100vh">
+<nav style="background: #1F1612"><div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 4vw, 48px)">
+<a href="Home.html" style="color: #F6EFE9; text-decoration: none; font-weight: 700; font-size: 20px; display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; border: 2px solid #CDB8F2; display: inline-block"></span>mobile glow</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 14px"><a href="Quiz.html" style="color: #F6EFE9; text-decoration: none">Glow Match</a><a href="Library.html" style="color: #F6EFE9; text-decoration: none">All services</a></div>
+</div></nav>
+<main style="max-width: 760px; margin: 0 auto; padding: 40px clamp(16px, 4vw, 32px) 88px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #E5DAD0"><span style="width: 44px; height: 44px; border-radius: 50%; background: #1F1612; color: #CDB8F2; display: flex; align-items: center; justify-content: center; font-weight: 700">mg</span><span style="display: flex; flex-direction: column"><strong>Booking with Mobile Glow</strong><span style="font-size: 13px; color: #6B5A4E">We reply for real within 24 hours, Mon–Sat</span></span></div>
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="3">
+<div style="display: flex; justify-content: {{m.side}}"><div class="bub" style="background: {{m.bg}}; color: {{m.fg}}; border-radius: {{m.rad}}">{{m.t}}</div></div>
+</sc-for>
+<sc-if value="{{showQr}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px"><sc-for list="{{qr}}" as="o" hint-placeholder-count="4"><button class="qr" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></sc-if>
+<sc-if value="{{askDate}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; gap: 8px"><input class="f" type="date" min="{{minDate}}" value="{{date}}" onChange="{{setDate}}" aria-label="Date"><button class="btn" onClick="{{okDate}}" style="background: #1F1612; color: #F6EFE9">Send</button></div></sc-if>
+<sc-if value="{{askYou}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; gap: 8px"><input class="f" placeholder="Name" value="{{name}}" onChange="{{setName}}" aria-label="Name"><input class="f" type="email" placeholder="Email" value="{{email}}" onChange="{{setEmail}}" aria-label="Email"><input class="f" placeholder="Neighbourhood" value="{{area}}" onChange="{{setArea}}" aria-label="Neighbourhood"><button class="btn" onClick="{{okYou}}" style="background: #1F1612; color: #F6EFE9">Send request</button></div></sc-if>
+<sc-if value="{{err}}" hint-placeholder-val="{{false}}"><span role="alert" style="color: #9A2E1C; font-size: 14px; font-weight: 600">{{err}}</span></sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+<div style="background: #1F1612; color: #F6EFE9; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px; margin-top: 8px">
+<span style="font-size: 13px; color: #CDB8F2; font-weight: 600">Request sent ✓</span>
+<strong style="font-size: 22px">{{svc}} · {{date}} · {{time}}</strong>
+<span style="font-size: 14px; color: #D9CFC7">{{area}} · confirmation to {{email}}. Have a clear space and a power outlet ready.</span>
+<a href="Home.html" class="btn" style="background: #CDB8F2; color: #1F1612; align-self: flex-start">Done</a>
+</div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+  state = { step: 0, svc: '', date: '', time: '', name: '', email: '', area: '', err: '' };
+  renderVals() {
+    const s = this.state, pad = n => String(n).padStart(2, '0');
+    const d = new Date(Date.now() + 48 * 3600e3), minDate = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    const bot = t => ({ t, side: 'flex-start', bg: '#fff', fg: '#1F1612', rad: '20px 20px 20px 6px' });
+    const me = t => ({ t, side: 'flex-end', bg: '#6B4FB0', fg: '#fff', rad: '20px 20px 6px 20px' });
+    const M = [bot('Hi! What would you like to book? Pick one — you can add more in the notes later.')];
+    if (s.step > 0) M.push(me(s.svc), bot('Lovely. Which day works? We need at least 48 hours’ notice.'));
+    if (s.step > 1) M.push(me(s.date), bot('Morning, afternoon or evening? (Toronto time)'));
+    if (s.step > 2) M.push(me(s.time), bot('Last thing — who are you and roughly where are you? Anywhere in Toronto or the GTA.'));
+    if (s.step > 3) M.push(me(s.name + ' · ' + s.area), bot('Got it. We’ll email ' + s.email + ' to confirm your exact time. Talk soon!'));
+    const SV = ['My Glow Match plan', 'Nails', 'Hair', 'Makeup', 'Massage', 'Brows & PMU', 'Facials', 'Bridal', 'Gift certificate'];
+    const TM = ['Morning', 'Afternoon', 'Evening', 'Flexible'];
+    const qr = s.step === 0 ? SV.map(x => ({ label: x, pick: () => this.setState({ svc: x, step: 1 }) })) : s.step === 2 ? TM.map(x => ({ label: x, pick: () => this.setState({ time: x, step: 3 }) })) : [];
+    const set = k => e => this.setState({ [k]: e.target.value, err: '' });
+    return {
+      msgs: M, qr, showQr: qr.length > 0, askDate: s.step === 1, askYou: s.step === 3, done: s.step === 4,
+      minDate, date: s.date, setDate: set('date'), name: s.name, setName: set('name'), email: s.email, setEmail: set('email'), area: s.area, setArea: set('area'),
+      okDate: () => (!s.date || s.date < minDate) ? this.setState({ err: 'Please pick a date at least 48 hours away.' }) : this.setState({ step: 2, err: '' }),
+      okYou: () => (!s.name.trim() || !s.area.trim()) ? this.setState({ err: 'Add your name and neighbourhood.' }) : !/^\S+@\S+\.\S+$/.test(s.email) ? this.setState({ err: 'That email doesn’t look right.' }) : this.setState({ step: 4, err: '' }),
+      err: s.err, svc: s.svc, time: s.time
+    };
+  }
+}
+</script>
+</body>
+</html>

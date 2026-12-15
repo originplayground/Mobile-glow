@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Squad — Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,500;1,9..144,700;1,9..144,900&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#2B1A14}
+a{color:#F6B9A0}a:hover{color:#FBF3EC}
+.d{font-family:'Fraunces',serif;font-style:italic;font-weight:700;letter-spacing:-.02em;line-height:.92}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;text-decoration:none;font:inherit;font-weight:700;font-size:16px;border:0;cursor:pointer;transition:transform .2s cubic-bezier(.2,1.4,.4,1)}
+.btn:hover{transform:scale(1.04) rotate(-1deg)}
+.occ{border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:12px;text-decoration:none;min-height:220px;transition:transform .35s cubic-bezier(.2,1.2,.4,1)}
+.occ:hover{transform:rotate(-1.5deg) translateY(-6px)}
+.stk{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;animation:sp 14s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.tick{display:flex;gap:40px;white-space:nowrap;animation:tk 26s linear infinite}@keyframes tk{to{transform:translateX(-50%)}}
+input[type=range]{width:100%;accent-color:#F6B9A0;height:44px}
+@media (prefers-reduced-motion:reduce){.stk,.tick{animation:none}}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', sans-serif; color: #FBF3EC; background: #2B1A14">
+<nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px clamp(20px, 4vw, 56px)">
+<a href="Home.html" class="d" style="font-size: 28px; color: #FBF3EC; text-decoration: none">mobile glow<span style="color: #F6B9A0">.</span></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
+<a href="Builder.html" style="color: #FBF3EC; text-decoration: none">Group builder</a>
+<a href="Bridal.html" style="color: #FBF3EC; text-decoration: none">Bridal party</a>
+<a href="Corporate.html" style="color: #FBF3EC; text-decoration: none">Offices</a>
+<a href="Quote.html" class="btn" style="background: #F6B9A0; color: #2B1A14; min-height: 46px; padding: 0 22px">Get a quote</a>
+</div>
+</nav>
+<header style="max-width: 1240px; margin: 0 auto; padding: 40px clamp(20px, 4vw, 56px) 88px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 28px; position: relative">
+<h1 class="d" style="margin: 0; font-size: clamp(64px, 10vw, 148px)">Bring the<br><span style="color: #F6B9A0">whole squad.</span></h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.5; color: #E5D3C6; max-width: 520px">Bridal parties, birthdays, girls' nights and office days. Our artists bring nails, hair, makeup, massage and facials to your place — everyone ready at once.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="Builder.html" class="btn" style="background: #F6B9A0; color: #2B1A14">Build your group →</a><a href="Quote.html" class="btn" style="border: 1.5px solid #6B4A3C; color: #FBF3EC">Request a quote</a></div>
+</div>
+<div style="flex: 1 1 380px; background: #FBF3EC; color: #2B1A14; border-radius: 32px; padding: 32px; display: flex; flex-direction: column; gap: 18px; position: relative; transform: rotate(1.5deg)">
+<div class="stk" style="width: 96px; height: 96px; right: -24px; top: -30px; background: #F6B9A0; color: #2B1A14; font-size: 13px; line-height: 1.15">one trip ·<br>whole crew ·</div>
+<span style="font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9A5A43">Quick squad math</span>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 500">How many people?<input type="range" min="2" max="12" value="{{n}}" onChange="{{setN}}" aria-valuetext="{{nTxt}}"></label>
+<span class="d" style="font-size: 72px">{{n}} <span style="font-size: 32px">people</span></span>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px">
+<span style="display: flex; justify-content: space-between; border-bottom: 1px dashed #D9C2B4; padding-bottom: 8px"><span>Manicures for everyone</span><strong>{{mani}}</strong></span>
+<span style="display: flex; justify-content: space-between; border-bottom: 1px dashed #D9C2B4; padding-bottom: 8px"><span>Blowouts for everyone</span><strong>{{blow}}</strong></span>
+<span style="display: flex; justify-content: space-between"><span>Makeup for everyone</span><strong>{{mu}}</strong></span>
+</div>
+<span style="font-size: 13px; color: #7A5A4A">Menu prices per person. Groups from 2 often get a lower rate — we quote exactly.</span>
+</div>
+</header>
+<div style="overflow: hidden; background: #F6B9A0; color: #2B1A14; padding: 18px 0" aria-hidden="true"><div class="tick d" style="font-size: 30px"><span>bridal parties ✦ birthdays ✦ girls' night ✦ baby showers ✦ office wellness ✦ photoshoots ✦ hotel getting-ready ✦</span><span>bridal parties ✦ birthdays ✦ girls' night ✦ baby showers ✦ office wellness ✦ photoshoots ✦ hotel getting-ready ✦</span></div></div>
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px clamp(20px, 4vw, 56px); display: flex; flex-direction: column; gap: 32px">
+<h2 class="d" style="margin: 0; font-size: clamp(44px, 6vw, 80px)">What's the occasion?</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<a href="Bridal.html" class="occ" style="background: #F6B9A0; color: #2B1A14"><span class="d" style="font-size: 40px">Bridal party</span><span style="font-size: 15px; line-height: 1.5">Bride's package $250 plus hair and makeup for the whole party.</span><span style="margin-top: auto; font-weight: 700">Plan the morning →</span></a>
+<a href="Builder.html" class="occ" style="background: #FBF3EC; color: #2B1A14"><span class="d" style="font-size: 40px">Birthday glow-up</span><span style="font-size: 15px; line-height: 1.5">Nails and blowouts before dinner. The best pre-game.</span><span style="margin-top: auto; font-weight: 700">Build the group →</span></a>
+<a href="Builder.html" class="occ" style="background: #4A2E24; color: #FBF3EC"><span class="d" style="font-size: 40px">Girls' night in</span><span style="font-size: 15px; line-height: 1.5; color: #E5D3C6">Mani + Pedis, massages and a movie. You host; we pamper.</span><span style="margin-top: auto; font-weight: 700; color: #F6B9A0">Build the group →</span></a>
+<a href="Corporate.html" class="occ" style="background: #E8D7C9; color: #2B1A14"><span class="d" style="font-size: 40px">Office wellness</span><span style="font-size: 15px; line-height: 1.5">Chair-side treatments for your team. Thank-you days, launches, holidays.</span><span style="margin-top: auto; font-weight: 700">For offices →</span></a>
+</div>
+</section>
+<section style="background: #FBF3EC; color: #2B1A14; padding: 88px clamp(20px, 4vw, 56px)">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="d" style="font-size: 64px; color: #C76A4C">1</span><strong style="font-size: 20px">Tell us the squad</strong><span style="font-size: 16px; line-height: 1.55; color: #5A4033">Who's coming and what each person wants. Use the builder or just describe it.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="d" style="font-size: 64px; color: #C76A4C">2</span><strong style="font-size: 20px">Get one quote</strong><span style="font-size: 16px; line-height: 1.55; color: #5A4033">Within 24 hours, Mon–Sat — with any group rate applied.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="d" style="font-size: 64px; color: #C76A4C">3</span><strong style="font-size: 20px">We roll in together</strong><span style="font-size: 16px; line-height: 1.55; color: #5A4033">Enough artists so everyone's ready on time. You provide space and outlets.</span></div>
+</div>
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 88px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 16px">
+<img src="../../assets/photos/group-toronto-skyline.jpg" alt="Three clients ready for a night out" loading="lazy" style="flex: 2 1 420px; min-height: 360px; border-radius: 28px; background: #4A2E24;; display: block; object-fit: cover; object-position: 50% 30%;">
+<div style="flex: 1 1 300px; background: #F6B9A0; color: #2B1A14; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
+<p class="d" style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 500">“[Real review from a group booking — the vibe, the timing, the result.]”</p>
+<span style="font-weight: 700">[Name] · [Occasion]</span>
+</div>
+</section>
+<footer style="border-top: 1px solid #4A2E24; padding: 48px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px; color: #E5D3C6">
+<span class="d" style="font-size: 26px; color: #FBF3EC">mobile glow<span style="color: #F6B9A0">.</span></span>
+<a href="mailto:info@mobileglow.ca">info@mobileglow.ca</a><a href="https://www.instagram.com/mobileglow.to/">@mobileglow.to</a><span>Toronto &amp; GTA · 48 h notice</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2500}}'>
+class Component extends DCLogic {
+  state = { n: 5 };
+  renderVals() {
+    const n = this.state.n, f = v => '$' + (v * n).toLocaleString('en-CA');
+    return { n, nTxt: n + ' people', setN: e => this.setState({ n: Number(e.target.value) }), mani: f(70), blow: f(90), mu: f(130) };
+  }
+}
+</script>
+</body>
+</html>

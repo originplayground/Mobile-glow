@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atelier — Reserve</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&amp;display=swap">
+<style>
+body{margin:0;background:#EDE6DD}
+a{color:#16110E}a:hover{color:#8C6A52}
+.x{font-stretch:125%;font-weight:800;letter-spacing:-.035em;line-height:.92}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:56px;padding:0 26px;text-decoration:none;font:inherit;font-weight:600;font-size:16px;cursor:pointer;border:0}
+.f{width:100%;box-sizing:border-box;min-height:56px;padding:14px 16px;border:1px solid #16110E;background:#F6F1EB;font:inherit;font-size:16px;color:#16110E}
+.f:focus{outline:2px solid #8C6A52;outline-offset:2px}
+.opt{min-height:56px;padding:0 18px;border:1px solid #16110E;font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-align:left}
+.lb{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600}
+.in{animation:in .4s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;transform:translateX(12px)}}
+</style>
+</helmet>
+<div style="font-family: 'Archivo', sans-serif; color: #16110E; background: #EDE6DD; min-height: 100vh">
+<nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px clamp(20px, 4vw, 56px); border-bottom: 1px solid #CDBDAD">
+<a href="Home.html" class="x" style="font-size: 22px; text-decoration: none; letter-spacing: .02em">MOBILE GLOW</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<a href="Services.html" style="text-decoration: none">Menu</a>
+<a href="Treatment.html" style="text-decoration: none">Brows &amp; PMU</a>
+<a href="Bridal.html" style="text-decoration: none">Bridal</a>
+</div>
+</nav>
+<div style="display: flex; flex-wrap: wrap; min-height: 1200px">
+<aside style="flex: 1 1 340px; background: #16110E; color: #EDE6DD; padding: clamp(28px, 5vw, 64px); display: flex; flex-direction: column; gap: 32px">
+<h1 class="x" style="margin: 0; font-size: clamp(56px, 7vw, 104px)">Reserve.</h1>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<li style="display: flex; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid #3A2C23; opacity: {{s.op}}"><span class="x" style="font-size: 28px; width: 40px">{{s.n}}</span><span style="font-size: 18px; font-weight: 600">{{s.label}}</span><span style="margin-left: auto; color: #C9AE98">{{s.mark}}</span></li>
+</sc-for>
+</ol>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #CDBDAD; line-height: 1.5">
+<span>Prefer to message? <a href="mailto:info@mobileglow.ca" style="color: #EDE6DD">info@mobileglow.ca</a> or <a href="https://www.instagram.com/mobileglow.to/" style="color: #EDE6DD">@mobileglow.to</a></span>
+<span>Reply within 24 hours, Monday–Saturday.</span>
+</div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; padding: clamp(28px, 5vw, 72px); box-sizing: border-box">
+<sc-if value="{{s0}}" hint-placeholder-val="{{true}}">
+<div class="in" style="display: flex; flex-direction: column; gap: 28px; max-width: 680px">
+<h2 class="x" style="margin: 0; font-size: 44px">Your style</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px">
+<sc-for list="{{svc}}" as="o" hint-placeholder-count="8">
+<button class="opt" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button>
+</sc-for>
+</div>
+<label class="lb">People<select class="f" value="{{people}}" onChange="{{setPeople}}"><option value="1">Just me</option><option value="2">2 people</option><option value="3">3–4 people</option><option value="5">5+ (group)</option></select></label>
+<sc-if value="{{e0}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 0; color: #9A2E1C; font-weight: 600">{{e0}}</p></sc-if>
+<button class="btn" onClick="{{next}}" style="background: #16110E; color: #EDE6DD; align-self: flex-start">Continue <span aria-hidden="true">→</span></button>
+</div>
+</sc-if>
+<sc-if value="{{s1}}" hint-placeholder-val="{{false}}">
+<div class="in" style="display: flex; flex-direction: column; gap: 28px; max-width: 680px">
+<h2 class="x" style="margin: 0; font-size: 44px">When</h2>
+<label class="lb">Date (at least 48 hours from now)<input class="f" type="date" min="{{minDate}}" value="{{date}}" onChange="{{setDate}}"></label>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600">Preferred time (Toronto time)</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px">
+<sc-for list="{{times}}" as="o" hint-placeholder-count="4">
+<button class="opt" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button>
+</sc-for>
+</div></div>
+<sc-if value="{{e1}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 0; color: #9A2E1C; font-weight: 600">{{e1}}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><button class="btn" onClick="{{back}}" style="background: none; border: 1px solid #16110E">Back</button><button class="btn" onClick="{{next}}" style="background: #16110E; color: #EDE6DD">Continue <span aria-hidden="true">→</span></button></div>
+</div>
+</sc-if>
+<sc-if value="{{s2}}" hint-placeholder-val="{{false}}">
+<div class="in" style="display: flex; flex-direction: column; gap: 22px; max-width: 680px">
+<h2 class="x" style="margin: 0; font-size: 44px">You</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<label class="lb">Name<input class="f" value="{{name}}" onChange="{{setName}}" autocomplete="name"></label>
+<label class="lb">Email<input class="f" type="email" value="{{email}}" onChange="{{setEmail}}" autocomplete="email"></label>
+</div>
+<label class="lb">Area or neighbourhood<input class="f" value="{{area}}" onChange="{{setArea}}" placeholder="e.g. Liberty Village, Mississauga"></label>
+<label class="lb">Notes — occasion, venue, inspiration<textarea class="f" rows="4" value="{{notes}}" onChange="{{setNotes}}" style="resize: vertical"></textarea></label>
+<p style="margin: 0; font-size: 14px; color: #6E5242; line-height: 1.5">Please have a clear space and a power outlet ready for hair and nail services. Your details are used only to answer your request and schedule services.</p>
+<sc-if value="{{e2}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 0; color: #9A2E1C; font-weight: 600">{{e2}}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><button class="btn" onClick="{{back}}" style="background: none; border: 1px solid #16110E">Back</button><button class="btn" onClick="{{next}}" style="background: #16110E; color: #EDE6DD">Send request <span aria-hidden="true">↗</span></button></div>
+</div>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+<div class="in" style="display: flex; flex-direction: column; gap: 24px; max-width: 640px">
+<span class="x" style="font-size: 120px; color: #8C6A52" aria-hidden="true">✓</span>
+<h2 class="x" style="margin: 0; font-size: 56px">Request received.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.55">Thank you, {{firstName}}. We'll reply to {{email}} within 24 hours (Mon–Sat) to confirm your artist and exact time.</p>
+<div style="border-top: 1px solid #16110E; padding-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 16px"><span><strong>Services:</strong> {{svcTxt}}</span><span><strong>When:</strong> {{date}} · {{timeTxt}}</span><span><strong>Where:</strong> {{area}}</span></div>
+<a href="Home.html" class="btn" style="border: 1px solid #16110E; align-self: flex-start">Back to home</a>
+</div>
+</sc-if>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+  state = { step: 0, sel: [], people: '1', date: '', time: '', name: '', email: '', area: '', notes: '', err: '' };
+  renderVals() {
+    const s = this.state;
+    const S = ['Nails', 'Hair', 'Makeup', 'Massage', 'Brows & PMU', 'Facials', 'Bridal', 'Gift certificate'];
+    const T = ['Morning', 'Afternoon', 'Evening', 'Flexible'];
+    const d = new Date(Date.now() + 48 * 3600e3), pad = n => String(n).padStart(2, '0');
+    const minDate = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    const set = k => e => this.setState({ [k]: e.target.value, err: '' });
+    const opt = (on) => ({ bg: on ? '#16110E' : 'transparent', fg: on ? '#EDE6DD' : '#16110E' });
+    const check = () => {
+      if (s.step === 0 && !s.sel.length) return 'Choose at least one service.';
+      if (s.step === 1 && (!s.date || s.date < minDate)) return 'Pick a date at least 48 hours away.';
+      if (s.step === 1 && !s.time) return 'Choose a preferred time.';
+      if (s.step === 2 && !s.name.trim()) return 'Add your name.';
+      if (s.step === 2 && !/^\S+@\S+\.\S+$/.test(s.email)) return 'Enter a valid email so we can confirm.';
+      if (s.step === 2 && !s.area.trim()) return 'Tell us roughly where you are.';
+      return '';
+    };
+    const err = s.err;
+    return {
+      s0: s.step === 0, s1: s.step === 1, s2: s.step === 2, done: s.step === 3,
+      e0: s.step === 0 ? err : '', e1: s.step === 1 ? err : '', e2: s.step === 2 ? err : '',
+      steps: ['Style', 'When', 'You'].map((l, i) => ({ n: '0' + (i + 1), label: l, op: i <= s.step ? 1 : .45, mark: i < s.step ? '✓' : '' })),
+      svc: S.map(x => ({ label: x, on: s.sel.includes(x), ...opt(s.sel.includes(x)), pick: () => this.setState({ sel: s.sel.includes(x) ? s.sel.filter(y => y !== x) : [...s.sel, x], err: '' }) })),
+      times: T.map(x => ({ label: x, on: s.time === x, ...opt(s.time === x), pick: () => this.setState({ time: x, err: '' }) })),
+      people: s.people, setPeople: set('people'), date: s.date, setDate: set('date'), minDate,
+      name: s.name, setName: set('name'), email: s.email, setEmail: set('email'), area: s.area, setArea: set('area'), notes: s.notes, setNotes: set('notes'),
+      next: () => { const e = check(); this.setState(e ? { err: e } : { step: s.step + 1, err: '' }); },
+      back: () => this.setState({ step: Math.max(0, s.step - 1), err: '' }),
+      firstName: s.name.split(' ')[0], svcTxt: s.sel.join(', '), timeTxt: s.time
+    };
+  }
+}
+</script>
+</body>
+</html>

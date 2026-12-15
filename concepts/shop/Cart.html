@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Shop — Your visit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#F3EEFB}
+a{color:#5A22CF}a:hover{color:#3D1590}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:999px;text-decoration:none;font:inherit;font-weight:700;font-size:15px;border:0;cursor:pointer}
+.st{width:40px;height:40px;border-radius:50%;border:0;font:inherit;font-size:18px;font-weight:700;cursor:pointer;background:#F3EEFB;color:#5A22CF}
+.up{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px dashed #C9B4F7;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:#5A22CF;transition:background .2s}
+.up:hover{background:#F3EEFB}
+.seg{flex:1 1 100px;min-height:48px;border-radius:14px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.f{width:100%;box-sizing:border-box;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid #E5DCF5;background:#fff;font:inherit;font-size:15px}
+.row{animation:ri .3s}@keyframes ri{from{opacity:0;transform:translateX(-8px)}}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; color: #1B1530; background: #F3EEFB; min-height: 100vh">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 80px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<a href="Menu.html" aria-label="Back to menu" style="width: 48px; height: 48px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #1B1530">←</a>
+<span style="font-weight: 700">Your visit</span>
+<span style="width: 48px"></span>
+</header>
+<sc-if value="{{ordering}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div style="background: #fff; border-radius: 24px; padding: 40px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center"><strong style="font-size: 20px">Your visit is empty</strong><span style="color: #6E6487">Add a service to get started.</span><a href="Menu.html" class="btn" style="background: #5A22CF; color: #fff">Browse the menu</a></div></sc-if>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
+<div class="row" style="background: #fff; border-radius: 22px; padding: 14px; display: flex; gap: 14px; align-items: center">
+<span style="width: 72px; height: 72px; border-radius: 16px; background: {{l.tint}}; flex: none"></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0"><strong style="font-size: 16px">{{l.n}}</strong><span style="font-size: 13px; color: #6E6487">{{l.sub}}</span><button onClick="{{l.rm}}" style="align-self: flex-start; background: none; border: 0; padding: 4px 0; font: inherit; font-size: 13px; color: #B42318; cursor: pointer; min-height: 32px">Remove</button></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px"><strong style="font-size: 17px">{{l.line}}</strong><span style="display: flex; align-items: center; gap: 6px"><button class="st" onClick="{{l.dec}}" aria-label="One fewer person">–</button><span style="min-width: 16px; text-align: center; font-weight: 800">{{l.q}}</span><button class="st" onClick="{{l.inc}}" aria-label="One more person">+</button></span></span>
+</div>
+</sc-for>
+<sc-if value="{{hasUps}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 10px; background: #EDE4FC; border-radius: 22px; padding: 18px">
+<strong style="font-size: 15px">Often added to this visit</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ups}}" as="u" hint-placeholder-count="4"><button class="up" onClick="{{u.add}}">+ {{u.n}} · {{u.p}}</button></sc-for></div>
+</div>
+</sc-if>
+<div style="background: #fff; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<strong style="font-size: 15px">When</strong>
+<input class="f" type="date" min="{{minDate}}" value="{{date}}" onChange="{{setDate}}" aria-label="Date">
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{times}}" as="t" hint-placeholder-count="4"><button class="seg" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="background: {{t.bg}}; color: {{t.fg}}; border: 1.5px solid {{t.bd}}">{{t.n}}</button></sc-for></div>
+<span style="font-size: 13px; color: #6E6487">At least 48 hours' notice · exact time confirmed by email</span>
+</div>
+</main>
+<aside style="flex: 1 1 320px; position: sticky; top: 24px; background: #fff; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<strong style="font-size: 18px">Summary</strong>
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span>Services</span><span>{{sub}}</span></div>
+<sc-if value="{{hasSave}}" hint-placeholder-val="{{true}}"><div style="display: flex; justify-content: space-between; font-size: 15px; color: #1E6B40"><span>Bundle savings</span><span>{{save}}</span></div></sc-if>
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span>Travel to you</span><span>Included</span></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #6E6487">Gift certificate code<input class="f" value="{{code}}" onChange="{{setCode}}" placeholder="Optional"></label>
+<input class="f" type="email" value="{{email}}" onChange="{{setEmail}}" placeholder="Email for confirmation" aria-label="Email">
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #E5DCF5; padding-top: 12px"><span>Estimated total</span><strong style="font-size: 30px; letter-spacing: -.02em">{{total}}</strong></div>
+<sc-if value="{{err}}" hint-placeholder-val="{{false}}"><span role="alert" style="color: #B42318; font-weight: 600; font-size: 14px">{{err}}</span></sc-if>
+<button class="btn" onClick="{{send}}" style="background: #5A22CF; color: #fff">Send booking request</button>
+<span style="font-size: 12px; color: #6E6487; line-height: 1.5">No payment now. We reply within 24 hours, Mon–Sat. Please have a clear space and outlet ready.</span>
+</aside>
+</div>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{false}}">
+<div style="background: #fff; border-radius: 28px; padding: 56px 24px; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center">
+<span style="width: 80px; height: 80px; border-radius: 50%; background: #5A22CF; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 36px" aria-hidden="true">✓</span>
+<h1 style="margin: 0; font-size: 34px; letter-spacing: -.02em">Request sent</h1>
+<p style="margin: 0; font-size: 16px; color: #4A4060; max-width: 440px">{{total}} for {{date}} ({{timeTxt}}). Confirmation is on its way to {{email}} within 24 hours.</p>
+<a href="Home.html" class="btn" style="background: #5A22CF; color: #fff">Back home</a>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  state = { L: [['Mani + Pedi', 120, 2, '#E9DEFB', 'Shellac included +$10'], ['Blowout', 90, 1, '#FDE3EC', 'Long hair +$15']], extra: { 'Mani + Pedi': 10, Blowout: 15 }, date: '', time: 'Afternoon', code: '', email: '', err: '', done: false };
+  renderVals() {
+    const s = this.state, pad = n => String(n).padStart(2, '0');
+    const d = new Date(Date.now() + 48 * 3600e3), minDate = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    const U = [['Scalp massage', 20, '#DDF2E6'], ['Hand massage', 10, '#E9DEFB'], ['False lashes', 25, '#FFEBD8'], ['Special occasion makeup', 130, '#FFEBD8']];
+    const upd = (i, dq) => () => { const L = s.L.map((l, j) => j === i ? [l[0], l[1], Math.max(1, Math.min(10, l[2] + dq)), l[3], l[4]] : l); this.setState({ L }); };
+    const per = l => l[1] + (s.extra[l[0]] || 0);
+    const sub = s.L.reduce((t, l) => t + per(l) * l[2], 0);
+    const save = s.L.reduce((t, l) => t + (l[0] === 'Mani + Pedi' ? 30 * l[2] : 0), 0);
+    const ups = U.filter(u => !s.L.some(l => l[0] === u[0]));
+    const set = k => e => this.setState({ [k]: e.target.value, err: '' });
+    return {
+      ordering: !s.done, done: s.done, empty: s.L.length === 0,
+      lines: s.L.map((l, i) => ({ n: l[0], sub: l[4] + ' · ' + l[2] + (l[2] === 1 ? ' person' : ' people'), q: l[2], tint: l[3], line: '$' + per(l) * l[2], inc: upd(i, 1), dec: upd(i, -1), rm: () => this.setState({ L: s.L.filter((_, j) => j !== i) }) })),
+      ups: ups.map(u => ({ n: u[0], p: '$' + u[1], add: () => this.setState({ L: [...s.L, [u[0], u[1], 1, u[2], 'Added to this visit']] }) })), hasUps: ups.length > 0,
+      times: ['Morning', 'Afternoon', 'Evening', 'Flexible'].map(n => ({ n, on: s.time === n, bg: s.time === n ? '#5A22CF' : '#fff', fg: s.time === n ? '#fff' : '#1B1530', bd: s.time === n ? '#5A22CF' : '#E5DCF5', pick: () => this.setState({ time: n }) })),
+      minDate, date: s.date, setDate: set('date'), code: s.code, setCode: set('code'), email: s.email, setEmail: set('email'),
+      sub: '$' + (sub + save), save: '–$' + save, hasSave: save > 0, total: '$' + sub.toLocaleString('en-CA'), timeTxt: s.time.toLowerCase(), err: s.err,
+      send: () => !s.L.length ? this.setState({ err: 'Add a service first.' }) : (!s.date || s.date < minDate) ? this.setState({ err: 'Pick a date at least 48 hours away.' }) : !/^\S+@\S+\.\S+$/.test(s.email) ? this.setState({ err: 'Add your email for the confirmation.' }) : this.setState({ done: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

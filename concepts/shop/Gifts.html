@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glow Shop — Gift cards</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>x-dc{display:block}x-dc:not([data-ready]){visibility:hidden}</style>
+<script src="../../runtime/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#F3EEFB}
+a{color:#5A22CF}a:hover{color:#3D1590}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:999px;text-decoration:none;font:inherit;font-weight:700;font-size:15px;border:0;cursor:pointer}
+.amt{min-height:52px;min-width:84px;padding:0 16px;border-radius:16px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.th{width:52px;height:52px;border-radius:50%;cursor:pointer;transition:transform .2s}
+.th:hover{transform:scale(1.08)}
+.f{width:100%;box-sizing:border-box;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid #E5DCF5;background:#fff;font:inherit;font-size:15px;color:#1B1530}
+.f:focus{outline:2px solid #C9B4F7;border-color:#5A22CF}
+.gc{transition:background .4s,color .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.gc:hover{transform:rotate(-2deg) translateY(-4px)}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; color: #1B1530; background: #F3EEFB; min-height: 100vh">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 80px; display: flex; flex-direction: column; gap: 28px">
+<header style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<a href="Home.html" aria-label="Back home" style="width: 48px; height: 48px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #1B1530">←</a>
+<span style="font-weight: 800; font-size: 22px; letter-spacing: -.02em">mobile<span style="color: #5A22CF">glow</span></span>
+<a href="Cart.html" class="btn" style="background: #fff; color: #5A22CF; min-height: 48px">Visit cart</a>
+</header>
+<div style="display: flex; flex-direction: column; gap: 8px"><h1 style="margin: 0; font-size: clamp(34px, 5vw, 58px); letter-spacing: -.03em; line-height: 1.02">A gift that shows up at their door.</h1><p style="margin: 0; font-size: 17px; color: #4A4060">Any amount. Redeemable on every service across Toronto and the GTA.</p></div>
+<sc-if value="{{editing}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<div style="flex: 1 1 380px; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 14px; align-items: center">
+<div class="gc" style="width: 100%; max-width: 440px; aspect-ratio: 1.6 / 1; border-radius: 26px; padding: 28px; box-sizing: border-box; background: {{bg}}; color: {{fg}}; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 30px 60px rgba(27,21,48,.22)">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 800; font-size: 18px">mobile glow</span><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C12 8 16 12 24 12 C16 12 12 16 12 24 C12 16 8 12 0 12 C8 12 12 8 12 0 Z" fill="currentColor"></path></svg></div>
+<span style="font-size: clamp(44px, 6vw, 60px); font-weight: 800; letter-spacing: -.03em">{{amtTxt}}</span>
+<div style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><span style="font-weight: 700">For {{toTxt}}</span><span style="opacity: .8">{{msgTxt}}</span></div>
+</div>
+<span style="font-size: 14px; color: #4A4060; text-align: center">{{covers}}</span>
+</div>
+<div style="flex: 1 1 420px; background: #fff; border-radius: 28px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 700">Amount</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{amts}}" as="a" hint-placeholder-count="5"><button class="amt" onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="background: {{a.bg}}; color: {{a.fg}}; border: 1.5px solid {{a.bd}}">{{a.label}}</button></sc-for></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #6E6487">Or any amount<input class="f" type="number" min="10" step="5" placeholder="Custom amount" value="{{custom}}" onChange="{{setCustom}}"></label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 700">Design</span>
+<div style="display: flex; gap: 12px"><sc-for list="{{themes}}" as="t" hint-placeholder-count="3"><button class="th" onClick="{{t.pick}}" aria-label="{{t.n}}" aria-pressed="{{t.on}}" style="background: {{t.bg}}; border: 3px solid {{t.ring}}; outline: 2px solid #fff; outline-offset: -5px"></button></sc-for></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">To<input class="f" value="{{to}}" onChange="{{setTo}}" placeholder="Their name"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">From<input class="f" value="{{from}}" onChange="{{setFrom}}" placeholder="Your name"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Message<input class="f" value="{{msg}}" onChange="{{setMsg}}" maxlength="60" placeholder="Happy birthday, treat yourself"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Your email<input class="f" type="email" value="{{email}}" onChange="{{setEmail}}" placeholder="Where we send the certificate"></label>
+<sc-if value="{{err}}" hint-placeholder-val="{{false}}"><span role="alert" style="color: #B42318; font-weight: 600; font-size: 14px">{{err}}</span></sc-if>
+<button class="btn" onClick="{{send}}" style="background: #5A22CF; color: #fff">Request {{amtTxt}} gift card</button>
+<span style="font-size: 13px; color: #6E6487">We reply within 24 hours (Mon–Sat) with payment and delivery details.</span>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+<div style="background: #fff; border-radius: 28px; padding: 48px 24px; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center">
+<span style="width: 72px; height: 72px; border-radius: 50%; background: #5A22CF; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 32px" aria-hidden="true">✓</span>
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -.02em">Gift request sent</h2>
+<p style="margin: 0; font-size: 16px; color: #4A4060; max-width: 460px">A {{amtTxt}} gift for {{toTxt}}. We'll email {{email}} within 24 hours, Monday to Saturday.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center"><button class="btn" onClick="{{again}}" style="background: #EDE4FC; color: #5A22CF">Send another</button><a href="Menu.html" class="btn" style="background: #5A22CF; color: #fff">Book for yourself</a></div>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+  state = { a: 120, custom: '', th: 0, to: '', from: '', msg: '', email: '', err: '', sent: false };
+  renderVals() {
+    const s = this.state, amt = s.custom ? Math.max(0, Number(s.custom) || 0) : s.a;
+    const TH = [['Lilac', '#5A22CF', '#fff'], ['Blush', '#F8D3DE', '#4A1530'], ['Midnight', '#1B1530', '#E6DBFB']];
+    const covers = amt >= 250 ? 'Covers the bridal styling + glam package.' : amt >= 190 ? 'Covers a classic facial at home.' : amt >= 120 ? 'Covers a Mani + Pedi, or a lash lift.' : amt >= 90 ? 'Covers a blowout.' : amt >= 70 ? 'Covers a manicure.' : 'Goes toward any service.';
+    const set = k => e => this.setState({ [k]: e.target.value, err: '' });
+    return {
+      editing: !s.sent, sent: s.sent,
+      amts: [70, 120, 150, 250, 500].map(v => { const on = !s.custom && s.a === v; return { label: '$' + v, on, bg: on ? '#5A22CF' : '#fff', fg: on ? '#fff' : '#1B1530', bd: on ? '#5A22CF' : '#E5DCF5', pick: () => this.setState({ a: v, custom: '' }) }; }),
+      custom: s.custom, setCustom: set('custom'),
+      themes: TH.map((t, i) => ({ n: t[0] + ' design', bg: t[1], on: i === s.th, ring: i === s.th ? '#1B1530' : 'transparent', pick: () => this.setState({ th: i }) })),
+      bg: TH[s.th][1], fg: TH[s.th][2], amtTxt: '$' + amt, covers,
+      to: s.to, from: s.from, msg: s.msg, email: s.email, setTo: set('to'), setFrom: set('from'), setMsg: set('msg'), setEmail: set('email'),
+      toTxt: s.to || 'someone lovely', msgTxt: s.msg ? '“' + s.msg + '”' + (s.from ? ' — ' + s.from : '') : (s.from ? 'From ' + s.from : 'Your message appears here'),
+      err: s.err,
+      send: () => amt < 10 ? this.setState({ err: 'Choose an amount of at least $10.' }) : !s.to.trim() ? this.setState({ err: 'Who is it for?' }) : !/^\S+@\S+\.\S+$/.test(s.email) ? this.setState({ err: 'Add your email so we can send it.' }) : this.setState({ sent: true }),
+      again: () => this.setState({ sent: false, to: '', msg: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>
