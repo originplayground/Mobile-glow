@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FBF8F2">
+<title>Bridal Studio — Mobile Glow</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&amp;family=Jost:wght@400;500;600&amp;family=Pinyon+Script&amp;display=swap">
+<link rel="stylesheet" href="../shared/shell.css">
+<style>
+/* Bridal Studio — from "how much?" to a signed, held date in one sitting.
+   Radius scale: pills 999 · cards 18 · the proposal 4 (paper) · inputs 12.
+   One accent: midnight #1F2A55 (actions, active tab, totals). Gold #B08D57 is foil on paper only, never a button. */
+:root { --bg: #FBF8F2; --card: #FFFFFF; --ink: #1E1B18; --muted: #77706A; --line: #E9E2D6; --accent: #1F2A55; --accent-ink: #FBF8F2; --chip: #F1ECE2; --display: 'Gilda Display', Georgia, serif; --sans: 'Jost', system-ui, sans-serif; --radius: 18px; --btn-radius: 12px; --tab-on: #1F2A55; --gold: #B08D57; }
+body { background: #EFE9DD; }
+.d { font-family: var(--display); font-weight: 400; letter-spacing: -.005em; line-height: 1.02; }
+.d i { font-style: italic; }
+.eyebrow { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.num { font-variant-numeric: tabular-nums; }
+.sug { font-size: 12px; color: var(--gold); }
+.foil { background: linear-gradient(100deg, #9C7A45, #D8BC86 40%, #A9874F 60%, #E6CF9F 80%, #9C7A45); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero { position: relative; margin: 6px -18px 0; height: 420px; overflow: hidden; }
+.hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(251, 248, 242, .1) 60%, #FBF8F2 100%); }
+.countdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.countdown div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 4px; }
+.countdown b { display: block; font-family: var(--display); font-size: 34px; color: var(--accent); }
+.countdown span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+/* Builder */
+.group { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+.group + .group { margin-top: 12px; }
+.ghead { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.opts { display: grid; gap: 8px; margin-top: 12px; }
+.opt { width: 100%; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 52px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); font: inherit; color: inherit; text-align: left; cursor: pointer; transition: border-color .2s, background .2s; }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: #fff; }
+.radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); transition: border .2s; }
+.opt[aria-pressed="true"] .radio { border: 6px solid var(--accent); }
+.stepper { display: flex; align-items: center; gap: 2px; background: var(--chip); border-radius: 999px; padding: 2px; }
+.stepper button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--card); font: inherit; font-size: 20px; color: var(--ink); cursor: pointer; }
+.stepper button:disabled { opacity: .35; }
+.stepper b { min-width: 28px; text-align: center; font-size: 17px; }
+.tgl { width: 52px; height: 32px; border-radius: 999px; border: 0; background: #D8D0C2; position: relative; cursor: pointer; transition: background .2s; flex: none; }
+.tgl::after { content: ''; position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); transition: transform .25s cubic-bezier(.32, .72, 0, 1); }
+.tgl[aria-checked="true"] { background: var(--accent); } .tgl[aria-checked="true"]::after { transform: translateX(20px); }
+.live { position: sticky; bottom: calc(var(--tabbar) + var(--safe-b) + 8px); z-index: 5; margin-top: 16px; background: var(--accent); color: #FBF8F2; border-radius: 18px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 16px 34px rgba(31, 42, 85, .3); }
+.live a { color: #FBF8F2; font-weight: 600; text-decoration: none; min-height: 44px; display: flex; align-items: center; padding: 0 4px; white-space: nowrap; }
+
+/* The proposal: a sheet of paper. */
+.paper { background: #fff; border-radius: 4px; box-shadow: 0 1px 0 #E9E2D6, 0 24px 60px rgba(30, 27, 24, .12); padding: 26px 22px; position: relative; }
+.paper::before { content: ''; position: absolute; inset: 10px; border: 1px solid rgba(176, 141, 87, .45); pointer-events: none; border-radius: 2px; }
+.paper .mono { width: 58px; height: 58px; margin: 0 auto; border-radius: 50%; border: 1px solid var(--gold); display: grid; place-items: center; font-family: var(--display); font-size: 22px; color: var(--gold); }
+.paper .tbl { margin-top: 10px; font-size: 15px; }
+.paper .tr { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.paper .tr span:last-child { white-space: nowrap; }
+.paper .tr small { display: block; color: var(--muted); font-size: 12px; }
+.paper .tr.tot { border-bottom: 0; padding-top: 14px; font-family: var(--display); font-size: 24px; color: var(--accent); }
+.paper h3 { font-family: var(--display); font-weight: 400; font-size: 20px; margin-top: 22px; }
+.terms { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+.namein { border: 0; border-bottom: 1px solid var(--line); background: none; font-family: var(--display); font-size: 22px; text-align: center; width: 42%; min-width: 0; color: var(--ink); padding: 4px 0; outline: none; }
+.namein:focus { border-color: var(--accent); }
+
+/* Signature */
+.sig { position: relative; height: 92px; border-bottom: 1.5px solid var(--ink); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+.sig span { font-family: 'Pinyon Script', cursive; font-size: 46px; line-height: 1.3; color: var(--accent); white-space: nowrap; clip-path: inset(0 100% 0 0); animation: write 1.4s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes write { to { clip-path: inset(0 0 0 0); } }
+.check { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; }
+.box { width: 24px; height: 24px; border-radius: 6px; border: 2px solid var(--line); display: grid; place-items: center; transition: background .15s, border-color .15s; }
+.box.on { background: var(--accent); border-color: var(--accent); } .box svg { width: 14px; height: 14px; stroke: #fff; stroke-width: 3; fill: none; } .box:not(.on) svg { opacity: 0; }
+.seal { width: 120px; height: 120px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #E6CF9F, #B08D57 55%, #7E6235); color: #FFF8EA; font-family: var(--display); font-size: 18px; text-align: center; line-height: 1.1; box-shadow: 0 14px 30px rgba(126, 98, 53, .4), inset 0 0 0 6px rgba(255, 255, 255, .15); animation: sealIn .8s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes sealIn { from { transform: scale(.3) rotate(-40deg); opacity: 0; } }
+
+/* Day plan */
+.dp { position: relative; padding-left: 82px; }
+.dp::before { content: ''; position: absolute; left: 70px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
+.dp.mini::before { left: 32px; }
+.dp .r { position: relative; padding: 10px 0; }
+.dp .r::before { content: ''; position: absolute; left: -17px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: var(--card); border: 2px solid var(--accent); }
+.dp .r.key::before { background: var(--gold); border-color: var(--gold); }
+.dp .t { position: absolute; left: -82px; top: 11px; width: 60px; white-space: nowrap; text-align: right; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lane { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--chip); margin-left: 6px; }
+@media (prefers-reduced-motion: reduce) { .sig span { animation: none; clip-path: none; } .seal { animation: none; } }
+</style>
+<script src="../shared/menu.js"></script>
+<script src="../../runtime/dc-runtime.js" defer></script>
+<style>x-dc:not([data-ready]){visibility:hidden}</style>
+</head>
+<body>
+<x-dc><template>
+<div class="app">
+<header class="bar glass">
+<a href="#start" style="text-decoration: none; color: inherit; display: flex; align-items: baseline; gap: 8px"><b class="d" style="font-size: 22px">Mobile Glow</b><span class="eyebrow" style="font-size: 9px">Bridal studio</span></a>
+<sc-if value="{{weeksLeft}}"><span class="num" style="font-size: 13px; font-weight: 600; color: var(--accent)">{{weeksLeft}}</span></sc-if>
+</header>
+
+<main class="screen" data-key="{{screen}}">
+
+<sc-if value="{{isStart}}">
+<div class="hero rise"><img src="../../assets/photos/bride-soft-glam.jpg" alt="A bride with soft glam makeup, getting ready at home"></div>
+<section class="rise d1" style="margin-top: -60px; position: relative; text-align: center"><span class="eyebrow">Toronto, the GTA and beyond</span><h1 class="d" style="font-size: clamp(42px, 13vw, 58px); margin-top: 12px">Your wedding morning,<br><i class="foil">quoted in two minutes.</i></h1><p style="color: var(--muted); margin-top: 12px; font-size: 17px">Build the party, see the price and the schedule, sign and hold your date. No emails back and forth.</p></section>
+<div class="stack rise d2" style="gap: 14px; margin-top: 22px">
+<label class="field">Wedding date<input class="input" type="date" min="{{minDate}}" value="{{p.date}}" onChange="{{setDate}}"></label>
+<sc-if value="{{cd}}"><div class="countdown" aria-live="polite"><div><b class="num">{{cd.weeks}}</b><span>weeks</span></div><div><b class="num">{{cd.days}}</b><span>days</span></div><div><b class="num">{{cd.sat}}</b><span>{{cd.satLabel}}</span></div></div></sc-if>
+<sc-if value="{{dateNote}}"><p class="sug" style="font-size: 14px; text-align: center">{{dateNote}}</p></sc-if>
+<a href="#build" class="btn">Build my party</a>
+</div>
+<section class="sec">
+<span class="eyebrow">How it works</span>
+<div class="dp mini" style="margin-top: 8px; padding-left: 44px">
+<div class="r key"><span class="t" style="left: -44px; width: 26px">1</span><b>Build the party</b><span style="display: block; font-size: 14px; color: var(--muted)">Bride, bridesmaids, moms. Menu prices, live total.</span></div>
+<div class="r"><span class="t" style="left: -44px; width: 26px">2</span><b>Get your proposal</b><span style="display: block; font-size: 14px; color: var(--muted)">A real document with the price, schedule and terms. Share it with your planner.</span></div>
+<div class="r"><span class="t" style="left: -44px; width: 26px">3</span><b>Sign and hold the date</b><span style="display: block; font-size: 14px; color: var(--muted)">Sign on your phone. A deposit holds the morning.</span></div>
+<div class="r key"><span class="t" style="left: -44px; width: 26px">4</span><b>Your morning, minute by minute</b><span style="display: block; font-size: 14px; color: var(--muted)">Who sits when, so nobody rushes.</span></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isBuild}}">
+<section class="rise"><span class="eyebrow">Build the party</span><h1 class="d" style="font-size: 42px; margin-top: 8px">Who's getting <i>ready?</i></h1></section>
+<div class="rise d1" style="margin-top: 16px">
+<div class="group"><div class="ghead"><b class="d" style="font-size: 22px">The bride</b></div><div class="opts"><sc-for list="{{brideOpts}}" as="o" hint-placeholder-count="3"><button class="opt" onClick="{{o.pick}}" aria-pressed="{{o.on}}"><span class="radio"></span><span><b style="font-weight: 500">{{o.name}}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{o.sub}}</span></span><b class="num">{{o.price}}</b></button></sc-for></div></div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2"><div class="group"><div class="ghead"><span><b class="d" style="font-size: 22px">{{g.name}}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{g.sub}}</span></span><div class="stepper"><button onClick="{{g.less}}" disabled="{{g.atMin}}" aria-label="Fewer {{g.name}}">−</button><b class="num" aria-live="polite">{{g.n}}</b><button onClick="{{g.more}}" disabled="{{g.atMax}}" aria-label="More {{g.name}}">+</button></div></div>
+<sc-if value="{{g.n}}"><div class="seg" style="margin-top: 12px"><sc-for list="{{g.looks}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" aria-pressed="{{l.on}}">{{l.name}}</button></sc-for></div><p class="num" style="font-size: 13px; color: var(--muted); margin-top: 8px">{{g.each}} each · {{g.total}}</p></sc-if></div></sc-for>
+<div class="group"><b class="d" style="font-size: 22px">Extras</b>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px"><span><b style="font-weight: 500">False lashes</b><span style="display: block; font-size: 13px; color: var(--muted)">$25 per person</span></span><div class="stepper"><button onClick="{{lashLess}}" disabled="{{lashMin}}" aria-label="Fewer lashes">−</button><b class="num">{{p.lashes}}</b><button onClick="{{lashMore}}" disabled="{{lashMax}}" aria-label="More lashes">+</button></div></div>
+<sc-for list="{{trials}}" as="t" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px"><span><b style="font-weight: 500">{{t.name}}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{t.sub}}</span></span><button class="tgl" role="switch" aria-checked="{{t.on}}" aria-label="{{t.name}}" onClick="{{t.toggle}}"></button></div></sc-for>
+</div>
+<div class="group"><b class="d" style="font-size: 22px">The morning</b>
+<label class="field" style="margin-top: 10px">Everyone ready by<select class="input" value="{{p.ready}}" onChange="{{setReady}}"><sc-for list="{{readyOpts}}" as="r" hint-placeholder-count="10"><option value="{{r.v}}">{{r.t}}</option></sc-for></select></label>
+<label class="field" style="margin-top: 12px">City or venue area<input class="input" value="{{p.city}}" onChange="{{setCity}}" placeholder="e.g. Toronto, Vaughan, Niagara" autocomplete="address-level2"></label>
+<sc-if value="{{travelNote}}"><p class="sug" style="margin-top: 8px">{{travelNote}}</p></sc-if>
+<sc-if value="{{earlyNote}}"><p class="sug" style="margin-top: 8px">{{earlyNote}}</p></sc-if>
+</div>
+</div>
+<div class="live" aria-live="polite"><span><span style="font-size: 12px; opacity: .75; display: block">{{people}} people · {{artists}} artists · starts {{startT}}</span><b class="d num" style="font-size: 28px">{{total}}</b></span><a href="#proposal">See my proposal →</a></div>
+</sc-if>
+
+<sc-if value="{{isProposal}}">
+<div class="paper rise" style="margin-top: 8px">
+<div class="mono">{{mono}}</div>
+<p class="eyebrow" style="text-align: center; margin-top: 14px">A proposal for</p>
+<div style="display: flex; justify-content: center; align-items: baseline; gap: 8px; margin-top: 6px"><input class="namein" value="{{p.bride}}" onChange="{{setBride}}" placeholder="Bride" aria-label="Bride's name" maxlength="20"><span class="d foil" style="font-size: 22px">&amp;</span><input class="namein" value="{{p.partner}}" onChange="{{setPartner}}" placeholder="Partner" aria-label="Partner's name" maxlength="20"></div>
+<p style="text-align: center; color: var(--muted); margin-top: 10px; font-size: 14px">{{dateLine}} · {{cityLine}}</p>
+<h3>The party</h3>
+<div class="tbl"><sc-for list="{{lines}}" as="l" hint-placeholder-count="5"><div class="tr"><span>{{l.what}}<small>{{l.note}}</small></span><span class="num">{{l.amt}}</span></div></sc-for><div class="tr tot"><span>Total</span><span class="num">{{total}}</span></div></div>
+<sc-for list="{{tbd}}" as="t" hint-placeholder-count="1"><p class="sug" style="margin-top: 6px">{{t}}</p></sc-for>
+<h3>The morning</h3>
+<p style="font-size: 14px; color: var(--muted); margin-top: 6px">{{artists}} artists arrive {{arriveT}}. Everyone ready by {{readyT}}. <a href="#day" style="color: var(--accent)">See the minute-by-minute plan</a></p>
+<h3>Holding your date</h3>
+<ul class="terms"><li>A {{depPct}} deposit ({{deposit}}) holds your morning. It comes off the total.</li><li>The balance ({{balance}}) is due one week before the wedding.</li><li>Your party can shrink until 30 days before at no charge; after that, booked spots are charged.</li><li>If your artist is ever unwell, a senior artist from the team takes her place.</li><li>[Cancellation policy from the owner.]</li></ul>
+<p class="sug" style="margin-top: 10px">Suggested terms, based on how bridal teams usually book. The owner sets the final policy.</p>
+</div>
+<div class="stack rise d1" style="gap: 10px; margin-top: 16px"><a href="#sign" class="btn split">Sign and hold my date<span class="pill-in">{{deposit}}</span></a><button class="btn line" onClick="{{share}}">Share with my partner or planner</button><a href="#build" class="btn line" style="border: 0; color: var(--muted)">Change the party</a></div>
+</sc-if>
+
+<sc-if value="{{isSign}}">
+<sc-if value="{{signed}}">
+<section class="rise" style="text-align: center; padding-top: 10px"><div class="seal">Date<br>held</div><h1 class="d" style="font-size: 40px; margin-top: 22px">See you on <i>{{signed.day}}.</i></h1><p style="color: var(--muted); margin-top: 10px">{{signed.who}} signed for {{signed.total}}. We'll email {{signed.email}} within 24 hours, Monday to Saturday, to take the {{signed.deposit}} deposit and book your trial.</p></section>
+<div class="stack rise d1" style="gap: 10px; margin-top: 18px"><a href="#day" class="btn">Open my wedding-morning plan</a><button class="btn line" onClick="{{addCal}}">Add the wedding morning to my calendar</button><button class="btn line" onClick="{{unsign}}" style="border: 0; color: var(--muted)">Start a new proposal</button></div>
+<p class="sug" style="text-align: center; margin-top: 12px">Preview: no card was charged.</p>
+</sc-if>
+<sc-if value="{{notSigned}}">
+<section class="rise"><span class="eyebrow">Sign</span><h1 class="d" style="font-size: 40px; margin-top: 8px">Hold your <i>morning.</i></h1><p style="color: var(--muted); margin-top: 8px">{{dateLine}} · {{people}} people · {{total}}</p></section>
+<sc-if value="{{cantSign}}"><div class="group rise d1" style="margin-top: 14px"><b>{{cantSign}}</b><a href="{{fixHref}}" class="btn" style="margin-top: 12px">{{fixLabel}}</a></div></sc-if>
+<sc-if value="{{canSign}}">
+<div class="stack rise d1" style="gap: 14px; margin-top: 16px">
+<label class="field">Your full name, as your signature<input class="input" value="{{sg.name}}" onChange="{{setSigName}}" autocomplete="name" maxlength="40"></label>
+<div class="sig" aria-hidden="true"><sc-if value="{{sg.name}}"><span data-key="{{sigKey}}">{{sg.name}}</span></sc-if></div>
+<label class="field">Email<input class="input" type="email" inputmode="email" value="{{sg.email}}" onChange="{{setSigEmail}}" autocomplete="email"></label>
+<button class="check" onClick="{{toggleAgree}}" role="checkbox" aria-checked="{{sg.agree}}"><span class="{{agreeBox}}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font-size: 14px">I've read the proposal and the terms for holding the date, including the {{depPct}} deposit.</span></button>
+<sc-if value="{{err}}"><p class="error" role="alert">{{err}}</p></sc-if>
+<button class="btn split" onClick="{{sign}}">Sign and hold my date<span class="pill-in">{{deposit}}</span></button>
+</div>
+</sc-if>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isDay}}">
+<section class="rise"><span class="eyebrow">The wedding morning</span><h1 class="d" style="font-size: 40px; margin-top: 8px">{{dayTitle}}</h1><p style="color: var(--muted); margin-top: 8px">{{artists}} artists · {{people}} people · ready by {{readyT}}</p></section>
+<div class="chips rise d1" style="margin-top: 12px"><sc-for list="{{lanes}}" as="l" hint-placeholder-count="3"><button class="chip" onClick="{{l.pick}}" aria-pressed="{{l.on}}">{{l.name}}</button></sc-for></div>
+<div class="dp rise d2" style="margin-top: 14px"><sc-for list="{{plan}}" as="r" hint-placeholder-count="8"><div class="{{r.cls}}"><span class="t">{{r.t}}</span><b style="font-weight: 500">{{r.what}}</b><sc-if value="{{r.lane}}"><span class="lane">{{r.lane}}</span></sc-if><sc-if value="{{r.sub}}"><span style="display: block; font-size: 13px; color: var(--muted)">{{r.sub}}</span></sc-if></div></sc-for></div>
+<p class="sug" style="margin-top: 10px">Built from 45 minutes a look and 90 for the bride's hair and makeup. The team confirms the real schedule.</p>
+<button class="btn" onClick="{{sharePlan}}" style="margin-top: 14px">Send the plan to the party</button>
+</sc-if>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+<a class="tab" href="#start" aria-current="{{tab.start}}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Start</a>
+<a class="tab" href="#build" aria-current="{{tab.build}}"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 19c.6-3.4 3-5 6-5s5.4 1.6 6 5M15 14.5c2.6 0 4.6 1.4 5.2 4"/></svg>Party</a>
+<a class="tab" href="#proposal" aria-current="{{tab.proposal}}"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Proposal</a>
+<a class="tab" href="#sign" aria-current="{{tab.sign}}"><svg viewBox="0 0 24 24"><path d="M3 19c3 0 4-6 7-6s1 5 4 5 3-3 7-3M14 5l4 4-8 8H6v-4z"/></svg>Sign</a>
+<a class="tab" href="#day" aria-current="{{tab.day}}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Morning</a>
+</nav>
+<sc-if value="{{toast}}"><div class="toast" role="status" data-key="{{toastKey}}">{{toast}}</div></sc-if>
+</div>
+<p class="desk-note">Concept 20 · Bridal Studio. Open it on your phone and build a party.</p>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  state = (() => {
+    var p = MG.load('bs-p', null);
+    // A shared proposal link carries the whole party in the URL.
+    var m = location.hash.match(/[?&]d=([^&]+)/);
+    if (m) { try { p = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))))); MG.save('bs-p', p); } catch (e) { /* bad link: ignore */ } }
+    p = Object.assign({ date: '', city: '', bride: 'pkg', maids: 4, maidLook: 'both', moms: 2, momLook: 'makeup', lashes: 3, trialM: true, trialH: false, ready: 660, bride_n: '', partner_n: '' }, p || {});
+    return { screen: this.readHash(), p: p, lane: 'all', sg: { name: '', email: '', agree: false }, sigKey: 0, err: '', signed: MG.load('bs-signed', null), imported: !!m, toast: '', toastKey: 0 };
+  })();
+  readHash() { var h = location.hash.replace('#', '').split('?')[0]; return ['start', 'build', 'proposal', 'sign', 'day'].indexOf(h) >= 0 ? h : 'start'; }
+  componentDidMount() {
+    this.onHash = () => { this.setState({ screen: this.readHash() }); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', this.onHash);
+    if (this.state.imported) { this.say('Proposal opened from a shared link'); history.replaceState(null, '', location.pathname + '#proposal'); }
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); clearTimeout(this.tt); }
+  say(m) { clearTimeout(this.tt); this.setState({ toast: m, toastKey: this.state.toastKey + 1 }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2400); }
+  setP(patch) { var p = Object.assign({}, this.state.p, patch); MG.save('bs-p', p); this.setState({ p: p, err: '' }); }
+  // ---- the model: prices from the menu, minutes per look, artists sized to fit the morning ----
+  model(p) {
+    var B = { pkg: ['Bridal styling + glam', 'bridalpkg', 90], glam: ['Bridal glam only', 'bridalglam', 45], hair: ['Bridal styling only', 'updo', 45] }[p.bride];
+    var LOOK = { both: { name: 'Hair + makeup', ids: ['occasion', 'updo'], mins: 90 }, makeup: { name: 'Makeup', ids: ['occasion'], mins: 45 }, hair: { name: 'Hair', ids: ['updo'], mins: 45 } };
+    var each = (k) => LOOK[k].ids.reduce((t, id) => t + MG.svc(id).price, 0);
+    var people = 1 + p.maids + p.moms, lashes = Math.min(p.lashes, people);
+    var lines = [{ what: 'The bride · ' + B[0], note: 'Long-wear, made for photos', amt: MG.svc(B[1]).price }];
+    if (p.maids) lines.push({ what: p.maids + ' bridesmaid' + (p.maids > 1 ? 's' : '') + ' · ' + LOOK[p.maidLook].name.toLowerCase(), note: MG.money(each(p.maidLook)) + ' each', amt: each(p.maidLook) * p.maids });
+    if (p.moms) lines.push({ what: p.moms + (p.moms > 1 ? ' mothers' : ' mother') + ' · ' + LOOK[p.momLook].name.toLowerCase(), note: MG.money(each(p.momLook)) + ' each', amt: each(p.momLook) * p.moms });
+    if (lashes) lines.push({ what: 'False lashes × ' + lashes, note: '$25 each', amt: 25 * lashes });
+    if (p.trialM) lines.push({ what: 'Makeup trial', note: 'A few weeks before, at home', amt: MG.svc('trialglam').price });
+    if (p.trialH) lines.push({ what: 'Hair trial', note: 'A few weeks before, at home', amt: MG.svc('styletrial').price });
+    var total = lines.reduce((t, l) => t + l.amt, 0);
+    // Minutes of work on the morning; the bride has her own artist(s) and goes last.
+    var partyMins = p.maids * LOOK[p.maidLook].mins + p.moms * LOOK[p.momLook].mins;
+    var win = 180, partyArtists = partyMins ? Math.max(1, Math.ceil(partyMins / win)) : 0;
+    var artists = partyArtists + 1; // the bride always has her own artist
+    var queue = []; for (var i = 0; i < p.maids; i++) queue.push(['Bridesmaid ' + (i + 1), LOOK[p.maidLook]]); for (var j = 0; j < p.moms; j++) queue.push([(j ? 'Mother ' + (j + 1) : 'Mother of the bride'), LOOK[p.momLook]]);
+    var lanesEnd = Array(Math.max(1, partyArtists)).fill(0), slots = [];
+    queue.forEach(q => { var l = lanesEnd.indexOf(Math.min.apply(null, lanesEnd)); slots.push({ who: q[0], look: q[1].name, lane: l, start: lanesEnd[l], mins: q[1].mins }); lanesEnd[l] += q[1].mins; });
+    var partySpan = Math.max.apply(null, lanesEnd), brideSpan = B[2];
+    var ready = p.ready, touch = 20, end = ready - touch, start = end - Math.max(partySpan, brideSpan);
+    start = Math.floor(start / 15) * 15;
+    return { B: B, lines: lines, total: total, people: people, lashes: lashes, artists: artists, partyArtists: partyArtists, slots: slots, start: start, end: end, brideStart: end - brideSpan, partyStart: start };
+  }
+  renderVals() {
+    var st = this.state, scr = st.screen, p = st.p, tabOf = (k) => scr === k ? 'page' : null, M = this.model(p);
+    var T = (m) => { var h = Math.floor(m / 60), mm = m % 60; return ((h + 11) % 12 + 1) + ':' + String(mm).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
+    var today = MG.iso(new Date()), min = MG.minDate();
+    var cd = null, dateNote = '';
+    if (p.date) { var days = Math.round((new Date(p.date + 'T12:00:00') - new Date(today + 'T12:00:00')) / 864e5); var wd = new Date(p.date + 'T12:00:00').getDay();
+      cd = { weeks: Math.floor(days / 7), days: days % 7, sat: wd === 6 ? 'Sat' : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][wd], satLabel: 'the day' };
+      dateNote = days < 21 ? 'Under three weeks: we’ll confirm the team can take it before you sign.' : wd === 6 && new Date(p.date).getMonth() >= 4 && new Date(p.date).getMonth() <= 9 ? 'A summer Saturday: these book up first.' : ''; }
+    var deposit = Math.round(M.total * .3), depPct = '30%';
+    var groups = [['maids', 'Bridesmaids', 'maidLook', 'Sisters, friends, the flower crew', 0, 12], ['moms', 'Mothers', 'momLook', 'Moms, grandmothers, aunts', 0, 6]];
+    var READY = []; for (var r = 8 * 60; r <= 17 * 60; r += 30) READY.push({ v: String(r), t: T(r) });
+    var city = (p.city || '').trim().toLowerCase(), gta = ['toronto', 'north york', 'scarborough', 'etobicoke', 'mississauga', 'brampton', 'vaughan', 'markham', 'richmond hill', 'oakville', 'pickering', 'ajax', 'whitby', 'oshawa', 'milton', 'burlington', 'thornhill', 'woodbridge', 'aurora', 'newmarket', 'east york', 'york'];
+    var outside = city && !gta.some(g => city.indexOf(g) >= 0);
+    var tbd = []; if (outside) tbd.push('Travel outside the GTA: [travel fee] quoted by the owner.'); if (M.start < 7 * 60) tbd.push('Start before 7 am: [early start fee] quoted by the owner.');
+    var dateLine = p.date ? MG.nice(p.date) : '[Wedding date]', cityLine = p.city.trim() || '[City]';
+    var b = (p.bride_n || '').trim(), pn = (p.partner_n || '').trim(), mono = ((b[0] || 'M') + (pn[0] || 'G')).toUpperCase();
+    // Day plan, optionally one artist's lane.
+    var rows = [{ t: T(M.start - 20), what: 'Artists arrive and set up', sub: M.artists + ' artists, near the best window', cls: 'r', lane: '' }];
+    M.slots.forEach(s => rows.push({ t: T(M.partyStart + s.start), what: s.who, sub: s.look, cls: 'r', lane: 'Artist ' + (s.lane + 1), ln: s.lane }));
+    rows.push({ t: T(M.brideStart), what: 'The bride', sub: M.B[0] + ', with her own artist', cls: 'r key', lane: 'Bride’s artist', ln: 'b' });
+    rows.push({ t: T(M.end), what: 'Touch-ups, lashes, photos', sub: 'Everyone checked over once more', cls: 'r', lane: '' }, { t: T(p.ready), what: 'Everyone ready', sub: '', cls: 'r key', lane: '' });
+    var laneChips = [{ id: 'all', name: 'Everyone' }].concat(Array.from({ length: M.partyArtists }, (_, i) => ({ id: i, name: 'Artist ' + (i + 1) }))).concat([{ id: 'b', name: 'The bride' }]);
+    var plan = rows.filter(x => st.lane === 'all' || x.ln === st.lane || x.lane === '');
+    var sg = st.sg, cantSign = !p.date ? 'Add your wedding date first.' : p.date < min ? 'That date is too soon to book online. Call or text us.' : '';
+    var encode = () => btoa(unescape(encodeURIComponent(JSON.stringify(p)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return {
+      screen: scr, isStart: scr === 'start', isBuild: scr === 'build', isProposal: scr === 'proposal', isSign: scr === 'sign', isDay: scr === 'day',
+      tab: { start: tabOf('start'), build: tabOf('build'), proposal: tabOf('proposal'), sign: tabOf('sign'), day: tabOf('day') },
+      p: { date: p.date, city: p.city, lashes: M.lashes, ready: String(p.ready), bride: p.bride_n, partner: p.partner_n }, minDate: min,
+      setDate: (e) => this.setP({ date: e.target.value }), cd: cd, dateNote: dateNote, weeksLeft: cd ? cd.weeks + ' weeks to go' : '',
+      brideOpts: [['pkg', 'Hair and makeup', 'Our bridal package, $40 less than separately'], ['glam', 'Makeup only', 'Long-wear bridal glam'], ['hair', 'Hair only', 'Bridal styling that lasts the night']].map(o => { var id = { pkg: 'bridalpkg', glam: 'bridalglam', hair: 'updo' }[o[0]]; return { name: o[1], sub: o[2], price: MG.money(MG.svc(id).price), on: p.bride === o[0], pick: () => this.setP({ bride: o[0] }) }; }),
+      groups: groups.map(g => { var n = p[g[0]], lk = p[g[2]], LO = { both: 'Hair + makeup', makeup: 'Makeup', hair: 'Hair' }, eachP = { both: 270, makeup: 130, hair: 140 }[lk]; return { name: g[1], sub: g[3], n: n, atMin: n <= g[4], atMax: n >= g[5], less: () => this.setP({ [g[0]]: Math.max(g[4], n - 1) }), more: () => { if (n >= g[5]) return this.say('For bigger parties we quote by hand'); this.setP({ [g[0]]: n + 1 }); }, looks: Object.keys(LO).map(k => ({ name: LO[k], on: lk === k, pick: () => this.setP({ [g[2]]: k }) })), each: MG.money(eachP), total: MG.money(eachP * n) }; }),
+      lashLess: () => this.setP({ lashes: Math.max(0, M.lashes - 1) }), lashMore: () => this.setP({ lashes: Math.min(M.people, M.lashes + 1) }), lashMin: M.lashes <= 0, lashMax: M.lashes >= M.people,
+      trials: [['trialM', 'Makeup trial', MG.money(MG.svc('trialglam').price) + ' · a few weeks before'], ['trialH', 'Hair trial', MG.money(MG.svc('styletrial').price) + ' · a few weeks before']].map(t => ({ name: t[1], sub: t[2], on: !!p[t[0]], toggle: () => this.setP({ [t[0]]: !p[t[0]] }) })),
+      readyOpts: READY, setReady: (e) => this.setP({ ready: +e.target.value }), setCity: (e) => this.setP({ city: e.target.value }),
+      travelNote: outside ? 'Outside the GTA? We travel. A travel fee is added to your proposal.' : '', earlyNote: M.start < 7 * 60 ? 'Your morning starts before 7 am. An early-start fee may apply.' : '',
+      people: M.people, artists: M.artists, startT: T(M.start - 20), total: MG.money(M.total),
+      lines: M.lines.map(l => ({ what: l.what, note: l.note, amt: MG.money(l.amt) })), tbd: tbd,
+      mono: mono, setBride: (e) => this.setP({ bride_n: e.target.value }), setPartner: (e) => this.setP({ partner_n: e.target.value }),
+      dateLine: dateLine, cityLine: cityLine, arriveT: T(M.start - 20), readyT: T(p.ready), deposit: MG.money(deposit), balance: MG.money(M.total - deposit), depPct: depPct,
+      share: () => { var url = location.href.split('#')[0] + '#proposal?d=' + encode(); MG.copy((b ? b + '’s' : 'Our') + ' wedding-morning proposal from Mobile Glow: ' + url).then(r => this.say(r === 'shared' ? 'Shared' : r === 'copied' ? 'Link copied. It opens this exact proposal.' : 'Could not share')); },
+      err: st.err, signed: st.signed, notSigned: !st.signed, cantSign: cantSign, canSign: !cantSign, fixHref: '#start', fixLabel: 'Add the date',
+      sg: { name: sg.name, email: sg.email, agree: sg.agree }, sigKey: 's' + st.sigKey, agreeBox: sg.agree ? 'box on' : 'box',
+      setSigName: (e) => { var v = e.target.value; clearTimeout(this.sigT); this.setState({ sg: Object.assign({}, sg, { name: v }), err: '' }); this.sigT = setTimeout(() => this.setState({ sigKey: this.state.sigKey + 1 }), 600); },
+      setSigEmail: (e) => this.setState({ sg: Object.assign({}, sg, { email: e.target.value }), err: '' }),
+      toggleAgree: () => this.setState({ sg: Object.assign({}, sg, { agree: !sg.agree }), err: '' }),
+      sign: () => { var e = sg.name.trim().split(/\s+/).length < 2 ? 'Type your full name, first and last.' : !MG.emailOk(sg.email) ? 'Add a valid email.' : !sg.agree ? 'Tick the box to agree to the terms.' : ''; if (e) return this.setState({ err: e }); var s = { who: sg.name.trim(), email: sg.email.trim(), total: MG.money(M.total), deposit: MG.money(deposit), day: MG.nice(p.date).split(',')[0] + ', ' + MG.nice(p.date).split(', ')[1], date: p.date }; MG.save('bs-signed', s); this.setState({ signed: s }); window.scrollTo(0, 0); },
+      unsign: () => { MG.save('bs-signed', null); this.setState({ signed: null, sg: { name: '', email: '', agree: false } }); location.hash = '#build'; },
+      addCal: () => MG.ics('Wedding morning with Mobile Glow', st.signed.date, M.artists + ' artists arrive ' + T(M.start - 20) + ', ready by ' + T(p.ready)),
+      dayTitle: p.date ? MG.nice(p.date) : 'Your wedding morning', lanes: laneChips.map(l => ({ name: l.name, on: st.lane === l.id, pick: () => this.setState({ lane: l.id }) })), plan: plan,
+      sharePlan: () => MG.copy('Wedding morning plan (' + dateLine + '): ' + rows.map(x => x.t + ' ' + x.what).join(' · ')).then(r => this.say(r === 'shared' ? 'Shared' : r === 'copied' ? 'Plan copied. Paste it in the group chat.' : 'Could not share')),
+      toast: st.toast, toastKey: 't' + st.toastKey
+    };
+  }
+}
+</script>
+</body>
+</html>

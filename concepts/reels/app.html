@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A0A0B">
+<title>Glow Reels — Mobile Glow</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../shared/shell.css">
+<style>
+/* Glow Reels — watch a look, book the look, without leaving the reel.
+   Radius scale: pills 999 · sheets 28 · tiles 14 · inputs 14.
+   One accent: hot pink #FF3D8B (book, active tab, likes). Everything else is black, white and photo. */
+:root { --bg: #0A0A0B; --card: #17171A; --ink: #FFFFFF; --muted: #A1A1AA; --line: rgba(255, 255, 255, .12); --accent: #FF3D8B; --accent-ink: #FFFFFF; --chip: rgba(255, 255, 255, .1); --display: 'Anton', Impact, sans-serif; --sans: 'Rubik', system-ui, sans-serif; --radius: 14px; --tab-on: #FFFFFF; --tabs-bg: #0A0A0B; color-scheme: dark; }
+body { background: #000; }
+.h { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .005em; line-height: .92; }
+.num { font-variant-numeric: tabular-nums; }
+.input { background: var(--card); color: var(--ink); border-color: var(--line); }
+.chip { background: var(--chip); color: var(--ink); border-color: transparent; }
+.chip[aria-pressed="true"] { background: #fff; color: #0A0A0B; }
+.seg { background: var(--card); } .seg button { color: var(--ink); } .seg button[aria-pressed="true"] { background: #fff; color: #0A0A0B; }
+.btn.line { color: var(--ink); border-color: var(--line); background: transparent; }
+.sheet { background: #141416; color: var(--ink); }
+.toast { background: #fff; color: #0A0A0B; }
+.tabs .tab[aria-current="page"] svg { stroke: #fff; }
+.tab .count { position: absolute; top: 2px; left: 50%; margin-left: 6px; background: var(--accent); }
+.tab { position: relative; }
+
+/* The feed: one full-height reel per snap. */
+.feed { position: fixed; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; top: 0; bottom: calc(var(--tabbar) + var(--safe-b)); overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; background: #000; z-index: 1; }
+.feed::-webkit-scrollbar { display: none; }
+.reel { position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.reel .frames { position: absolute; inset: 0; }
+.reel .frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); transition: opacity .6s ease; }
+.reel .frames img.on { opacity: 1; animation: kb 6s linear both; }
+.reel[data-x-paused] .frames img.on { animation-play-state: paused; }
+@keyframes kb { from { transform: scale(1.14) translate(var(--fx, 0), var(--fy, 0)); } to { transform: scale(1.02) translate(0, 0); } }
+.reel .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .45) 0, transparent 22%, transparent 48%, rgba(0, 0, 0, .82) 100%); pointer-events: none; }
+.bars { position: absolute; left: 12px; right: 12px; top: calc(10px + var(--safe-t)); display: flex; gap: 4px; z-index: 3; }
+.bars span { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .3); overflow: hidden; }
+.bars span i { display: block; height: 100%; width: 0; background: #fff; }
+.bars span.done i { width: 100%; }
+.bars span.cur i { animation: fill 6s linear forwards; }
+.reel[data-x-paused] .bars span.cur i { animation-play-state: paused; }
+@keyframes fill { to { width: 100%; } }
+.top { position: absolute; left: 14px; right: 14px; top: calc(24px + var(--safe-t)); z-index: 3; display: flex; justify-content: space-between; align-items: center; }
+.cap { position: absolute; left: 16px; right: 84px; bottom: 18px; z-index: 3; }
+.step { display: inline-block; background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 6px 10px; border-radius: 10px; font-size: 14px; font-weight: 500; animation: stepIn .45s cubic-bezier(.23, 1, .32, 1) both; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(8px); } }
+.bookbar { margin-top: 12px; display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, .96); color: #0A0A0B; border-radius: 16px; padding: 8px 8px 8px 12px; }
+.bookbar img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+.bookbar .go { margin-left: auto; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.bookbar .go:active { transform: scale(.96); }
+.rail { position: absolute; right: 10px; bottom: 24px; z-index: 3; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+.rail button { width: 52px; border: 0; background: none; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 4px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; text-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
+.rail svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .4)); transition: transform .3s var(--spring); }
+.rail button[aria-pressed="true"] svg { fill: var(--accent); stroke: var(--accent); transform: scale(1.12); }
+.burst { position: absolute; left: var(--bx, 50%); top: var(--by, 50%); width: 110px; height: 110px; margin: -55px 0 0 -55px; z-index: 4; pointer-events: none; animation: burst .8s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+.burst svg { width: 100%; height: 100%; fill: var(--accent); }
+@keyframes burst { 0% { transform: scale(.2) rotate(-12deg); opacity: 0; } 30% { opacity: 1; transform: scale(1.1) rotate(4deg); } 100% { transform: scale(1) translateY(-40px); opacity: 0; } }
+.paused-ico { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: rgba(0, 0, 0, .45); display: grid; place-items: center; z-index: 3; pointer-events: none; animation: stepIn .2s ease-out both; }
+.paused-ico svg { width: 30px; height: 30px; fill: #fff; }
+.hint { position: absolute; left: 50%; top: calc(64px + var(--safe-t)); transform: translateX(-50%); z-index: 3; background: rgba(0, 0, 0, .55); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; animation: hint 2.4s 1s ease-in-out 3 both; pointer-events: none; }
+@keyframes hint { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -8px); } }
+
+/* Explore + saved grids */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin: 14px -18px 0; }
+.grid button { position: relative; aspect-ratio: 3 / 4; border: 0; padding: 0; background: #222; cursor: pointer; overflow: hidden; }
+.grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease-out; }
+.grid button:active img { transform: scale(1.05); }
+.grid span { position: absolute; left: 6px; bottom: 6px; font-size: 11px; font-weight: 600; text-shadow: 0 1px 4px rgba(0, 0, 0, .7); }
+.grid b { position: absolute; right: 6px; top: 6px; font-size: 11px; background: rgba(0, 0, 0, .55); padding: 2px 6px; border-radius: 999px; }
+
+/* Bag + bundles */
+.li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.li img { width: 56px; height: 70px; border-radius: 10px; object-fit: cover; }
+.ctl { padding: 16px; border-radius: 20px; background: linear-gradient(135deg, rgba(255, 61, 139, .22), rgba(255, 61, 139, .06)); border: 1px solid rgba(255, 61, 139, .35); }
+.ctl .row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.ctl img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; }
+.sum .r { display: flex; justify-content: space-between; padding: 6px 0; }
+@media (max-width: 370px) { .bookbar img { display: none; } .bookbar .go { padding: 0 12px; } .cap { right: 70px; } .rail button { width: 46px; } }
+@media (prefers-reduced-motion: reduce) { .reel .frames img.on { animation: none; transform: none; } .bars span.cur i { animation-duration: 0s; } .burst, .hint, .step { animation: none; } }
+</style>
+<script src="../shared/menu.js"></script>
+<script src="../../runtime/dc-runtime.js" defer></script>
+<style>x-dc:not([data-ready]){visibility:hidden}</style>
+</head>
+<body>
+<x-dc><template>
+<div class="app">
+
+<sc-if value="{{isFeed}}">
+<div class="feed" aria-label="Looks">
+<sc-for list="{{reels}}" as="r" hint-placeholder-count="8">
+<section class="reel" data-reel="{{r.i}}" aria-label="{{r.title}}">
+<div class="frames" onClick="{{r.tap}}"><sc-for list="{{r.frames}}" as="f" hint-placeholder-count="3"><img src="{{f.img}}" alt="{{f.alt}}" class="{{f.cls}}" style="object-position: {{f.pos}}; --fx: {{f.fx}}; --fy: {{f.fy}}" loading="lazy" draggable="false"></sc-for></div>
+<div class="shade"></div>
+<div class="bars" aria-hidden="true"><sc-for list="{{r.bars}}" as="b" hint-placeholder-count="3"><span class="{{b}}"><i></i></span></sc-for></div>
+<div class="top"><b class="h" style="font-size: 22px">mobile glow</b><span style="font-size: 12px; font-weight: 600; background: rgba(0,0,0,.4); padding: 5px 10px; border-radius: 999px">{{r.where}}</span></div>
+<sc-if value="{{r.paused}}"><div class="paused-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></sc-if>
+<sc-if value="{{r.burst}}"><div class="burst" data-key="{{r.burst}}" style="--bx: {{burstX}}; --by: {{burstY}}"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg></div></sc-if>
+<sc-if value="{{r.hint}}"><div class="hint">Swipe up for more · double-tap to save</div></sc-if>
+<div class="cap">
+<h2 class="h" style="font-size: 38px">{{r.title}}</h2>
+<p style="margin-top: 8px"><span class="step" data-key="{{r.stepKey}}">{{r.step}}</span></p>
+<div class="bookbar"><img src="{{r.thumb}}" alt=""><span style="min-width: 0"><b style="display: block; font-size: 14px">{{r.svc}}</b><span class="num" style="font-size: 13px; color: #555">{{r.price}} · at your place</span></span><button class="go" onClick="{{r.book}}">{{r.cta}}</button></div>
+</div>
+<div class="rail"><button onClick="{{r.like}}" aria-pressed="{{r.liked}}" aria-label="Save this look"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg><span class="num">{{r.likes}}</span></button><button onClick="{{r.share}}" aria-label="Share this look"><svg viewBox="0 0 24 24"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/></svg>Share</button><button onClick="{{r.more}}" aria-label="See the full menu for {{r.cat}}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>More</button></div>
+</section>
+</sc-for>
+<section class="reel" style="display: grid; place-items: center; text-align: center; padding: 30px; background: radial-gradient(circle at 50% 30%, #2A0E1C, #0A0A0B)"><div><h2 class="h" style="font-size: 48px">That's every look<br>for now.</h2><p style="color: var(--muted); margin-top: 12px">New looks land every week from real visits.</p><div class="stack" style="gap: 10px; margin-top: 20px"><a href="#explore" class="btn">Explore by service</a><button class="btn line" onClick="{{toTop}}">Watch from the start</button></div></div></section>
+</div>
+</sc-if>
+
+<sc-if value="{{notFeed}}">
+<header class="bar glass" style="background: rgba(10,10,11,.8); border-bottom: 1px solid var(--line)"><a href="#feed" style="text-decoration: none; color: inherit"><b class="h" style="font-size: 24px">mobile glow <span style="color: var(--accent)">reels</span></b></a><span style="font-size: 12px; color: var(--muted)">Toronto + GTA</span></header>
+<main class="screen" data-key="{{screen}}">
+
+<sc-if value="{{isExplore}}">
+<section class="rise"><h1 class="h" style="font-size: 48px">Explore</h1><p style="color: var(--muted); margin-top: 6px">Every look links to the service that made it.</p></section>
+<div class="chips rise d1" style="margin-top: 12px"><sc-for list="{{filters}}" as="c" hint-placeholder-count="6"><button class="chip" onClick="{{c.pick}}" aria-pressed="{{c.on}}">{{c.name}}</button></sc-for></div>
+<div class="grid rise d2" data-key="{{filter}}"><sc-for list="{{tiles}}" as="t" hint-placeholder-count="9"><button onClick="{{t.open}}" aria-label="Watch {{t.title}}"><img src="{{t.img}}" alt="" loading="lazy"><span>{{t.title}}</span><b class="num">{{t.price}}</b></button></sc-for></div>
+</sc-if>
+
+<sc-if value="{{isSaved}}">
+<section class="rise"><h1 class="h" style="font-size: 48px">Saved looks</h1><p style="color: var(--muted); margin-top: 6px">Show your artist exactly what you want.</p></section>
+<sc-if value="{{noSaved}}"><div class="rise d1" style="text-align: center; padding: 50px 0"><p class="h" style="font-size: 30px">Nothing saved</p><p style="color: var(--muted); margin-top: 6px">Double-tap any reel to save it here.</p><a href="#feed" class="btn" style="margin-top: 16px">Watch reels</a></div></sc-if>
+<div class="grid rise d1"><sc-for list="{{savedTiles}}" as="t" hint-placeholder-count="3"><button onClick="{{t.open}}" aria-label="Watch {{t.title}}"><img src="{{t.img}}" alt="" loading="lazy"><span>{{t.title}}</span><b class="num">{{t.price}}</b></button></sc-for></div>
+<sc-if value="{{savedCount}}"><button class="btn" onClick="{{bookSaved}}" style="margin-top: 18px">{{bookAllLabel}}</button></sc-if>
+</sc-if>
+
+<sc-if value="{{isBag}}">
+<sc-if value="{{sent}}"><section class="rise" style="text-align: center; padding-top: 20px"><h1 class="h" style="font-size: 52px">Booked.<br><span style="color: var(--accent)">Now post it.</span></h1><p style="color: var(--muted); margin-top: 12px">{{sent.what}}, {{sent.when}}. We'll email {{sent.email}} within 24 hours, Monday to Saturday. After your visit, tag @mobileglow.to and your look could be the next reel.</p><div class="stack" style="gap: 10px; margin-top: 18px"><button class="btn" onClick="{{addCal}}">Add to my calendar</button><a href="#feed" class="btn line">Back to reels</a></div></section></sc-if>
+<sc-if value="{{notSent}}">
+<section class="rise"><h1 class="h" style="font-size: 48px">Your looks</h1></section>
+<sc-if value="{{emptyBag}}"><div class="rise d1" style="text-align: center; padding: 50px 0"><p class="h" style="font-size: 30px">Nothing booked yet</p><p style="color: var(--muted); margin-top: 6px">Tap Book on any reel.</p><a href="#feed" class="btn" style="margin-top: 16px">Watch reels</a></div></sc-if>
+<sc-if value="{{count}}">
+<div class="rise d1"><sc-for list="{{bagRows}}" as="b" hint-placeholder-count="2"><div class="li"><img src="{{b.img}}" alt=""><span style="min-width: 0"><b style="display: block">{{b.name}}</b><span style="font-size: 13px; color: var(--muted)">from “{{b.look}}”</span><button onClick="{{b.remove}}" style="display: block; border: 0; background: none; color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; padding: 4px 0; min-height: 32px; cursor: pointer">Remove</button></span><b class="num">{{b.price}}</b></div></sc-for></div>
+<sc-if value="{{pair}}"><div class="ctl rise d2" style="margin-top: 16px"><b>Complete the look</b><span style="display: block; font-size: 13px; color: var(--muted)">{{pair.why}}</span><div class="row"><img src="{{pair.img}}" alt=""><span style="flex: 1; min-width: 0"><b style="display: block">{{pair.name}}</b><span class="num" style="font-size: 13px"><s style="color: var(--muted)">{{pair.full}}</s> {{pair.price}} with your look</span></span><button class="btn" onClick="{{pair.add}}" style="width: auto; min-height: 44px; padding: 0 16px">Add</button></div></div></sc-if>
+<div class="sum rise d2" style="margin-top: 14px"><sc-if value="{{bundleOff}}"><div class="r" style="color: var(--accent)"><span>Look bundle (10% off each added service)</span><b class="num">−{{bundleOff}}</b></div></sc-if><div class="r"><b>Estimated</b><b class="h num" style="font-size: 30px">{{total}}</b></div></div>
+<div class="stack rise d3" style="gap: 14px; margin-top: 12px">
+<label class="field">Date <span style="font-weight: 400; color: var(--muted); font-size: 13px">48 h+ away</span><input class="input" type="date" min="{{minDate}}" value="{{f.date}}" onChange="{{setDate}}"></label>
+<div class="field"><span>Time of day</span><div class="seg"><sc-for list="{{tods}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.name}}</button></sc-for></div></div>
+<label class="field">Neighbourhood<input class="input" value="{{f.area}}" onChange="{{setArea}}" placeholder="e.g. King West" autocomplete="address-level3"></label>
+<label class="field">Name<input class="input" value="{{f.name}}" onChange="{{setName}}" autocomplete="name"></label>
+<label class="field">Email<input class="input" type="email" inputmode="email" value="{{f.email}}" onChange="{{setEmail}}" autocomplete="email"></label>
+<sc-if value="{{err}}"><p class="error" role="alert">{{err}}</p></sc-if>
+<button class="btn split" onClick="{{send}}">Book these looks<span class="pill-in">{{total}}</span></button>
+<p style="font-size: 12px; color: var(--muted); text-align: center">The look bundle is a suggested offer. No payment to request.</p>
+</div>
+</sc-if>
+</sc-if>
+</sc-if>
+</main>
+</sc-if>
+
+<nav class="tabs" aria-label="Sections">
+<a class="tab" href="#feed" aria-current="{{tab.feed}}"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/></svg>Reels</a>
+<a class="tab" href="#explore" aria-current="{{tab.explore}}"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Explore</a>
+<a class="tab" href="#saved" aria-current="{{tab.saved}}"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>Saved</a>
+<a class="tab" href="#bag" aria-current="{{tab.bag}}"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Looks<sc-if value="{{count}}"><span class="{{countCls}}">{{count}}</span></sc-if></a>
+<a class="tab" href="#feed" onClick="{{shareApp}}" aria-label="Share Mobile Glow"><svg viewBox="0 0 24 24"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/></svg>Share</a>
+</nav>
+<sc-if value="{{toast}}"><div class="toast" role="status" data-key="{{toastKey}}">{{toast}}</div></sc-if>
+</div>
+<p class="desk-note" style="color: var(--muted)">Concept 19 · Glow Reels. Open it on your phone and swipe up.</p>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  state = { screen: this.readHash(), cur: 0, frame: 0, paused: false, liked: MG.load('rl-liked', []), bag: MG.load('rl-bag', []), filter: 'All', burst: 0, burstAt: [50, 50], burstOn: -1, hint: !MG.load('rl-seen', false), f: { date: '', tod: '', area: '', name: '', email: '' }, err: '', sent: null, toast: '', toastKey: 0, bump: 0 };
+  readHash() { var h = location.hash.replace('#', ''); return ['feed', 'explore', 'saved', 'bag'].indexOf(h) >= 0 ? h : 'feed'; }
+  looks() { return [
+    { title: 'Soft glam, sofa edition', svc: 'occasion', where: 'Liberty Village', cat: 'Makeup', frames: [['makeup-at-home', '50% 40%', 'Skin first: prep and a light base'], ['glam-lashes', '50% 35%', 'Eyes: soft brown, nothing harsh'], ['soft-glam-robe', '50% 50%', 'Lashes on, out the door']], likes: 412 },
+    { title: 'The Sunday blowout', svc: 'blowout', where: 'The Annex', cat: 'Hair', frames: [['blowout-robe', '50% 30%', 'Washed, towel-dried, robe on'], ['hero-blowout', '50% 30%', 'Round brush, section by section'], ['blowout-at-home', '50% 30%', 'Bounce that lasts the week']], likes: 388 },
+    { title: 'Brunch nails', svc: 'manipedi', where: 'Leslieville', cat: 'Nails', frames: [['nails', '50% 50%', 'Shape and cuticle care'], ['nails', '30% 60%', 'Two thin coats, no rush'], ['nails', '70% 40%', 'Feet up while it sets']], likes: 265 },
+    { title: 'Bride, at home', svc: 'bridalpkg', where: 'Oakville', cat: 'Bridal', frames: [['bridal-party-styling', '50% 30%', 'The party first, the bride last'], ['bride-soft-glam', '50% 30%', 'Long-wear, made for tears'], ['bride-outdoor', '50% 30%', 'Out the door, on time']], likes: 903 },
+    { title: 'Lashes, lifted', svc: 'lashlift', where: 'North York', cat: 'Brows', frames: [['lash-treatment', '50% 40%', 'Your own lashes, lifted'], ['brow-lamination', '50% 40%', 'Brows brushed up to match'], ['glam-lashes', '50% 30%', 'No mascara needed']], likes: 301 },
+    { title: 'Facial on the couch', svc: 'facial', where: 'Midtown', cat: 'Skin', frames: [['facial', '50% 40%', 'Cleanse and treat'], ['facial-cleanse', '50% 40%', 'Hydrate, lying down'], ['skin-device', '50% 40%', 'Glow, no commute home']], likes: 244 },
+    { title: 'Massage, then bed', svc: 'relax', where: 'Riverdale', cat: 'Skin', frames: [['massage', '50% 50%', 'Table set up in your room'], ['scalp-treatment', '50% 40%', 'Scalp, shoulders, everything'], ['massage', '40% 50%', 'Nowhere to drive after']], likes: 357 },
+    { title: 'Party prep for four', svc: 'occasion', where: 'King West', cat: 'Makeup', frames: [['group-toronto-skyline', '50% 40%', 'Four friends, one booking'], ['hair-and-makeup-duo', '50% 30%', 'Hair and makeup side by side'], ['glam-lashes', '50% 30%', 'Everyone ready together']], likes: 520 }
+  ]; }
+  componentDidMount() {
+    this.reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.onHash = () => { this.setState({ screen: this.readHash() }); if (this.readHash() === 'feed') this.afterFeed(); else window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', this.onHash);
+    this.ticker = setInterval(() => { var st = this.state; if (st.screen !== 'feed' || st.paused || document.hidden) return; if (st.frame < 2) this.setState({ frame: st.frame + 1 }); }, 6000);
+    this.afterFeed();
+  }
+  afterFeed() {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      var feed = document.querySelector('.feed'); if (!feed) return;
+      if (this.pendingIndex != null) { feed.scrollTop = this.pendingIndex * feed.clientHeight; this.pendingIndex = null; }
+      if (this.io) this.io.disconnect();
+      // The reel that's mostly on screen is the one playing.
+      this.io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .6) { var i = +e.target.getAttribute('data-reel'); if (!isNaN(i) && i !== this.state.cur) { feed.querySelectorAll('[data-x-paused]').forEach(x => x.removeAttribute('data-x-paused')); this.setState({ cur: i, frame: 0, paused: false }); if (this.state.hint) { MG.save('rl-seen', true); this.setState({ hint: false }); } } } }), { root: feed, threshold: [.6] });
+      feed.querySelectorAll('[data-reel]').forEach(r => this.io.observe(r));
+    }));
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); clearInterval(this.ticker); if (this.io) this.io.disconnect(); clearTimeout(this.tt); clearTimeout(this.tapT); }
+  say(m) { clearTimeout(this.tt); this.setState({ toast: m, toastKey: this.state.toastKey + 1 }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2000); }
+  setBag(b, m) { MG.save('rl-bag', b); this.setState({ bag: b, bump: this.state.bump + 1 }); if (m) this.say(m); }
+  renderVals() {
+    var st = this.state, scr = st.screen, L = this.looks(), tabOf = (k) => scr === k ? 'page' : null;
+    var isLiked = (i) => st.liked.indexOf(i) >= 0;
+    var like = (i, on) => { var n = on ? (isLiked(i) ? st.liked : st.liked.concat([i])) : st.liked.filter(x => x !== i); MG.save('rl-liked', n); this.setState({ liked: n }); };
+    var inBag = (i) => st.bag.some(b => b.look === i);
+    var addLook = (i) => { if (inBag(i)) { location.hash = '#bag'; return; } this.setBag(st.bag.concat([{ look: i, svc: L[i].svc }]), MG.svc(L[i].svc).name + ' added. Keep watching or check out.'); };
+    var openReel = (i) => () => { this.pendingIndex = i; this.setState({ cur: i, frame: 0 }); location.hash = '#feed'; };
+    // Bundle: second and later services in one visit are 10% off (suggested). Pair suggestions complete the look.
+    var items = st.bag.map(b => MG.svc(b.svc));
+    // First service at full price; each one added after it is 10% off (suggested), so the promised price is always the price charged.
+    var sub = items.reduce((t, s) => t + s.price, 0), off = items.slice(1).reduce((t, s) => t + Math.round(s.price * .1), 0), total = sub - off;
+    var PAIRS = { occasion: ['blowout', 'A blowout finishes a makeup look.'], blowout: ['occasion', 'Makeup makes a blowout an evening.'], manipedi: ['blowout', 'Nails done, hair done.'], lashlift: ['facial', 'Lashes and skin in one sitting.'], facial: ['lashlift', 'Skin and lashes in one sitting.'], relax: ['scalp', 'A scalp massage on top.'], bridalpkg: ['manipedi', 'Hands in every photo.'] };
+    var have = st.bag.map(b => b.svc), pairFor = null;
+    for (var k = st.bag.length - 1; k >= 0 && !pairFor; k--) { var p = PAIRS[st.bag[k].svc]; if (p && have.indexOf(p[0]) < 0) pairFor = p; }
+    var f = st.f, setF = (k2) => (e) => this.setState({ f: Object.assign({}, f, { [k2]: e.target.value }), err: '' }), minDate = MG.minDate();
+    var tile = (i) => ({ img: MG.photo(L[i].frames[0][0]), title: L[i].title, price: MG.money(MG.svc(L[i].svc).price), open: openReel(i) });
+    var filters = ['All', 'Makeup', 'Hair', 'Nails', 'Bridal', 'Brows', 'Skin'];
+    return {
+      screen: scr, isFeed: scr === 'feed', notFeed: scr !== 'feed', isExplore: scr === 'explore', isSaved: scr === 'saved', isBag: scr === 'bag',
+      tab: { feed: tabOf('feed'), explore: tabOf('explore'), saved: tabOf('saved'), bag: tabOf('bag') },
+      burstX: st.burstAt[0] + '%', burstY: st.burstAt[1] + '%',
+      reels: L.map((l, i) => { var s = MG.svc(l.svc), here = i === st.cur, fr = here ? st.frame : 0; return {
+        i: i, title: l.title, where: l.where, cat: l.cat, svc: s.name, price: MG.money(s.price), thumb: MG.photo(s.photo), cta: inBag(i) ? 'In your looks' : 'Book the look',
+        frames: l.frames.map((x, j) => ({ img: MG.photo(x[0]), alt: j === 0 ? l.title : '', pos: x[1], cls: j === fr ? 'on' : '', fx: (j % 2 ? '-3%' : '3%'), fy: (j === 1 ? '2%' : '-2%') })),
+        bars: [0, 1, 2].map(j => !here ? '' : j < fr ? 'done' : j === fr ? 'cur' : ''), step: l.frames[fr][2], stepKey: i + '-' + fr,
+        liked: isLiked(i), likes: (l.likes + (isLiked(i) ? 1 : 0)).toLocaleString('en-CA'), paused: here && st.paused, burst: st.burstOn === i ? 'b' + st.burst : '', hint: i === 0 && st.hint,
+        tap: (e) => {
+          // Single tap pauses; double tap saves with a heart where the finger was.
+          var host = e && e.target && e.target.closest ? e.target.closest('.frames') : null, r = host ? host.getBoundingClientRect() : null, x = r ? (e.clientX - r.left) / r.width * 100 : 50, y = r ? (e.clientY - r.top) / r.height * 100 : 50;
+          var now = Date.now();
+          if (this.lastTap && now - this.lastTap < 300) { clearTimeout(this.tapT); this.lastTap = 0; like(i, true); this.setState({ burst: st.burst + 1, burstOn: i, burstAt: [x, y], paused: false }); return; }
+          this.lastTap = now; clearTimeout(this.tapT);
+          this.tapT = setTimeout(() => { this.lastTap = 0; this.setState({ paused: !this.state.paused }); var el = document.querySelector('[data-reel="' + i + '"]'); if (el) { if (!this.state.paused) el.removeAttribute('data-x-paused'); else el.setAttribute('data-x-paused', ''); } }, 300);
+        },
+        like: () => { like(i, !isLiked(i)); this.say(isLiked(i) ? 'Removed from saved' : 'Saved'); },
+        share: () => MG.copy(l.title + ' by Mobile Glow, at home in ' + l.where + '. ' + location.href.split('#')[0] + '#feed').then(r => this.say(r === 'shared' ? 'Shared' : r === 'copied' ? 'Link copied' : 'Could not share')),
+        more: () => { this.setState({ filter: l.cat }); location.hash = '#explore'; },
+        book: () => addLook(i) }; }),
+      toTop: () => { var feed = document.querySelector('.feed'); if (feed) feed.scrollTo({ top: 0, behavior: this.reduce ? 'auto' : 'smooth' }); },
+      filter: st.filter, filters: filters.map(n => ({ name: n, on: st.filter === n, pick: () => this.setState({ filter: n }) })),
+      tiles: L.map((l, i) => i).filter(i => st.filter === 'All' || L[i].cat === st.filter).map(tile),
+      bookAllLabel: st.liked.length === 1 ? 'Book this look' : 'Book all ' + st.liked.length + ' looks', savedTiles: st.liked.filter(i => L[i]).map(tile), savedCount: st.liked.length, noSaved: !st.liked.length,
+      bookSaved: () => { var add = st.liked.filter(i => !inBag(i)).map(i => ({ look: i, svc: L[i].svc })); this.setBag(st.bag.concat(add), add.length ? add.length + ' looks added' : 'Already in your looks'); location.hash = '#bag'; },
+      count: st.bag.length, countCls: st.bump % 2 ? 'count bump' : 'count', emptyBag: !st.bag.length,
+      bagRows: st.bag.map((b, j) => { var s = MG.svc(b.svc); return { name: s.name, look: b.look >= 0 ? L[b.look].title : 'Complete the look', img: MG.photo(b.look >= 0 ? L[b.look].frames[0][0] : s.photo), price: j ? MG.money(s.price - Math.round(s.price * .1)) : MG.money(s.price), remove: () => this.setBag(st.bag.filter((_, x) => x !== j), s.name + ' removed') }; }),
+      pair: pairFor ? (() => { var s = MG.svc(pairFor[0]); return { name: s.name, why: pairFor[1], img: MG.photo(s.photo), full: MG.money(s.price), price: MG.money(s.price - Math.round(s.price * .1)), add: () => this.setBag(st.bag.concat([{ look: -1, svc: s.id }]), s.name + ' added to complete the look') }; })() : null,
+      bundleOff: off ? MG.money(off) : '', total: MG.money(total),
+      f: f, minDate: minDate, setDate: setF('date'), setArea: setF('area'), setName: setF('name'), setEmail: setF('email'),
+      tods: ['Morning', 'Afternoon', 'Evening'].map(x => ({ name: x, on: f.tod === x, pick: () => this.setState({ f: Object.assign({}, f, { tod: x }), err: '' }) })),
+      err: st.err, sent: st.sent || null, notSent: !st.sent,
+      send: () => { var e = !f.date ? 'Pick a date.' : f.date < minDate ? 'Pick a date at least 48 hours away.' : !f.tod ? 'Pick a time of day.' : !f.area.trim() ? 'Which neighbourhood?' : !f.name.trim() ? 'Add your name.' : !MG.emailOk(f.email) ? 'Add a valid email.' : ''; if (e) return this.setState({ err: e }); this.setState({ sent: { what: items.map(s => s.name).join(' + '), when: MG.nice(f.date) + ', ' + f.tod.toLowerCase(), email: f.email.trim(), date: f.date } }); MG.save('rl-bag', []); this.setState({ bag: [] }); window.scrollTo(0, 0); },
+      addCal: () => MG.ics('Mobile Glow (requested)', st.sent.date, st.sent.what),
+      shareApp: () => { MG.copy('Mobile Glow reels: watch a look, book it to your door. ' + location.href.split('#')[0]).then(r => this.say(r === 'shared' ? 'Shared' : 'Link copied')); },
+      toast: st.toast, toastKey: 't' + st.toastKey
+    };
+  }
+}
+</script>
+</body>
+</html>

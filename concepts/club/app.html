@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0E211B">
+<title>Glow Club — Mobile Glow</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Albert+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../shared/shell.css">
+<style>
+/* Glow Club — the membership that pays for itself.
+   Radius scale: pills 999 · cards 24 · the member card 20 · inputs 14.
+   One accent: pearl #F1E3C8 (primary action, active tab, credit). The holographic sheen lives only on the member card. */
+:root { --bg: #0E211B; --card: rgba(241, 227, 200, .06); --ink: #F4EEE3; --muted: #A9B3AA; --line: rgba(241, 227, 200, .14); --accent: #F1E3C8; --accent-ink: #0E211B; --chip: rgba(241, 227, 200, .08); --display: 'Cormorant Garamond', Georgia, serif; --sans: 'Albert Sans', system-ui, sans-serif; --radius: 24px; --tab-on: #F1E3C8; color-scheme: dark; }
+body { background: #081510; }
+.app { background: radial-gradient(120% 60% at 50% -10%, #1C3C31 0, #0E211B 60%); }
+.bar.glass { background: rgba(14, 33, 27, .72); border-bottom: 1px solid var(--line); }
+.tabs { background: rgba(14, 33, 27, .92); border-top: 1px solid var(--line); }
+.input { background: rgba(241, 227, 200, .06); color: var(--ink); border-color: var(--line); }
+.chip { background: var(--chip); color: var(--ink); border-color: var(--line); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.seg { background: var(--chip); } .seg button { color: var(--ink); } .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.btn.line { color: var(--ink); border-color: var(--line); background: transparent; }
+.sheet { background: #14302A; color: var(--ink); }
+.toast { background: var(--accent); color: var(--accent-ink); }
+.d { font-family: var(--display); font-weight: 500; letter-spacing: -.01em; line-height: .95; }
+.d i { font-style: italic; color: var(--accent); }
+.eyebrow { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.num { font-variant-numeric: tabular-nums; }
+.sug { font-size: 12px; color: #D9C08F; }
+
+/* The member card: tilts toward the finger, light slides across the foil. */
+.cardwrap { perspective: 1000px; margin: 22px auto 0; width: min(100%, 360px); touch-action: pan-y; }
+.mcard { position: relative; aspect-ratio: 1.586; border-radius: 20px; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.23, 1, .32, 1); box-shadow: 0 30px 60px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .08) inset; overflow: hidden; color: #F4EEE3; }
+.mcard.live { transition: transform .08s linear; }
+.mcard .base { position: absolute; inset: 0; background: var(--tierbg, linear-gradient(135deg, #22473B, #0F241D)); }
+.mcard .holo { position: absolute; inset: -40%; background: conic-gradient(from var(--hue, 0deg), rgba(255, 170, 200, .0), rgba(255, 170, 200, .35), rgba(160, 220, 255, .35), rgba(200, 255, 210, .3), rgba(255, 230, 160, .35), rgba(255, 170, 200, 0)); mix-blend-mode: overlay; opacity: .75; transform: translate(var(--hx, 0px), var(--hy, 0px)); transition: transform .5s cubic-bezier(.23, 1, .32, 1); }
+.mcard .glare { position: absolute; inset: 0; background: radial-gradient(60% 50% at var(--gx, 30%) var(--gy, 20%), rgba(255, 255, 255, .35), transparent 60%); mix-blend-mode: soft-light; }
+.mcard .grain { position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px); background-size: 3px 3px; }
+.mcard .in { position: absolute; inset: 0; padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; }
+.mcard .chipico { width: 40px; height: 30px; border-radius: 6px; background: linear-gradient(135deg, #E9D3A4, #B8955A); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); }
+.mcard .nm { font-family: var(--display); font-size: 26px; font-style: italic; }
+.mcard .tier { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
+.mcard.preview .in { opacity: .82; }
+.pop-in { animation: cardIn 1s cubic-bezier(.23, 1, .32, 1) both; }
+@keyframes cardIn { from { transform: rotateY(-180deg) scale(.8); opacity: 0; } }
+
+.step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px 0; border-top: 1px solid var(--line); }
+.step b.n { font-family: var(--display); font-size: 30px; color: var(--accent); line-height: 1; }
+.tiers { display: grid; gap: 12px; }
+.tier { position: relative; width: 100%; text-align: left; font: inherit; color: inherit; padding: 18px; border-radius: 24px; background: var(--card); border: 1.5px solid var(--line); cursor: pointer; transition: border-color .2s, transform .14s ease-out, background .2s; }
+.tier:active { transform: scale(.985); }
+.tier[aria-pressed="true"] { border-color: var(--accent); background: rgba(241, 227, 200, .1); }
+.tier .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.tier ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+.tier li { display: flex; gap: 8px; } .tier li::before { content: ''; width: 6px; height: 6px; margin-top: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+.flag { position: absolute; right: 14px; top: -10px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+
+/* Fit finder */
+.hab { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.hab img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; }
+.qty { display: flex; align-items: center; gap: 2px; background: var(--chip); border-radius: 999px; padding: 2px; }
+.qty button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 20px; cursor: pointer; }
+.qty button:active { background: rgba(241, 227, 200, .14); }
+.qty b { min-width: 22px; text-align: center; }
+.verdict { padding: 20px; border-radius: 24px; background: linear-gradient(160deg, rgba(241, 227, 200, .14), rgba(241, 227, 200, .04)); border: 1px solid var(--line); }
+.bars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; align-items: end; height: 120px; }
+.bars div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; height: 100%; font-size: 12px; color: var(--muted); }
+.bars span { width: 100%; border-radius: 12px 12px 4px 4px; transition: height .6s cubic-bezier(.23, 1, .32, 1); }
+
+/* Wallet */
+.ring { position: relative; width: 150px; height: 150px; margin: 0 auto; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 9; }
+.ring .val { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .8s cubic-bezier(.23, 1, .32, 1); }
+.ring .c { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.led { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.led .plus { color: #A8E6C1; } .led .minus { color: var(--ink); }
+
+.svc { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 20px; background: var(--card); border: 1.5px solid var(--line); font: inherit; color: inherit; text-align: left; cursor: pointer; transition: border-color .2s; }
+.svc[aria-pressed="true"] { border-color: var(--accent); }
+.svc s { color: var(--muted); font-size: 13px; }
+.paybox { padding: 16px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); }
+.paybox .r { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; }
+.shimmer { position: fixed; inset: 0; pointer-events: none; z-index: 90; background: radial-gradient(circle at 50% 40%, rgba(241, 227, 200, .35), transparent 60%); animation: shim 1.4s ease-out forwards; }
+@keyframes shim { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mcard, .mcard .holo { transition: none; } .pop-in, .shimmer { animation: none; } .bars span { transition: none; } }
+</style>
+<script src="../shared/menu.js"></script>
+<script src="../../runtime/dc-runtime.js" defer></script>
+<style>x-dc:not([data-ready]){visibility:hidden}</style>
+</head>
+<body>
+<x-dc><template>
+<div class="app">
+<header class="bar glass">
+<a href="#club" style="text-decoration: none; color: inherit; display: flex; align-items: baseline; gap: 8px"><b class="d" style="font-size: 26px">Glow <i>Club</i></b></a>
+<a href="#card" style="text-decoration: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--chip); color: var(--ink); font-weight: 600; font-size: 14px" aria-label="{{balAria}}"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{dot}}"></span><span class="num">{{balShort}}</span></a>
+</header>
+
+<main class="screen" data-key="{{screen}}">
+
+<sc-if value="{{isClub}}">
+<section class="rise" style="text-align: center; padding-top: 10px"><span class="eyebrow">Mobile Glow membership · Toronto + GTA</span>
+<h1 class="d" style="font-size: clamp(48px, 15vw, 66px); margin-top: 14px">The glow that<br><i>pays for itself.</i></h1>
+<p style="color: var(--muted); margin-top: 14px; font-size: 17px">One monthly payment becomes more credit than you paid. Spend it on any service, at home, or gift it to a friend.</p></section>
+<div class="cardwrap rise d1" data-x-tilt="1"><div class="mcard preview" style="--tierbg: {{cardBg}}"><div class="base"></div><div class="holo"></div><div class="grain"></div><div class="glare"></div><div class="in"><div style="display: flex; justify-content: space-between; align-items: center"><span class="tier">{{cardTier}}</span><span class="chipico"></span></div><div><span class="nm">{{cardName}}</span><div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 6px; opacity: .8"><span class="num">MG · {{memberNo}}</span><span>Toronto + GTA</span></div></div></div></div></div>
+<p class="rise d1" style="text-align: center; font-size: 13px; color: var(--muted); margin-top: 12px">Tilt it. Drag it. It's yours in a minute.</p>
+<div class="stack rise d2" style="gap: 10px; margin-top: 22px"><a href="#fit" class="btn">Find my membership</a><a href="#book" class="btn line">Just book a visit</a></div>
+
+<section class="sec">
+<span class="eyebrow">How it works</span>
+<div style="margin-top: 6px">
+<div class="step"><b class="n">1</b><span><b>Pay monthly, get more</b><span style="display: block; color: var(--muted); font-size: 15px; margin-top: 2px">Every month your payment turns into credit worth more than you paid.</span></span></div>
+<div class="step"><b class="n">2</b><span><b>Spend it on anything</b><span style="display: block; color: var(--muted); font-size: 15px; margin-top: 2px">Blowouts, nails, massage, facials. Unused credit rolls over.</span></span></div>
+<div class="step"><b class="n">3</b><span><b>Share it</b><span style="display: block; color: var(--muted); font-size: 15px; margin-top: 2px">Gift credit to a friend. She gets a glow, we get to meet her.</span></span></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec-head"><span class="eyebrow">The memberships</span><span class="sug">Suggested pricing</span></div>
+<div class="tiers"><sc-for list="{{tiers}}" as="t" hint-placeholder-count="3"><button class="tier" onClick="{{t.pick}}" aria-pressed="{{t.on}}"><sc-if value="{{t.flag}}"><span class="flag">{{t.flag}}</span></sc-if><div class="top"><b class="d" style="font-size: 30px">{{t.name}}</b><span><b class="num" style="font-size: 22px">{{t.fee}}</b><span style="color: var(--muted)">/mo</span></span></div><p style="margin-top: 6px"><b style="color: var(--accent)">{{t.credit}}</b> in credit every month · {{t.bonus}} more than you pay</p><ul><sc-for list="{{t.perks}}" as="p" hint-placeholder-count="3"><li>{{p}}</li></sc-for></ul></button></sc-for></div>
+<p class="sug" style="margin-top: 10px">The owner sets the real fees, credit and perks. Cancel or pause anytime is the suggested promise.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{isFit}}">
+<section class="rise"><span class="eyebrow">Fit finder</span><h1 class="d" style="font-size: 46px; margin-top: 8px">What's a <i>normal month</i> for you?</h1><p style="color: var(--muted); margin-top: 8px">Add what you'd book. We'll tell you honestly whether a membership saves you money.</p></section>
+<div class="rise d1" style="margin-top: 12px"><sc-for list="{{habits}}" as="h" hint-placeholder-count="6"><div class="hab"><img src="{{h.img}}" alt=""><span style="min-width: 0"><b>{{h.name}}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{h.price}} each</span></span><span class="qty"><button onClick="{{h.less}}" aria-label="One fewer {{h.name}}">−</button><b class="num" aria-label="{{h.n}} a month">{{h.n}}</b><button onClick="{{h.more}}" aria-label="One more {{h.name}}">+</button></span></div></sc-for></div>
+<div class="verdict rise d2" style="margin-top: 18px" aria-live="polite">
+<span class="eyebrow">{{fit.eyebrow}}</span>
+<h2 class="d" style="font-size: 34px; margin-top: 6px">{{fit.headline}}</h2>
+<p style="color: var(--muted); margin-top: 8px">{{fit.body}}</p>
+<div class="bars" aria-hidden="true"><div><span class="num" style="color: var(--ink)">{{fit.menuTxt}}</span><span style="height: {{fit.menuH}}; background: rgba(241, 227, 200, .18)"></span>Menu prices</div><div><span class="num" style="color: var(--accent)">{{fit.clubTxt}}</span><span style="height: {{fit.clubH}}; background: var(--accent)"></span>{{fit.clubLabel}}</div></div>
+</div>
+<sc-if value="{{fit.tierId}}"><button class="btn split" onClick="{{fit.join}}" style="margin-top: 14px">Join {{fit.tierName}}<span class="pill-in">{{fit.fee}}/mo</span></button></sc-if>
+<sc-if value="{{fit.none}}"><a href="#book" class="btn" style="margin-top: 14px">Book as you go</a></sc-if>
+<p class="sug" style="margin-top: 10px; text-align: center">Uses the suggested membership pricing and today's menu prices.</p>
+</sc-if>
+
+<sc-if value="{{isCard}}">
+<sc-if value="{{member}}">
+<div class="cardwrap rise" data-x-tilt="1"><div class="{{cardCls}}" style="--tierbg: {{cardBg}}"><div class="base"></div><div class="holo"></div><div class="grain"></div><div class="glare"></div><div class="in"><div style="display: flex; justify-content: space-between; align-items: center"><span class="tier">{{cardTier}}</span><span class="chipico"></span></div><div><span class="nm">{{cardName}}</span><div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 6px; opacity: .8"><span class="num">MG · {{memberNo}}</span><span>since {{since}}</span></div></div></div></div></div>
+<div class="ring rise d1" style="margin-top: 26px"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" stroke="rgba(241,227,200,.1)"/><circle class="val" cx="75" cy="75" r="64" stroke-dasharray="402.1" stroke-dashoffset="{{ringOff}}"/></svg><div class="c"><span><b class="d num" style="font-size: 44px">{{bal}}</b><span style="display: block; font-size: 12px; color: var(--muted)">credit to spend</span></span></div></div>
+<p class="rise d1" style="text-align: center; color: var(--muted); font-size: 14px; margin-top: 8px">Next {{credit}} arrives {{nextDrop}}. Rolls over for 2 months.</p>
+<div class="stack rise d2" style="gap: 10px; margin-top: 18px"><a href="#book" class="btn">Spend credit</a><a href="#gift" class="btn line">Gift credit to a friend</a></div>
+<section class="sec"><span class="eyebrow">Activity</span><div><sc-for list="{{ledger}}" as="l" hint-placeholder-count="3"><div class="led"><span><b style="font-weight: 500">{{l.what}}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{l.when}}</span></span><b class="{{l.cls}} num">{{l.amt}}</b></div></sc-for></div></section>
+<section class="sec"><span class="eyebrow">Membership</span><div class="seg" style="margin-top: 4px"><sc-for list="{{manage}}" as="m" hint-placeholder-count="3"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}">{{m.name}}</button></sc-for></div><p style="font-size: 14px; color: var(--muted)">{{manageNote}}</p></section>
+</sc-if>
+<sc-if value="{{notMember}}">
+<section class="rise" style="text-align: center"><h1 class="d" style="font-size: 44px">Your card is <i>waiting.</i></h1><p style="color: var(--muted); margin-top: 8px">Join and it's engraved with your name.</p></section>
+<div class="cardwrap rise d1" data-x-tilt="1"><div class="mcard preview"><div class="base"></div><div class="holo"></div><div class="grain"></div><div class="glare"></div><div class="in"><div style="display: flex; justify-content: space-between; align-items: center"><span class="tier">Glow Club</span><span class="chipico"></span></div><span class="nm">Your name here</span></div></div></div>
+<a href="#fit" class="btn rise d2" style="margin-top: 22px">Find my membership</a>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isBook}}">
+<sc-if value="{{sent}}"><section class="rise" style="text-align: center; padding-top: 20px"><span class="eyebrow">Requested</span><h1 class="d" style="font-size: 44px; margin-top: 8px">See you <i>{{sent.day}}.</i></h1><p style="color: var(--muted); margin-top: 10px">{{sent.what}}, {{sent.when}}. {{sent.payLine}} We'll email {{sent.email}} within 24 hours, Monday to Saturday.</p><div class="stack" style="gap: 10px; margin-top: 18px"><button class="btn" onClick="{{addCal}}">Add to my calendar</button><button class="btn line" onClick="{{again}}">Book another</button></div></section></sc-if>
+<sc-if value="{{notSent}}">
+<section class="rise"><span class="eyebrow">{{bookEyebrow}}</span><h1 class="d" style="font-size: 44px; margin-top: 8px">Book a <i>visit.</i></h1></section>
+<div class="chips rise d1" style="margin-top: 12px; flex-wrap: nowrap; overflow-x: auto; margin-left: -18px; margin-right: -18px; padding: 0 18px; scrollbar-width: none"><sc-for list="{{cats}}" as="c" hint-placeholder-count="7"><button class="chip" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="flex: none">{{c.name}}</button></sc-for></div>
+<div class="stack rise d2" style="gap: 8px; margin-top: 12px" data-key="{{cat}}"><sc-for list="{{svcs}}" as="s" hint-placeholder-count="3"><button class="svc" onClick="{{s.pick}}" aria-pressed="{{s.on}}"><span><b>{{s.name}}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{s.line}}</span></span><span style="text-align: right"><b class="num">{{s.price}}</b><sc-if value="{{s.creditNote}}"><span style="display: block; font-size: 12px; color: var(--accent)">{{s.creditNote}}</span></sc-if></span></button></sc-for></div>
+<sc-if value="{{picked}}">
+<div class="paybox rise" style="margin-top: 16px" data-key="{{picked.id}}"><div class="r"><span>{{picked.name}}</span><b class="num">{{picked.price}}</b></div><sc-if value="{{pay.credit}}"><div class="r" style="color: var(--accent)"><span>Glow credit</span><b class="num">−{{pay.credit}}</b></div></sc-if><div class="r" style="border-top: 1px solid var(--line); margin-top: 6px; padding-top: 10px"><b>{{pay.dueLabel}}</b><b class="d num" style="font-size: 28px">{{pay.due}}</b></div><p style="font-size: 13px; color: var(--muted); margin-top: 4px">{{pay.note}}</p></div>
+<div class="stack" style="gap: 16px; margin-top: 16px">
+<label class="field">Date <span style="font-weight: 400; color: var(--muted); font-size: 13px">{{dateHint}}</span><input class="input" type="date" min="{{minDate}}" value="{{f.date}}" onChange="{{setDate}}"></label>
+<div class="field"><span>Time of day</span><div class="seg"><sc-for list="{{tods}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.name}}</button></sc-for></div></div>
+<label class="field">Neighbourhood<input class="input" value="{{f.area}}" onChange="{{setArea}}" placeholder="e.g. Rosedale" autocomplete="address-level3"></label>
+<sc-if value="{{notMember}}"><label class="field">Name<input class="input" value="{{f.name}}" onChange="{{setName}}" autocomplete="name"></label></sc-if>
+<label class="field">Email<input class="input" type="email" inputmode="email" value="{{f.email}}" onChange="{{setEmail}}" autocomplete="email"></label>
+<sc-if value="{{err}}"><p class="error" role="alert">{{err}}</p></sc-if>
+<button class="btn split" onClick="{{send}}">Request booking<span class="pill-in">{{pay.due}}</span></button>
+</div>
+</sc-if>
+<sc-if value="{{nudge}}"><a href="#fit" class="paybox" style="display: block; margin-top: 16px; text-decoration: none; color: inherit"><span class="eyebrow">Members pay less</span><p style="margin-top: 6px">{{nudge}}</p></a></sc-if>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isGift}}">
+<section class="rise"><span class="eyebrow">Share the glow</span><h1 class="d" style="font-size: 44px; margin-top: 8px">Gift a <i>glow.</i></h1><p style="color: var(--muted); margin-top: 8px">{{giftIntro}}</p></section>
+<div class="cardwrap rise d1" style="width: min(100%, 300px)"><div class="mcard" style="--tierbg: linear-gradient(135deg, #F1E3C8, #C9AE7E); color: #0E211B"><div class="base"></div><div class="holo"></div><div class="grain"></div><div class="glare"></div><div class="in"><span class="tier">A gift from {{giftFrom}}</span><div><b class="d num" style="font-size: 48px">{{giftAmt}}</b><span class="nm" style="display: block; font-size: 20px">for {{giftTo}}</span></div></div></div></div>
+<div class="stack rise d2" style="gap: 16px; margin-top: 22px">
+<div class="field"><span>Amount</span><div class="seg"><sc-for list="{{amts}}" as="a" hint-placeholder-count="4"><button onClick="{{a.pick}}" aria-pressed="{{a.on}}">{{a.label}}</button></sc-for></div></div>
+<label class="field">For<input class="input" value="{{g.to}}" onChange="{{setGTo}}" placeholder="Her name"></label>
+<sc-if value="{{giftErr}}"><p class="error" role="alert">{{giftErr}}</p></sc-if>
+<button class="btn split" onClick="{{sendGift}}">{{giftCta}}<span class="pill-in">{{giftAmt}}</span></button>
+<p style="font-size: 13px; color: var(--muted); text-align: center">{{giftFoot}}</p>
+</div>
+</sc-if>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+<a class="tab" href="#club" aria-current="{{tab.club}}"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>Club</a>
+<a class="tab" href="#fit" aria-current="{{tab.fit}}"><svg viewBox="0 0 24 24"><path d="M4 18h16M7 18V9M12 18V5M17 18v-6"/></svg>Fit</a>
+<a class="tab" href="#card" aria-current="{{tab.card}}"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 10h18"/></svg>Card</a>
+<a class="tab" href="#book" aria-current="{{tab.book}}"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Book</a>
+<a class="tab" href="#gift" aria-current="{{tab.gift}}"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S9 9 12 9c3 0 6-.5 6-1.5S14 5 12 9z"/></svg>Gift</a>
+</nav>
+
+<sc-if value="{{join}}">
+<button class="scrim" onClick="{{closeJoin}}" aria-label="Close"></button>
+<div class="sheet" role="dialog" aria-modal="true" aria-label="Join {{join.name}}">
+<div class="grabber" aria-hidden="true"></div>
+<span class="eyebrow">Join</span><h2 class="d" style="font-size: 38px; margin-top: 4px">{{join.name}}</h2>
+<div class="paybox" style="margin-top: 14px"><div class="r"><span>Monthly</span><b class="num">{{join.fee}}</b></div><div class="r" style="color: var(--accent)"><span>Credit each month</span><b class="num">{{join.credit}}</b></div><div class="r"><span>Rolls over</span><b>2 months</b></div><div class="r"><span>Pause or cancel</span><b>Anytime</b></div></div>
+<label class="field" style="margin-top: 16px">Name for your card<input class="input" value="{{joinName}}" onChange="{{setJoinName}}" maxlength="22" autocomplete="name" placeholder="Your name"></label>
+<sc-if value="{{joinErr}}"><p class="error" role="alert" style="margin-top: 8px">{{joinErr}}</p></sc-if>
+<p class="sug" style="margin-top: 12px">Suggested terms. In this preview nothing is charged; the owner connects billing before launch.</p>
+<div class="sheet-foot" style="position: sticky; bottom: calc(-24px - var(--safe-b)); margin: 18px -18px calc(-24px - var(--safe-b)); padding: 12px 18px calc(14px + var(--safe-b)); background: #14302A; border-top: 1px solid var(--line)"><button class="btn split" onClick="{{confirmJoin}}">Engrave my card<span class="pill-in">{{join.fee}}/mo</span></button></div>
+</div>
+</sc-if>
+<sc-if value="{{shine}}"><div class="shimmer" data-key="{{shine}}" aria-hidden="true"></div></sc-if>
+<sc-if value="{{toast}}"><div class="toast" role="status" data-key="{{toastKey}}">{{toast}}</div></sc-if>
+</div>
+<p class="desk-note" style="color: var(--muted)">Concept 17 · Glow Club. Open it on your phone and tilt the card.</p>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  state = { screen: this.readHash(), pickTier: 1, habits: MG.load('gc-habits', { blowout: 2, mani: 1 }), m: MG.load('gc-member', null), joinTier: null, joinName: '', joinErr: '', manage: 'active', cat: 'hair', svc: null, f: { date: '', tod: '', area: '', name: '', email: '' }, err: '', sent: null, g: { amt: 50, to: '' }, giftErr: '', shine: 0, toast: '', toastKey: 0 };
+  readHash() { var h = location.hash.replace('#', ''); return ['club', 'fit', 'card', 'book', 'gift'].indexOf(h) >= 0 ? h : 'club'; }
+  tiers() { return [
+    { id: 'g99', name: 'Glow', fee: 99, credit: 110, perks: ['Credit rolls over for 2 months', 'Member price on add-ons (10% off)', 'Gift credit to anyone'], bg: 'linear-gradient(135deg, #2C5A4B, #10261F)' },
+    { id: 'g199', name: 'Glow Plus', fee: 199, credit: 230, perks: ['Everything in Glow', 'First pick of Saturday mornings', 'A friend’s first visit $30 off, twice a year'], bg: 'linear-gradient(135deg, #3A2F52, #15122A)', flag: 'Most chosen' },
+    { id: 'g349', name: 'Glow Luxe', fee: 349, credit: 420, perks: ['Everything in Glow Plus', 'A free add-on every visit', 'Same artist, every time, when you ask'], bg: 'linear-gradient(135deg, #5A3B23, #1E130B)' }
+  ]; }
+  componentDidMount() {
+    this.reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.onHash = () => { this.setState({ screen: this.readHash(), joinTier: null }); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', this.onHash);
+    MG.dragToClose(() => this.setState({ joinTier: null }));
+    // Card tilt: pointer drag (any device) and gentle idle sheen. Writes CSS vars only, never re-renders.
+    var active = null;
+    var set = (card, x, y) => { var rx = (.5 - y) * 18, ry = (x - .5) * 24; card.style.setProperty('--rx', rx.toFixed(2) + 'deg'); card.style.setProperty('--ry', ry.toFixed(2) + 'deg'); card.style.setProperty('--gx', (x * 100) + '%'); card.style.setProperty('--gy', (y * 100) + '%'); card.style.setProperty('--hx', ((x - .5) * 60) + 'px'); card.style.setProperty('--hy', ((y - .5) * 60) + 'px'); card.style.setProperty('--hue', Math.round(x * 180 + y * 90) + 'deg'); };
+    var reset = (card) => { card.classList.remove('live'); ['--rx', '--ry', '--hx', '--hy'].forEach(v => card.style.setProperty(v, v.indexOf('r') === 2 ? '0deg' : '0px')); };
+    this.down = (e) => { var w = e.target.closest && e.target.closest('[data-x-tilt]'); if (!w) return; active = w.querySelector('.mcard'); active.classList.add('live'); this.move(e); };
+    this.move = (e) => { var w = active ? active.parentNode : (e.pointerType === 'mouse' && e.target.closest && e.target.closest('[data-x-tilt]')); if (!w || this.reduce) return; var c = w.querySelector('.mcard'), r = c.getBoundingClientRect(); set(c, Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))); };
+    this.up = () => { if (active) { reset(active); active = null; } };
+    document.addEventListener('pointerdown', this.down); document.addEventListener('pointermove', this.move); document.addEventListener('pointerup', this.up); document.addEventListener('pointercancel', this.up);
+    this.leave = (e) => { if (e.target.closest && e.target.closest('[data-x-tilt]') && e.pointerType === 'mouse' && !active) { var c = e.target.closest('[data-x-tilt]').querySelector('.mcard'); if (c) reset(c); } };
+    document.addEventListener('pointerout', this.leave);
+    // Idle sheen: the foil drifts slowly so the card feels alive even untouched.
+    if (!this.reduce) { var t0 = performance.now(); var loop = (t) => { this.raf = requestAnimationFrame(loop); if (active) return; document.querySelectorAll('.mcard').forEach(c => { var k = (t - t0) / 4000; c.style.setProperty('--hue', Math.round((Math.sin(k) * .5 + .5) * 220) + 'deg'); c.style.setProperty('--gx', (30 + Math.sin(k * 1.3) * 25) + '%'); }); }; this.raf = requestAnimationFrame(loop); }
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'pointerout'].forEach((n, i) => document.removeEventListener(n, [this.down, this.move, this.up, this.up, this.leave][i])); cancelAnimationFrame(this.raf); clearTimeout(this.tt); }
+  say(m) { clearTimeout(this.tt); this.setState({ toast: m, toastKey: this.state.toastKey + 1 }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2200); }
+  saveM(m) { MG.save('gc-member', m); this.setState({ m: m }); }
+  renderVals() {
+    var st = this.state, scr = st.screen, tabOf = (k) => scr === k ? 'page' : null, T = this.tiers(), m = st.m;
+    var tierOf = (id) => T.filter(t => t.id === id)[0], mt = m ? tierOf(m.tier) : null;
+    // Fit finder: savings = min(spend, credit) − fee. Honest when nothing saves.
+    var HB = ['blowout', 'mani', 'pedi', 'facial', 'relax', 'lashlift'];
+    var spend = HB.reduce((t, id) => t + (st.habits[id] || 0) * MG.svc(id).price, 0);
+    var scored = T.map(t => ({ t: t, save: Math.min(spend, t.credit) - t.fee, out: t.fee + Math.max(0, spend - t.credit) })).sort((a, b) => b.save - a.save || a.t.fee - b.t.fee);
+    var best = scored[0], good = best.save > 0;
+    var maxV = Math.max(spend, good ? best.out : spend, 1);
+    var fit = good ? { eyebrow: 'Our honest pick', headline: best.t.name + ' saves you ' + MG.money(best.save * 12) + ' a year.', body: 'At menu prices your month is ' + MG.money(spend) + '. With ' + best.t.name + ' you pay ' + MG.money(best.out) + (spend > best.t.credit ? ' (the fee plus ' + MG.money(spend - best.t.credit) + ' over your credit)' : ' and keep ' + MG.money(best.t.credit - spend) + ' of credit to roll over') + '.', tierId: best.t.id, tierName: best.t.name, fee: MG.money(best.t.fee), clubTxt: MG.money(best.out), clubLabel: best.t.name, join: () => this.setState({ joinTier: best.t.id, joinName: st.joinName || (m ? m.name : '') }) }
+      : { eyebrow: 'Our honest answer', headline: spend ? 'Pay as you go suits you.' : 'Add a few visits above.', body: spend ? 'At ' + MG.money(spend) + ' a month, a membership wouldn’t save you money yet. Book as you go; we’ll tell you when it would.' : 'Use + to add what you’d book in a normal month.', none: true, clubTxt: MG.money(spend), clubLabel: 'Pay as you go' };
+    fit.menuTxt = MG.money(spend); fit.menuH = Math.round(spend / maxV * 100) + '%'; fit.clubH = Math.round((good ? best.out : spend) / maxV * 100) + '%';
+    var setHab = (id, d) => () => { var n = Math.max(0, Math.min(8, (st.habits[id] || 0) + d)), h = Object.assign({}, st.habits, { [id]: n }); MG.save('gc-habits', h); this.setState({ habits: h }); };
+    // Booking: member credit first, then card.
+    var s = st.svc ? MG.svc(st.svc) : null, bal = m ? m.bal : 0;
+    var useCredit = s && m && m.status !== 'paused' ? Math.min(bal, s.price) : 0, due = s ? s.price - useCredit : 0;
+    var minDate = MG.minDate(), f = st.f, setF = (k) => (e) => this.setState({ f: Object.assign({}, f, { [k]: e.target.value }), err: '' });
+    var nextDrop = (() => { var d = new Date(); d = new Date(d.getFullYear(), d.getMonth() + 1, 1); return d.toLocaleDateString('en-CA', { month: 'short', day: 'numeric' }); })();
+    var G = [50, 100, 150];
+    var memberNo = m ? m.no : '0000';
+    return {
+      screen: scr, isClub: scr === 'club', isFit: scr === 'fit', isCard: scr === 'card', isBook: scr === 'book', isGift: scr === 'gift',
+      tab: { club: tabOf('club'), fit: tabOf('fit'), card: tabOf('card'), book: tabOf('book'), gift: tabOf('gift') },
+      balShort: m ? MG.money(m.bal) : 'Join', balAria: m ? 'Your credit: ' + MG.money(m.bal) : 'Not a member yet', dot: m ? (m.status === 'paused' ? '#D9C08F' : '#7EE0A8') : 'rgba(241,227,200,.4)',
+      cardBg: mt ? mt.bg : T[st.pickTier].bg, cardTier: mt ? mt.name : T[st.pickTier].name, cardName: m ? m.name : 'Your name', memberNo: memberNo, since: m ? m.since : '', cardCls: 'mcard' + (st.shine ? ' pop-in' : ''),
+      tiers: T.map((t, i) => ({ name: t.name, fee: MG.money(t.fee), credit: MG.money(t.credit), bonus: MG.money(t.credit - t.fee), perks: t.perks, flag: t.flag || '', on: m ? m.tier === t.id : st.pickTier === i, pick: () => { this.setState({ pickTier: i }); if (m && m.tier === t.id) return this.say('That’s your membership'); this.setState({ joinTier: t.id, joinName: st.joinName || (m ? m.name : '') }); } })),
+      habits: HB.map(id => { var sv = MG.svc(id); return { name: sv.name, img: MG.photo(sv.photo), price: MG.money(sv.price), n: st.habits[id] || 0, less: setHab(id, -1), more: setHab(id, 1) }; }), fit: fit,
+      member: !!m, notMember: !m, bal: MG.money(bal), credit: mt ? MG.money(mt.credit) : '', nextDrop: nextDrop,
+      ringOff: mt ? (402.1 * (1 - Math.min(1, bal / (mt.credit * 3)))).toFixed(1) : '402.1',
+      ledger: m ? m.ledger.slice().reverse().slice(0, 8).map(l => ({ what: l.what, when: l.when, amt: (l.amt > 0 ? '+' : '−') + MG.money(Math.abs(l.amt)), cls: l.amt > 0 ? 'plus' : 'minus' })) : [],
+      manage: [['active', 'Active'], ['paused', 'Pause'], ['cancel', 'Cancel']].map(x => ({ name: x[1], on: (m ? m.status : 'active') === x[0] || (x[0] === 'cancel' && st.manage === 'cancel'), pick: () => {
+        if (!m) return;
+        if (x[0] === 'cancel') { if (st.manage === 'cancel') { MG.save('gc-member', null); this.setState({ m: null, manage: 'active' }); this.say('Membership cancelled. Your credit stays yours for 2 months.'); location.hash = '#club'; } else { this.setState({ manage: 'cancel' }); this.say('Tap Cancel again to confirm'); } return; }
+        this.setState({ manage: x[0] }); this.saveM(Object.assign({}, m, { status: x[0] })); this.say(x[0] === 'paused' ? 'Paused. No charge next month.' : 'Welcome back. Billing resumes next month.'); } })),
+      manageNote: !m ? '' : st.manage === 'cancel' ? 'Tap Cancel again to end your membership. Unused credit stays yours for 2 months.' : m.status === 'paused' ? 'Paused: no fee and no new credit next month. Your balance still works.' : 'Pause up to 2 months a year, or cancel anytime (suggested terms).',
+      cat: st.cat, cats: ['hair', 'nails', 'makeup', 'massage', 'facials', 'brows', 'bridal'].map(c => ({ name: MG.cats.filter(x => x.id === c)[0].name, on: st.cat === c, pick: () => this.setState({ cat: c }) })),
+      svcs: MG.services.filter(x => x.cat === st.cat).map(x => ({ name: x.name, line: x.line, price: MG.money(x.price), on: st.svc === x.id, creditNote: m && m.status !== 'paused' && bal > 0 ? (bal >= x.price ? 'Covered by credit' : MG.money(bal) + ' from credit') : '', pick: () => this.setState({ svc: x.id, err: '' }) })),
+      picked: s ? { id: s.id, name: s.name, price: MG.money(s.price) } : null,
+      pay: { credit: useCredit ? MG.money(useCredit) : '', due: MG.money(due), dueLabel: useCredit ? 'Left to pay' : 'Total', note: useCredit ? (due ? 'Credit covers part of it; we confirm the rest by email.' : 'Fully covered by your credit.') : 'No payment to request.' },
+      nudge: !m && s && s.price >= 70 ? 'A Glow membership turns $99 a month into $110 of credit (suggested). See if it fits your month.' : '',
+      bookEyebrow: m ? (m.status === 'paused' ? 'Paused · pay as you go' : MG.money(bal) + ' credit to spend') : 'Pay as you go', dateHint: m && mt && mt.id !== 'g99' ? 'Members get first pick of Saturdays' : '48 h+ away',
+      f: f, minDate: minDate, setDate: setF('date'), setArea: setF('area'), setName: setF('name'), setEmail: setF('email'),
+      tods: ['Morning', 'Afternoon', 'Evening'].map(x => ({ name: x, on: f.tod === x, pick: () => this.setState({ f: Object.assign({}, f, { tod: x }), err: '' }) })),
+      err: st.err, sent: st.sent || null, notSent: !st.sent,
+      send: () => {
+        var e = !s ? 'Pick a service.' : !f.date ? 'Pick a date.' : f.date < minDate ? 'Pick a date at least 48 hours away.' : !f.tod ? 'Pick a time of day.' : !f.area.trim() ? 'Which neighbourhood?' : (!m && !f.name.trim()) ? 'Add your name.' : !MG.emailOk(f.email) ? 'Add a valid email.' : '';
+        if (e) return this.setState({ err: e });
+        if (useCredit) this.saveM(Object.assign({}, m, { bal: m.bal - useCredit, ledger: m.ledger.concat([{ what: s.name, when: MG.nice(f.date), amt: -useCredit }]) }));
+        this.setState({ sent: { what: s.name, when: MG.nice(f.date) + ', ' + f.tod.toLowerCase(), day: MG.nice(f.date).split(',')[0], email: f.email.trim(), date: f.date, payLine: useCredit ? MG.money(useCredit) + ' came from your credit' + (due ? ', ' + MG.money(due) + ' left to pay.' : '.') : '' } }); window.scrollTo(0, 0);
+      },
+      addCal: () => MG.ics('Mobile Glow (requested)', st.sent.date, st.sent.what), again: () => this.setState({ sent: null, svc: null }),
+      giftIntro: m ? 'Send part of your credit to a friend. Her first glow, on you.' : 'Send a friend a glow. When she books, she meets Mobile Glow.',
+      giftFrom: m ? m.name.split(' ')[0] : 'you', giftTo: st.g.to.trim() || 'someone lovely', giftAmt: MG.money(st.g.amt),
+      amts: G.map(a => ({ label: '$' + a, on: st.g.amt === a, pick: () => this.setState({ g: Object.assign({}, st.g, { amt: a }), giftErr: '' }) })),
+      setGTo: (e) => this.setState({ g: Object.assign({}, st.g, { to: e.target.value }), giftErr: '' }), giftErr: st.giftErr,
+      giftCta: m && m.status !== 'paused' && bal >= st.g.amt ? 'Send from my credit' : 'Send a gift', giftFoot: m && m.status !== 'paused' && bal >= st.g.amt ? 'Comes out of your credit. She gets a link to book.' : 'We email you to arrange payment. She gets a link to book.',
+      sendGift: () => {
+        var to = st.g.to.trim(); if (!to) return this.setState({ giftErr: 'Who is it for?' });
+        var fromCredit = m && m.status !== 'paused' && bal >= st.g.amt;
+        if (fromCredit) this.saveM(Object.assign({}, m, { bal: m.bal - st.g.amt, ledger: m.ledger.concat([{ what: 'Gift to ' + to, when: 'Today', amt: -st.g.amt }]) }));
+        MG.copy('A ' + MG.money(st.g.amt) + ' Mobile Glow gift for ' + to + '. They come to you: ' + location.href.split('#')[0]).then(r => this.say(r === 'shared' ? 'Gift sent' : r === 'copied' ? 'Gift link copied. Send it to ' + to : 'Gift saved'));
+        this.setState({ g: { amt: st.g.amt, to: '' } });
+      },
+      join: st.joinTier ? (() => { var t = tierOf(st.joinTier); return { name: t.name, fee: MG.money(t.fee), credit: MG.money(t.credit) }; })() : null,
+      joinName: st.joinName, setJoinName: (e) => this.setState({ joinName: e.target.value, joinErr: '' }), joinErr: st.joinErr, closeJoin: () => this.setState({ joinTier: null }),
+      confirmJoin: () => {
+        var nm = st.joinName.trim(); if (nm.length < 2) return this.setState({ joinErr: 'Add the name for your card.' });
+        var t = tierOf(st.joinTier), today = new Date().toLocaleDateString('en-CA', { month: 'short', year: 'numeric' });
+        var carry = m ? m.bal : 0, led = m ? m.ledger : [];
+        var nm2 = { tier: t.id, name: nm, no: m ? m.no : String(Math.floor(1000 + Math.random() * 8999)), since: m ? m.since : today, status: 'active', bal: carry + t.credit, ledger: led.concat([{ what: (m ? 'Switched to ' : 'Welcome to ') + t.name, when: 'Today', amt: t.credit }]) };
+        this.saveM(nm2); this.setState({ joinTier: null, shine: st.shine + 1, manage: 'active' }); location.hash = '#card'; setTimeout(() => this.setState({ shine: 0 }), 1600);
+        this.say(m ? 'Switched to ' + t.name : 'Welcome to the club, ' + nm.split(' ')[0]);
+      },
+      shine: st.shine, toast: st.toast, toastKey: 't' + st.toastKey
+    };
+  }
+}
+</script>
+</body>
+</html>

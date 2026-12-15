@@ -220,8 +220,8 @@
   function home() {
     setNav('home');
     var n = C.filter(function (c) { return reviewed(c.id); }).length;
-    var B4 = C.filter(function (c) { return c.batch === 4; }), B3 = C.filter(function (c) { return c.batch === 3; }), RB = C.filter(function (c) { return c.rebuilt; }), B2 = C.filter(function (c) { return c.batch === 2; }), B1 = C.filter(function (c) { return c.batch === 1 && !c.rebuilt; });
-    var ORDER = B4.concat(B3, RB, B2, B1);
+    var B5 = C.filter(function (c) { return c.batch === 5; }), B4 = C.filter(function (c) { return c.batch === 4; }), B3 = C.filter(function (c) { return c.batch === 3; }), RB = C.filter(function (c) { return c.rebuilt; }), B2 = C.filter(function (c) { return c.batch === 2; }), B1 = C.filter(function (c) { return c.batch === 1 && !c.rebuilt; });
+    var ORDER = B5.concat(B4, B3, RB, B2, B1);
     var firstUnreviewed = ORDER.filter(function (c) { return !reviewed(c.id); })[0] || ORDER[0];
     var cta = n === 0
       ? '<a class="btn" href="#/c/' + ORDER[0].id + '">Start with ' + esc(ORDER[0].name) + ' →</a>'
@@ -231,7 +231,7 @@
     show(
       '<div class="wrap view">' +
       '<section class="hero"><div>' +
-      '<span class="eyebrow">mobileglow.ca · ' + C.length + ' directions · ' + C.length * 5 + ' screens</span>' +
+      '<span class="eyebrow">mobileglow.ca · ' + C.length + ' directions · ' + C.reduce(function (t, c) { return t + c.pages.length; }, 0) + ' screens</span>' +
       '<h1>Find the website that feels like <em>your glow.</em></h1>' +
       '<p>' + C.length + ' complete directions for Mobile Glow, most of them built phone-first for the women who book from their phones. Click through every screen, react to what you love, and your picks turn into the plan for the real site.</p>' +
       '</div>' +
@@ -247,7 +247,9 @@
       '<div class="step"><i>2</i><div><b>React</b><span>Rate it, mark what you love, and tick the features you want.</span></div></div>' +
       '<div class="step"><i>3</i><div><b>Build</b><span>Mix your favourite style with features from any concept, then send the brief.</span></div></div>' +
       '</section>' +
-      '<section class="batch-head"><div><span class="pill">New · Batch 4</span><h2>Feel the visit before you book it.</h2><p>Three concepts that sell how the evening feels: a scroll-through story from the knock to the mirror, a booking you do like texting a friend, and a vanity where everything on the table comes to you.</p></div></section>' +
+      '<section class="batch-head"><div><span class="pill">New · Batch 5</span><h2>Built to earn: the revenue engine.</h2><p>Four concepts with the money built in: a membership that pays for itself, a live map that fills empty hours, shoppable reels that turn scrolling into bookings, and a bridal studio that closes a wedding in one sitting. <a href="#/playbook">See the $1M-a-month model →</a></p></div></section>' +
+      '<section class="grid" aria-label="Batch 5 concepts">' + B5.map(card).join('') + '</section>' +
+      '<section class="batch-head"><div><span class="pill soft">Batch 4</span><h2>Feel the visit before you book it.</h2><p>Three concepts that sell how the evening feels: a scroll-through story from the knock to the mirror, a booking you do like texting a friend, and a vanity where everything on the table comes to you.</p></div></section>' +
       '<section class="grid" aria-label="Batch 4 concepts">' + B4.map(card).join('') + '</section>' +
       '<section class="batch-head"><div><span class="pill soft">Batch 3</span><h2>Get found. Get booked. Get shared.</h2><p>Three app-style concepts built from the patterns that winning beauty apps use to bring clients in and back: swipe-to-match with referrals, a self-care calendar with a stamp card, and a polaroid wall clients add to. <a href="#/playbook">See the growth playbook →</a></p></div></section>' +
       '<section class="grid" aria-label="Batch 3 concepts">' + B3.map(card).join('') + '</section>' +
@@ -301,23 +303,63 @@
       ['Book the way she texts', 'Texting is how she already plans everything else. A short back-and-forth feels like talking to someone, not filling in paperwork.', 'Concierge books in a chat: quick replies, photos, a receipt, and any answer can be changed with a tap.', ['concierge']],
       ['Never lose a half-finished booking', 'Salon software makers track abandoned online bookings as lost revenue. The simplest fix is to remember where she stopped.', 'Concierge saves every answer and says “welcome back” when she returns; Glow Vanity keeps her kit packed.', ['concierge', 'vanity']],
       ['Sell the feeling, not the menu', 'She is booking a feeling, not a line on a price list. Her real worry is “will this be awkward in my home?”, so show it going well.', 'The Arrival walks through the evening from the knock to the mirror, then a prep list that removes the guesswork.', ['arrival']],
+      ['Memberships that pay for themselves', 'Heyday runs most of its facials on monthly memberships, and its credit can be gifted to a friend. Salons with memberships keep clients longer.', 'Glow Club turns a monthly fee into more credit than she paid, says honestly when pay-as-you-go is cheaper, and lets members gift credit.', ['club']],
+      ['Deposits that keep the calendar full', 'Booking platforms report far fewer no-shows when online bookings take a small deposit, and reminders 48 and 24 hours before cut them further.', 'Glow Now holds a time for 10 minutes with a deposit that comes off the bill, sends two reminders, and offers a waitlist for full times.', ['now']],
+      ['Video that sells the look', 'Beauty brands that add shoppable video to their pages see higher conversion in controlled tests.', 'Glow Reels puts a Book button on every look and a “complete the look” offer in the bag.', ['reels']],
+      ['Close the wedding in one sitting', 'Bridal teams that win use one flow: a per-person quote, a contract, a deposit, then the day-of timeline.', 'Bridal Studio builds the party, writes the proposal, takes a signature and a deposit, and plans the morning minute by minute.', ['bridal']],
       ['Let clients do the marketing', 'Every app above leans on ratings and reviews. The strongest proof for a mobile service is real photos in real homes.', 'Glow Wall turns client photos into a polaroid wall and lets her make her own polaroid to post and tag @mobileglow.to.', ['wall', 'moment']]
     ];
     var L = [
       ['Glamsquad — how it works', 'https://glamsquad.com/how-it-works'], ['Soothe — referral program', 'https://help.soothe.com/docs/client-referral-program'], ['Zeel — App Store listing', 'https://apps.apple.com/us/app/id621692157'],
-      ['Priv — App Store listing', 'https://apps.apple.com/app/id796726649'], ['Secret Spa', 'https://secretspa.co.uk/'], ['LeSalon — App Store listing', 'https://apps.apple.com/app/id946475548'], ['Blys — mobile hair in Canada', 'https://getblys.com/ca/services/hair/']
+      ['Priv — App Store listing', 'https://apps.apple.com/app/id796726649'], ['Secret Spa', 'https://secretspa.co.uk/'], ['LeSalon — App Store listing', 'https://apps.apple.com/app/id946475548'], ['Blys — mobile hair in Canada', 'https://getblys.com/ca/services/hair/'], ['PYMNTS — Heyday’s membership model', 'https://pymnts.com/news/retail/2023/personalized-skincare-made-affordable-how-heyday-is-making-spa-treatments-accessible'], ['Rework — salon membership models', 'https://resources.rework.com/libraries/beauty-center-growth/membership-models-spas-salons'], ['Phorest — online booking deposits', 'https://www.phorest.com/?p=8563'], ['Fresha — deposits and reminders', 'https://www.fresha.com/en-GB/blog/summer-bookings'], ['Whatmore — shoppable video benchmarks 2026', 'https://www.whatmore.ai/blog/shoppable-video-benchmarks-2026/'], ['Agiled — bridal booking flow', 'https://agiled.app/blog/best-crm-for-hair-and-makeup-artists'], ['Airbnb Services — makeup in Toronto', 'https://www.airbnb.com/services/6096889']
+    ];
+    var REV = [
+      ['members', 'Glow Club members', 'avg $199 a month (suggested Glow Plus)', 400, 4000, 50],
+      ['visits', 'Pay-as-you-go visits a month', 'avg $140 a visit at menu prices', 600, 4000, 50],
+      ['brides', 'Bridal parties a month', 'avg $2,300 a party (6 people + trial)', 20, 200, 5],
+      ['events', 'Office and group events a month', 'avg $1,500 an event', 4, 60, 1]
     ];
     var cname = function (id) { var c = byId(id); return '<a class="pill soft" href="#/c/' + id + '">' + c.no + ' ' + esc(c.name) + '</a>'; };
     show(
       '<div class="wrap view">' +
-      '<section class="batch-head" style="margin-top:8px"><div><span class="eyebrow">Growth playbook</span><h2>What the best at-home beauty apps do to win clients.</h2><p>Eleven patterns from Glamsquad, Priv, Soothe, Zeel, Secret Spa, LeSalon and Blys, which competes for Toronto clients, and where each one shows up in these concepts.</p></div></section>' +
+      '<section class="batch-head" style="margin-top:8px"><div><span class="eyebrow">Growth playbook</span><h2>What the best at-home beauty apps do to win clients.</h2><p>Fifteen patterns from Glamsquad, Priv, Soothe, Zeel, Secret Spa, LeSalon and Blys, which competes for Toronto clients, and where each one shows up in these concepts.</p></div></section>' +
       '<section class="playbook">' + P.map(function (p, i) {
         return '<article class="play"><span class="play-no">' + (i + 1) + '</span><div><h3>' + esc(p[0]) + '</h3><p><b>What they do.</b> ' + esc(p[1]) + '</p><p><b>For Mobile Glow.</b> ' + esc(p[2]) + '</p><div class="play-links">' + p[3].map(cname).join('') + '</div></div></article>';
       }).join('') + '</section>' +
+      '<section class="batch-head"><div><span class="eyebrow">The $1M month</span><h2>What a million a month takes.</h2><p>Move the levers. Prices come from the menu and the suggested memberships; the artist count is the reality check. Illustrative, not a forecast.</p></div></section>' +
+      '<section class="rev" id="rev">' + REV.map(function (r) { return '<label class="rev-row"><span><b>' + esc(r[1]) + '</b><small>' + esc(r[2]) + '</small></span><output id="rv-' + r[0] + '"></output><input type="range" min="0" max="' + r[4] + '" step="' + r[5] + '" value="' + r[3] + '" data-rev="' + r[0] + '" aria-label="' + esc(r[1]) + '"></label>'; }).join('') +
+      '<div class="rev-out"><div class="rev-bar"><span id="rv-bar"></span></div><div class="rev-tot"><b id="rv-total"></b><span id="rv-pct"></span></div><p id="rv-mix"></p><p id="rv-artists"></p><button class="btn ghost" type="button" id="rv-million">Show one way to a $1M month</button></div></section>' +
       '<section class="batch-head"><div><h2>Before launch</h2><p>The concepts mark every placeholder in [brackets] and every suggested program as “suggested”. To go live: real reviews, artist photos and bios, the owner’s referral and loyalty amounts, and a calendar connected to the times boards.</p></div></section>' +
       '<section class="play-sources"><b>Sources</b>' + L.map(function (l) { return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>'; }).join('') + '</section>' +
       '</div>' + footer()
     );
+    bindRev(REV);
+  }
+  // The $1M model: four revenue streams, and how many artists it would keep busy.
+  function bindRev(REV) {
+    var box = document.getElementById('rev'); if (!box) return;
+    var price = { members: 199, visits: 140, brides: 2300, events: 1500 };
+    var looks = { members: 1.5, visits: 1, brides: 7, events: 10 };
+    var money = function (n) { return '$' + Math.round(n).toLocaleString('en-CA'); };
+    var calc = function () {
+      var v = {}; box.querySelectorAll('[data-rev]').forEach(function (i) { v[i.getAttribute('data-rev')] = +i.value; });
+      var parts = Object.keys(price).map(function (k) { return [k, v[k] * price[k]]; }), total = parts.reduce(function (t, p) { return t + p[1]; }, 0);
+      Object.keys(v).forEach(function (k) { document.getElementById('rv-' + k).textContent = v[k].toLocaleString('en-CA'); });
+      var pct = Math.min(100, total / 1e6 * 100);
+      document.getElementById('rv-bar').style.width = pct + '%';
+      document.getElementById('rv-total').textContent = money(total) + ' a month';
+      document.getElementById('rv-pct').textContent = total >= 1e6 ? 'Goal reached' : Math.round(pct) + '% of $1M';
+      var names = { members: 'memberships', visits: 'visits', brides: 'bridal', events: 'events' };
+      document.getElementById('rv-mix').textContent = parts.filter(function (p) { return p[1]; }).map(function (p) { return names[p[0]] + ' ' + Math.round(p[1] / Math.max(total, 1) * 100) + '%'; }).join(' · ') + (v.members ? ' · ' + money(v.members * price.members * 12) + ' a year is recurring' : '');
+      var lk = Object.keys(looks).reduce(function (t, k) { return t + v[k] * looks[k]; }, 0), artists = Math.ceil(lk / 88);
+      document.getElementById('rv-artists').textContent = 'About ' + Math.round(lk).toLocaleString('en-CA') + ' appointments a month, or ' + artists + ' full-time artists at 4 a day, 22 days a month.';
+    };
+    box.addEventListener('input', calc);
+    document.getElementById('rv-million').addEventListener('click', function () {
+      var preset = { members: 2500, visits: 1450, brides: 120, events: 20 };
+      box.querySelectorAll('[data-rev]').forEach(function (i) { i.value = preset[i.getAttribute('data-rev')]; }); calc();
+    });
+    calc();
   }
 
   // ------------------------------------------------------------------ viewer

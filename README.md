@@ -1,6 +1,6 @@
 # Mobile Glow — website studio
 
-A showcase of sixteen website directions for [mobileglow.ca](https://mobileglow.ca), Toronto's mobile beauty and spa. It lets you click through every concept, react to what you like and build a website brief from your picks.
+A showcase of twenty website directions for [mobileglow.ca](https://mobileglow.ca), Toronto's mobile beauty and spa. It lets you click through every concept, react to what you like and build a website brief from your picks.
 
 ## What's inside
 
@@ -23,6 +23,17 @@ A showcase of sixteen website directions for [mobileglow.ca](https://mobileglow.
 | 08 Main Character | Her big moments: stories, a countdown plan that works backwards from the date, a lookbook | Stories, Moments, Countdown, Lookbook, Book |
 | 09 At Ease | Comfort and trust: a visit walkthrough, a comfort card (quiet or chatty, scent-free, hair texture, access) attached to bookings | Home, Your visit, Comfort, Services, Book |
 | 10 Glow Circle | Her people: everyone picks their own services, choose who pays, chip in for a gift, circle perks | Home, Circle, Chip in, Perks, Book |
+
+### Batch 5 — the revenue engine
+
+Built from research on memberships, deposits, shoppable video and bridal booking flows (sources on the showcase's Playbook page, which also has an interactive “what a $1M month takes” model).
+
+| Concept | What it does for the business | Screens |
+|---|---|---|
+| 17 Glow Club | Membership that turns a monthly fee into more credit (suggested tiers), a holographic member card that tilts, an honest fit finder, credit applied at booking, gift credit, pause or cancel | Club, Fit finder, Card, Book, Gift |
+| 18 Glow Now | Live-style map of open times by neighbourhood, one-tap 10-minute hold with a deposit, quiet-time pricing (suggested), day-of arrival tracker with rating and rebook, waitlist | Now, Week, Hold, Track, Waitlist |
+| 19 Glow Reels | Full-screen swipe-up feed of looks with a Book button on every reel, double-tap to save, explore grid, “complete the look” bundle (suggested) | Reels, Explore, Saved, Looks |
+| 20 Bridal Studio | Party builder with live total and artist count, proposal document with terms, share link that opens the exact proposal, e-sign and deposit, minute-by-minute morning per artist | Start, Party, Proposal, Sign, Morning |
 
 ### Batch 4 — feel the visit before you book it
 

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F4F3EF">
+<title>Glow Now — Mobile Glow</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="../shared/shell.css">
+<style>
+/* Glow Now — see the city's open chairs, hold one in a tap, watch her arrive.
+   Radius scale: pills 999 · cards 20 · map zones 0 · inputs 12.
+   One accent: signal coral #FF5A36 (primary action, active tab, "open"). Neutrals are cool-free warm greys. */
+:root { --bg: #F4F3EF; --card: #FFFFFF; --ink: #121212; --muted: #6B6861; --line: #E4E1DA; --accent: #FF5A36; --accent-ink: #FFFFFF; --chip: #EAE7E0; --display: 'Sora', system-ui, sans-serif; --sans: 'Sora', system-ui, sans-serif; --radius: 20px; --btn-radius: 14px; --tab-on: #121212; --open: #FF5A36; --few: #FFB199; --full: #D9D5CC; }
+body { background: #E6E3DB; }
+.h { font-weight: 800; letter-spacing: -.045em; line-height: .95; }
+.num { font-variant-numeric: tabular-nums; }
+.live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.live::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1.6s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 90, 54, .55); } 100% { box-shadow: 0 0 0 10px rgba(255, 90, 54, 0); } }
+.sample { font-size: 12px; color: var(--muted); }
+
+/* Map */
+.map { position: relative; margin: 14px -18px 0; height: 300px; background: #ECE9E2; overflow: hidden; }
+.map svg { width: 100%; height: 100%; display: block; }
+.zone { cursor: pointer; transition: fill .3s, opacity .2s; stroke: #F4F3EF; stroke-width: 2.5; }
+.zone:focus { outline: none; }
+.zone.on { stroke: #121212; stroke-width: 3; }
+.zlabel { font-family: var(--sans); font-size: 10.5px; font-weight: 700; fill: #121212; pointer-events: none; letter-spacing: -.01em; }
+.zcount { font-family: var(--sans); font-size: 10px; font-weight: 600; fill: #121212; opacity: .7; pointer-events: none; }
+.legend { position: absolute; right: 18px; top: 10px; display: flex; gap: 10px; font-size: 11px; font-weight: 600; background: rgba(244, 243, 239, .92); padding: 6px 10px; border-radius: 999px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+
+/* Next open card */
+.next { margin-top: -26px; position: relative; z-index: 2; background: var(--ink); color: #fff; border-radius: 24px; padding: 18px; box-shadow: 0 20px 40px rgba(18, 18, 18, .25); }
+.next .when { font-size: clamp(24px, 7.6vw, 30px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.next .chips .chip { background: rgba(255, 255, 255, .08); color: #fff; border-color: rgba(255, 255, 255, .16); }
+.next .chips .chip[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.next .btn { background: var(--accent); color: #fff; }
+.alt { display: flex; gap: 8px; overflow-x: auto; margin: 12px -18px 0; padding: 0 18px; scrollbar-width: none; }
+.alt::-webkit-scrollbar { display: none; }
+.alt button { flex: none; min-height: 44px; padding: 8px 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .18); background: transparent; color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left; }
+.alt button small { display: block; font-weight: 400; opacity: .7; }
+
+/* Week grid */
+.grid7 { display: grid; grid-template-columns: 52px repeat(3, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
+.grid7 .hd { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; text-align: center; padding-bottom: 2px; }
+.grid7 .day { font-size: 13px; font-weight: 700; display: flex; flex-direction: column; justify-content: center; }
+.grid7 .day small { font-weight: 500; color: var(--muted); }
+.cell { min-height: 56px; border-radius: 12px; border: 0; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: transform .12s ease-out; position: relative; }
+.cell:active { transform: scale(.95); }
+.cell b { font-size: 13px; }
+.cell small { font-size: 11px; font-weight: 600; }
+.cell.open { background: var(--open); color: #fff; }
+.cell.few { background: var(--few); color: #5A1A0A; }
+.cell.full { background: var(--full); color: #6B6861; }
+.cell.quiet::after { content: '−10%'; position: absolute; top: -6px; right: -4px; background: var(--ink); color: #fff; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 999px; }
+.cell[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+
+/* Hold */
+.timer { position: relative; width: 120px; height: 120px; margin: 0 auto; }
+.timer svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.timer circle { fill: none; stroke-width: 8; }
+.timer .v { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+.timer .c { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.rows .r { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.rows .r:last-child { border-bottom: 0; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; background: var(--chip); }
+
+/* Tracker */
+.route { position: relative; height: 220px; border-radius: 20px; overflow: hidden; background: #ECE9E2; }
+.route svg { width: 100%; height: 100%; }
+.car { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; box-shadow: 0 6px 16px rgba(0, 0, 0, .3); transition: left 1s linear, top 1s linear; }
+.car svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; }
+.tl { position: relative; padding-left: 28px; margin-top: 18px; }
+.tl::before { content: ''; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+.tl .s { position: relative; padding: 8px 0; }
+.tl .s::before { content: ''; position: absolute; left: -24px; top: 12px; width: 12px; height: 12px; border-radius: 50%; background: var(--card); border: 2px solid var(--line); transition: background .3s, border-color .3s; }
+.tl .s.done::before { background: var(--ink); border-color: var(--ink); }
+.tl .s.now::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px rgba(255, 90, 54, .2); }
+.tl .s.todo { color: var(--muted); }
+.stars { display: flex; gap: 6px; }
+.stars button { width: 44px; height: 44px; border: 0; background: none; cursor: pointer; font-size: 30px; line-height: 1; color: #D9D5CC; transition: transform .15s, color .15s; }
+.stars button[aria-pressed="true"] { color: var(--accent); transform: scale(1.08); }
+
+/* Waitlist */
+.watch { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 14px 16px; background: var(--card); border-radius: 18px; border: 1px solid var(--line); }
+.tgl { width: 52px; height: 32px; border-radius: 999px; border: 0; background: #D9D5CC; position: relative; cursor: pointer; transition: background .2s; flex: none; }
+.tgl::after { content: ''; position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); transition: transform .25s cubic-bezier(.32, .72, 0, 1); }
+.tgl[aria-checked="true"] { background: var(--accent); } .tgl[aria-checked="true"]::after { transform: translateX(20px); }
+@media (prefers-reduced-motion: reduce) { .live::before { animation: none; } .car, .timer .v { transition: none; } }
+</style>
+<script src="../shared/menu.js"></script>
+<script src="../../runtime/dc-runtime.js" defer></script>
+<style>x-dc:not([data-ready]){visibility:hidden}</style>
+</head>
+<body>
+<x-dc><template>
+<div class="app">
+<header class="bar glass">
+<a href="#now" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 8px; background: var(--accent)"></span><b class="h" style="font-size: 20px">glow now</b></a>
+<sc-if value="{{held}}"><a href="#hold" class="pill num" style="text-decoration: none; color: var(--ink); background: #FFE3DB">Held · {{clock}}</a></sc-if>
+<sc-if value="{{notHeld}}"><span class="live">Toronto + GTA</span></sc-if>
+</header>
+
+<main class="screen" data-key="{{screen}}">
+
+<sc-if value="{{isNow}}">
+<section class="rise"><h1 class="h" style="font-size: clamp(42px, 13vw, 58px)">Open chairs,<br>near you.</h1><p style="color: var(--muted); margin-top: 10px">Tap your part of the city. Hold the next open time in one tap.</p></section>
+<div class="map rise d1">
+<svg viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Map of service areas">
+<path d="M0 262 C 80 250, 170 268, 250 256 S 390 248, 390 248 V300 H0z" fill="#CFE0EA"/>
+<text x="290" y="285" class="zcount" style="opacity: .5">LAKE ONTARIO</text>
+<g transform="translate(16 14) scale(.92)"><sc-for list="{{zones}}" as="z" hint-placeholder-count="10"><path class="{{z.cls}}" d="{{z.d}}" fill="{{z.fill}}" onClick="{{z.pick}}" tabindex="0" role="button" aria-label="{{z.aria}}" aria-pressed="{{z.on}}"></path></sc-for><sc-for list="{{zones}}" as="z" hint-placeholder-count="10"><text class="zlabel" x="{{z.lx}}" y="{{z.ly}}" text-anchor="middle">{{z.name}}</text><text class="zcount" x="{{z.lx}}" y="{{z.cy}}" text-anchor="middle">{{z.count}}</text></sc-for></g>
+</svg>
+<div class="legend"><span><i style="background: #FF5A36"></i>Most open</span><span><i style="background: #FFB199"></i>Some</span><span><i style="background: #E3D9CF"></i>Busy</span></div>
+</div>
+<div class="next rise d2" aria-live="polite">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 13px; opacity: .75">Next open in {{zoneName}}</span><span class="live" style="color: #fff">sample</span></div>
+<div class="when num" style="margin-top: 10px">{{next.day}}</div>
+<div style="font-size: 18px; font-weight: 600; margin-top: 4px">{{next.tod}} · {{svcName}} · {{svcPrice}}</div>
+<div class="chips" style="margin-top: 14px"><sc-for list="{{quick}}" as="q" hint-placeholder-count="4"><button class="chip" onClick="{{q.pick}}" aria-pressed="{{q.on}}">{{q.name}}</button></sc-for></div>
+<button class="btn split" onClick="{{holdNext}}" style="margin-top: 14px">Hold it for 10 minutes<span class="pill-in" style="background: rgba(0, 0, 0, .18)">{{deposit}} deposit</span></button>
+<div class="alt"><sc-for list="{{alts}}" as="a" hint-placeholder-count="3"><button onClick="{{a.pick}}">{{a.day}}<small>{{a.tod}}</small></button></sc-for><a href="#week" style="flex: none; display: flex; align-items: center; color: #fff; font-size: 13px; font-weight: 700; padding: 0 6px">Whole week →</a></div>
+</div>
+<p class="sample" style="margin-top: 10px">Sample availability for this preview. Connects to Mobile Glow's real calendar at launch.</p>
+<section class="sec">
+<h2 class="h" style="font-size: 26px">Why hold, not request</h2>
+<div class="rows card" style="padding: 6px 16px">
+<div class="r"><span>Your time is yours the moment you tap</span><b>✓</b></div>
+<div class="r"><span>Deposit comes off your bill</span><b>✓</b></div>
+<div class="r"><span>Reminders 48 h and 24 h before</span><b>✓</b></div>
+<div class="r"><span>Watch your artist on the way</span><b>✓</b></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isWeek}}">
+<section class="rise"><h1 class="h" style="font-size: 44px">The week in {{zoneName}}.</h1><p style="color: var(--muted); margin-top: 8px">Quiet times are 10% off, so your Tuesday morning costs less than everyone's Saturday.</p></section>
+<div class="chips rise d1" style="margin-top: 12px; flex-wrap: nowrap; overflow-x: auto; margin-left: -18px; margin-right: -18px; padding: 0 18px; scrollbar-width: none"><sc-for list="{{zoneChips}}" as="z" hint-placeholder-count="10"><button class="chip" onClick="{{z.pick}}" aria-pressed="{{z.on}}" style="flex: none">{{z.name}}</button></sc-for></div>
+<div class="grid7 rise d2" style="margin-top: 14px" data-key="{{zone}}">
+<span></span><span class="hd">Morning</span><span class="hd">Afternoon</span><span class="hd">Evening</span>
+<sc-for list="{{week}}" as="d" hint-placeholder-count="7"><span class="day">{{d.dow}}<small>{{d.date}}</small></span><sc-for list="{{d.cells}}" as="c" hint-placeholder-count="3"><button class="{{c.cls}}" onClick="{{c.pick}}" aria-pressed="{{c.on}}" aria-label="{{c.aria}}"><b>{{c.label}}</b><small class="num">{{c.price}}</small></button></sc-for></sc-for>
+</div>
+<p class="sample" style="margin-top: 10px">Prices for {{svcName}}. Quiet-time pricing is a suggested way to fill weekday mornings. Sample availability.</p>
+</sc-if>
+
+<sc-if value="{{isHold}}">
+<sc-if value="{{booked}}">
+<section class="rise" style="text-align: center; padding-top: 10px"><span class="pill" style="background: #121212; color: #fff">Booked</span><h1 class="h" style="font-size: 42px; margin-top: 14px">It's yours.</h1><p style="color: var(--muted); margin-top: 8px">{{booked.what}} · {{booked.when}} · {{booked.zone}}</p></section>
+<div class="card rise d1 rows" style="padding: 6px 16px; margin-top: 16px"><div class="r"><span>Deposit (comes off your bill)</span><b class="num">{{booked.deposit}}</b></div><div class="r"><span>Left on the day</span><b class="num">{{booked.rest}}</b></div><div class="r"><span>Reminders</span><b>48 h · 24 h before</b></div><div class="r"><span>Free changes until</span><b>{{booked.freeUntil}}</b></div></div>
+<div class="stack rise d2" style="gap: 10px; margin-top: 16px"><a href="#track" class="btn">Preview the day-of tracker</a><button class="btn line" onClick="{{addCal}}">Add to my calendar</button><button class="btn line" onClick="{{newHold}}" style="border: 0; color: var(--muted)">Book another</button></div>
+<p class="sample" style="margin-top: 12px; text-align: center">Preview: no card was charged. Deposit and change policy are suggested; the owner sets them.</p>
+</sc-if>
+<sc-if value="{{noBooked}}">
+<sc-if value="{{noHold}}"><section class="rise" style="text-align: center; padding-top: 30px"><h1 class="h" style="font-size: 36px">Nothing held yet.</h1><p style="color: var(--muted); margin-top: 8px">Pick an open time and it waits here for 10 minutes while you finish.</p><a href="#now" class="btn" style="margin-top: 18px">Find an open time</a></section></sc-if>
+<sc-if value="{{expired}}"><section class="rise" style="text-align: center; padding-top: 20px"><h1 class="h" style="font-size: 36px">Your hold ran out.</h1><p style="color: var(--muted); margin-top: 8px">{{expired.what}} on {{expired.when}} went back on the board.</p><button class="btn" onClick="{{rehold}}" style="margin-top: 18px">Hold it again</button><a href="#now" class="btn line" style="margin-top: 10px">See other times</a></section></sc-if>
+<sc-if value="{{held}}">
+<div class="timer rise" aria-label="Hold time left {{clock}}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="var(--line)"/><circle class="v" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="{{holdOff}}"/></svg><div class="c"><span><b class="h num" style="font-size: 30px">{{clock}}</b><span style="display: block; font-size: 11px; color: var(--muted)">held for you</span></span></div></div>
+<section class="rise d1" style="text-align: center; margin-top: 10px"><h1 class="h" style="font-size: 32px">{{held.when}}</h1><p style="color: var(--muted); margin-top: 4px">{{held.what}} · {{held.zone}}</p></section>
+<div class="card rise d1 rows" style="padding: 6px 16px; margin-top: 14px"><div class="r"><span>{{held.what}}</span><b class="num">{{held.base}}</b></div><sc-if value="{{held.quiet}}"><div class="r" style="color: var(--accent)"><span>Quiet-time price</span><b class="num">−{{held.quiet}}</b></div></sc-if><div class="r"><span>Deposit today (25%)</span><b class="num">{{held.deposit}}</b></div><div class="r"><b>Total</b><b class="num">{{held.total}}</b></div></div>
+<div class="stack rise d2" style="gap: 14px; margin-top: 16px">
+<label class="field">Street or building <span style="font-weight: 400; color: var(--muted); font-size: 13px">shared only with your artist</span><input class="input" value="{{f.addr}}" onChange="{{setAddr}}" placeholder="e.g. 12 Example St, unit 4" autocomplete="street-address"></label>
+<label class="field">Name<input class="input" value="{{f.name}}" onChange="{{setName}}" autocomplete="name"></label>
+<label class="field">Mobile, for reminders and arrival updates<input class="input" type="tel" inputmode="tel" value="{{f.phone}}" onChange="{{setPhone}}" autocomplete="tel" placeholder="416 555 0123"></label>
+<label class="field">Email<input class="input" type="email" inputmode="email" value="{{f.email}}" onChange="{{setEmail}}" autocomplete="email"></label>
+<sc-if value="{{err}}"><p class="error" role="alert">{{err}}</p></sc-if>
+<button class="btn split" onClick="{{confirm}}">Confirm and pay deposit<span class="pill-in">{{held.deposit}}</span></button>
+<button class="btn line" onClick="{{release}}" style="border: 0; color: var(--muted)">Release this time</button>
+</div>
+</sc-if>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isTrack}}">
+<section class="rise"><span class="live">{{trackTag}}</span><h1 class="h" style="font-size: 38px; margin-top: 8px">{{trackHead}}</h1><p style="color: var(--muted); margin-top: 6px">{{trackSub}}</p></section>
+<div class="route rise d1" style="margin-top: 14px">
+<svg viewBox="0 0 360 220" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"><path d="M-10 170 H380"/><path d="M-10 70 H380"/><path d="M90 -10 V230"/><path d="M250 -10 V230"/></g><path d="M30 170 H90 V70 H250 V40 H320" fill="none" stroke="#121212" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/><circle cx="320" cy="40" r="10" fill="#FF5A36"/><circle cx="320" cy="40" r="4" fill="#fff"/><circle cx="30" cy="170" r="6" fill="#6B6861"/></svg>
+<div class="car" style="left: {{car.x}}; top: {{car.y}}"><svg viewBox="0 0 24 24"><path d="M5 16l1.5-5h11l1.5 5M5 16h14v3H5zM8 19v2M16 19v2"/></svg></div>
+</div>
+<div class="tl rise d2"><sc-for list="{{steps}}" as="s" hint-placeholder-count="6"><div class="{{s.cls}}"><b style="font-weight: 600">{{s.t}}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{s.d}}</span></div></sc-for></div>
+<sc-if value="{{rateNow}}"><div class="card rise" style="padding: 16px; margin-top: 12px"><b>How was it?</b><div class="stars" style="margin-top: 6px"><sc-for list="{{stars}}" as="r" hint-placeholder-count="5"><button onClick="{{r.pick}}" aria-pressed="{{r.on}}" aria-label="{{r.n}} stars">★</button></sc-for></div><sc-if value="{{rated}}"><p style="margin-top: 8px">{{rateMsg}}</p><button class="btn" onClick="{{rebook}}" style="margin-top: 12px">Same time in 3 weeks</button></sc-if></div></sc-if>
+<div class="stack" style="gap: 10px; margin-top: 16px"><button class="btn" onClick="{{play}}" disabled="{{playing}}">{{playLabel}}</button></div>
+<p class="sample" style="margin-top: 10px">A preview of the day of. Live location would come from the artist's phone, shared only while she's on her way.</p>
+</sc-if>
+
+<sc-if value="{{isWait}}">
+<section class="rise"><h1 class="h" style="font-size: 44px">Full? Get in line.</h1><p style="color: var(--muted); margin-top: 8px">When someone cancels, the people waiting hear first. First to tap gets it.</p></section>
+<div class="stack rise d1" style="gap: 10px; margin-top: 16px"><sc-for list="{{fulls}}" as="w" hint-placeholder-count="4"><div class="watch"><span><b>{{w.when}}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{w.zone}} · full right now</span></span><button class="tgl" role="switch" aria-checked="{{w.on}}" aria-label="Notify me for {{w.when}}" onClick="{{w.toggle}}"></button></div></sc-for></div>
+<div class="watch rise d2" style="margin-top: 10px; background: #121212; color: #fff; border-color: #121212"><span><b>Any opening this week</b><span style="display: block; font-size: 13px; opacity: .7">In {{zoneName}}, any time</span></span><button class="tgl" role="switch" aria-checked="{{anyWeek}}" aria-label="Notify me for any opening this week" onClick="{{toggleAny}}"></button></div>
+<p style="margin-top: 14px; font-weight: 600" aria-live="polite">{{waitSummary}}</p>
+<sc-if value="{{watchCount}}"><button class="btn line" onClick="{{simulate}}" style="margin-top: 12px">Preview: a spot opens up</button></sc-if>
+<p class="sample" style="margin-top: 10px">Sample slots. Notifications by text at launch.</p>
+</sc-if>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+<a class="tab" href="#now" aria-current="{{tab.now}}"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Now</a>
+<a class="tab" href="#week" aria-current="{{tab.week}}"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/></svg>Week</a>
+<a class="tab" href="#hold" aria-current="{{tab.hold}}"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2 2M9 3h6"/></svg>Hold</a>
+<a class="tab" href="#track" aria-current="{{tab.track}}"><svg viewBox="0 0 24 24"><path d="M4 18c4-1 4-8 8-8s4 7 8 6"/><circle cx="20" cy="16" r="2"/></svg>Track</a>
+<a class="tab" href="#wait" aria-current="{{tab.wait}}"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>Waitlist</a>
+</nav>
+<sc-if value="{{toast}}"><div class="toast" role="status" data-key="{{toastKey}}">{{toast}}</div></sc-if>
+</div>
+<p class="desk-note">Concept 18 · Glow Now. Open it on your phone and hold a time.</p>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  state = { screen: this.readHash(), zone: MG.load('gn-zone', 0), svc: 'blowout', slot: null, hold: null, expired: null, now: Date.now(), f: { addr: '', name: '', phone: '', email: '' }, err: '', booked: MG.load('gn-booked', null), step: 0, playing: false, stars: 0, watch: MG.load('gn-watch', {}), anyWeek: false, toast: '', toastKey: 0 };
+  readHash() { var h = location.hash.replace('#', ''); return ['now', 'week', 'hold', 'track', 'wait'].indexOf(h) >= 0 ? h : 'now'; }
+  componentDidMount() {
+    this.onHash = () => { this.setState({ screen: this.readHash() }); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', this.onHash);
+    this.reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // One clock for the hold countdown; it expires the hold exactly once.
+    this.tick = setInterval(() => { var st = this.state; if (!st.hold) return; var left = st.hold.until - Date.now(); if (left <= 0) { this.setState({ expired: st.hold, hold: null, now: Date.now() }); this.say('Your hold ran out'); } else this.setState({ now: Date.now() }); }, 1000);
+    this.onKey = (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('zone')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } };
+    document.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); document.removeEventListener('keydown', this.onKey); clearInterval(this.tick); clearTimeout(this.tt); clearTimeout(this.pt); }
+  say(m) { clearTimeout(this.tt); this.setState({ toast: m, toastKey: this.state.toastKey + 1 }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2200); }
+  zones() { return [
+    ['Etobicoke', 'M40 150 L95 120 L120 175 L70 210 L30 200 Z', 76, 168],
+    ['West End', 'M120 175 L95 120 L150 112 L168 160 L140 205 Z', 134, 158],
+    ['Downtown', 'M168 160 L150 112 L205 108 L215 168 L180 205 Z', 186, 150],
+    ['East End', 'M215 168 L205 108 L262 112 L270 175 L232 210 Z', 240, 152],
+    ['Scarborough', 'M262 112 L320 80 L372 120 L350 190 L270 175 Z', 316, 140],
+    ['Midtown', 'M150 112 L150 70 L210 64 L205 108 Z', 179, 90],
+    ['North York', 'M150 70 L140 20 L230 14 L262 60 L262 112 L205 108 L210 64 Z', 200, 42],
+    ['Vaughan', 'M60 30 L140 20 L150 70 L150 112 L95 120 L70 80 Z', 108, 66],
+    ['Markham', 'M230 14 L320 10 L320 80 L262 112 L262 60 Z', 284, 46],
+    ['Mississauga', 'M-14 110 L40 150 L30 205 L-14 235 Z', 26, 222]
+  ]; }
+  // Deterministic sample availability: same zone, day and time always gives the same answer.
+  avail(z, iso, k) {
+    var d = new Date(iso + 'T12:00:00'), wk = d.getDay() === 0 || d.getDay() === 6, seed = (z * 37 + d.getDate() * 11 + d.getMonth() * 7 + k * 13) % 10;
+    var busy = (wk ? 5 : 2) + (k === 2 ? 2 : 0) - (k === 0 && !wk ? 1 : 0);
+    var state = seed < busy ? 'full' : seed < busy + 2 ? 'few' : 'open';
+    var quiet = !wk && k === 0;
+    return { state: state, quiet: quiet };
+  }
+  renderVals() {
+    var st = this.state, scr = st.screen, tabOf = (k) => scr === k ? 'page' : null, Z = this.zones(), zi = st.zone, zn = Z[zi][0];
+    var s = MG.svc(st.svc), TOD = ['Morning', 'Afternoon', 'Evening'], min = MG.minDate(), today = MG.iso(new Date());
+    var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var days = []; for (var i = 0; i < 7; i++) days.push(MG.addDays(min, i));
+    var priceOf = (q) => q ? Math.round(s.price * .9) : s.price;
+    var slotsIn = (z) => { var out = []; days.forEach(iso => TOD.forEach((t, k) => { var a = this.avail(z, iso, k); out.push({ iso: iso, k: k, tod: t, state: a.state, quiet: a.quiet }); })); return out; };
+    var rank = Z.map((z, i) => ({ i: i, n: slotsIn(i).filter(x => x.state === 'open').length })).sort((a, b) => b.n - a.n).map(x => x.i);
+    var mine = slotsIn(zi), opens = mine.filter(x => x.state !== 'full'), next = opens[0] || null;
+    var label = (x) => (x.iso === min ? 'Earliest: ' : '') + MG.nice(x.iso);
+    var holdOn = (x, z) => { if (!x) return; var q = x.quiet ? s.price - priceOf(true) : 0, total = s.price - q; this.setState({ hold: { iso: x.iso, k: x.k, z: z, svc: s.id, what: s.name, when: MG.nice(x.iso) + ', ' + x.tod.toLowerCase(), zone: Z[z][0], base: s.price, quiet: q, total: total, until: Date.now() + 10 * 60 * 1000 }, expired: null, err: '', now: Date.now() }); location.hash = '#hold'; };
+    var hold = st.hold, left = hold ? Math.max(0, hold.until - st.now) : 0, mm = Math.floor(left / 60000), ss = Math.floor(left % 60000 / 1000);
+    var dep = (t) => Math.round(t * .25);
+    var f = st.f, setF = (k) => (e) => this.setState({ f: Object.assign({}, f, { [k]: e.target.value }), err: '' });
+    // Tracker: a scripted day-of, stepped by the demo button.
+    var ST = [['Booked', 'Deposit in, time locked'], ['Reminder', '48 h and 24 h before, by text'], ['Artist assigned', '[Artist name] · photo and bio arrive the day before'], ['On the way', 'Live location while she drives to you'], ['Arrived', 'She texts when she’s at your door'], ['Glowing', 'Rate it, rebook it, or send a friend']];
+    var step = st.step, PTS = [[30, 170], [30, 170], [30, 170], [90, 120], [250, 70], [320, 40]];
+    var p = PTS[Math.min(step, 5)], car = { x: (p[0] / 360 * 100) + '%', y: (p[1] / 220 * 100) + '%' };
+    if (step === 3) car = { x: (170 / 360 * 100) + '%', y: (70 / 220 * 100) + '%' };
+    var heads = ['Your day, step by step', 'Reminder sent', 'Meet your artist', 'She’s on her way', 'She’s here', 'Glowing'], subs = ['Press play to preview how the day of a booking goes.', 'Two nudges, so nothing sneaks up on you.', 'You’ll know who’s coming before she knocks.', 'About 12 minutes away (preview).', 'Kit in, shoes off, let’s go.', 'Thanks for having us in.'];
+    var fulls = []; [0, 1, 2].forEach(zz => { var z = (zi + zz) % Z.length; slotsIn(z).filter(x => x.state === 'full').slice(0, zz === 0 ? 3 : 1).forEach(x => fulls.push({ key: z + '|' + x.iso + '|' + x.k, when: DOW[new Date(x.iso + 'T12:00:00').getDay()] + ' ' + MG.nice(x.iso).replace(/^\w+, /, '') + ', ' + x.tod.toLowerCase(), zone: Z[z][0] })); });
+    var watchCount = Object.keys(st.watch).filter(k => st.watch[k]).length + (st.anyWeek ? 1 : 0);
+    return {
+      screen: scr, isNow: scr === 'now', isWeek: scr === 'week', isHold: scr === 'hold', isTrack: scr === 'track', isWait: scr === 'wait',
+      tab: { now: tabOf('now'), week: tabOf('week'), hold: tabOf('hold'), track: tabOf('track'), wait: tabOf('wait') },
+      zone: zi, zoneName: zn,
+      zones: Z.map((z, i) => { var all = slotsIn(i), o = all.filter(x => x.state === 'open').length, fw = all.filter(x => x.state === 'few').length, r = rank.indexOf(i); var fill = r < 3 ? '#FF5A36' : r < 7 ? '#FFB199' : '#E3D9CF'; return { name: z[0], d: z[1], lx: z[2], ly: z[3], cy: z[3] + 12, count: (o + fw) + ' open', fill: fill, on: i === zi, cls: 'zone' + (i === zi ? ' on' : ''), aria: z[0] + ', ' + (o + fw) + ' open times this week', pick: () => { MG.save('gn-zone', i); this.setState({ zone: i }); } }; }),
+      zoneChips: Z.map((z, i) => ({ name: z[0], on: i === zi, pick: () => { MG.save('gn-zone', i); this.setState({ zone: i }); } })),
+      next: next ? { day: label(next), tod: next.tod } : { day: 'Booked up this week', tod: 'Join the waitlist' },
+      svcName: s.name, svcPrice: next && next.quiet ? MG.money(priceOf(true)) + ' quiet time' : MG.money(s.price), deposit: MG.money(dep(next && next.quiet ? priceOf(true) : s.price)),
+      quick: ['blowout', 'manipedi', 'occasion', 'relax'].map(id => ({ name: MG.svc(id).name, on: st.svc === id, pick: () => this.setState({ svc: id }) })),
+      holdNext: () => next ? holdOn(next, zi) : (location.hash = '#wait'),
+      alts: opens.slice(1, 5).map(x => ({ day: MG.nice(x.iso).replace(/^\w+, /, ''), tod: x.tod + (x.quiet ? ' · −10%' : ''), pick: () => holdOn(x, zi) })),
+      week: days.map(iso => { var d = new Date(iso + 'T12:00:00'); return { dow: DOW[d.getDay()], date: MG.nice(iso).replace(/^\w+, /, ''), cells: TOD.map((t, k) => { var a = this.avail(zi, iso, k), on = hold && hold.iso === iso && hold.k === k && hold.z === zi; return { cls: 'cell ' + a.state + (a.quiet && a.state !== 'full' ? ' quiet' : ''), label: a.state === 'full' ? 'Full' : a.state === 'few' ? 'Few' : 'Open', price: a.state === 'full' ? 'waitlist' : MG.money(priceOf(a.quiet)), on: !!on, aria: DOW[d.getDay()] + ' ' + t + ', ' + a.state + (a.quiet ? ', quiet-time price' : ''), pick: () => { if (a.state === 'full') { var key = zi + '|' + iso + '|' + k, w = Object.assign({}, st.watch, { [key]: true }); MG.save('gn-watch', w); this.setState({ watch: w }); this.say('Full. You’re on the waitlist for it.'); return; } holdOn({ iso: iso, k: k, tod: t, quiet: a.quiet }, zi); } }; }) }; }),
+      held: hold ? { when: hold.when, what: hold.what, zone: hold.zone, base: MG.money(hold.base), quiet: hold.quiet ? MG.money(hold.quiet) : '', deposit: MG.money(dep(hold.total)), total: MG.money(hold.total) } : null,
+      notHeld: !hold, noHold: !hold && !st.expired, clock: mm + ':' + String(ss).padStart(2, '0'), holdOff: (326.7 * (1 - left / 600000)).toFixed(1),
+      expired: st.expired ? { what: st.expired.what, when: st.expired.when } : null,
+      rehold: () => { var x = st.expired; if (!x) return; var a = this.avail(x.z, x.iso, x.k); if (a.state === 'full') { this.say('Someone took it. Here are other times.'); this.setState({ expired: null }); location.hash = '#now'; return; } this.setState({ hold: Object.assign({}, x, { until: Date.now() + 600000 }), expired: null, now: Date.now() }); this.say('Held again for 10 minutes'); },
+      release: () => { this.setState({ hold: null }); this.say('Released'); location.hash = '#now'; },
+      f: f, setAddr: setF('addr'), setName: setF('name'), setPhone: setF('phone'), setEmail: setF('email'), err: st.err,
+      confirm: () => {
+        var digits = f.phone.replace(/\D/g, '');
+        var e = f.addr.trim().length < 4 ? 'Add your street or building.' : !f.name.trim() ? 'Add your name.' : !(digits.length === 10 || (digits.length === 11 && digits[0] === '1')) ? 'Add a 10-digit mobile number.' : !MG.emailOk(f.email) ? 'Add a valid email.' : '';
+        if (e) return this.setState({ err: e });
+        var b = { what: hold.what, when: hold.when, zone: hold.zone, iso: hold.iso, deposit: MG.money(dep(hold.total)), rest: MG.money(hold.total - dep(hold.total)), freeUntil: MG.addDays(hold.iso, -2) > MG.iso(new Date()) ? MG.nice(MG.addDays(hold.iso, -2)) : 'Text us to change it' };
+        MG.save('gn-booked', b); this.setState({ booked: b, hold: null, step: 0, stars: 0 }); window.scrollTo(0, 0);
+      },
+      booked: st.booked, noBooked: !st.booked, addCal: () => MG.ics('Mobile Glow: ' + st.booked.what, st.booked.iso, st.booked.zone),
+      newHold: () => { MG.save('gn-booked', null); this.setState({ booked: null }); location.hash = '#now'; },
+      trackTag: step >= 3 && step < 5 ? 'live' : 'preview', trackHead: heads[step], trackSub: subs[step], car: car,
+      steps: ST.map((x, i) => ({ t: x[0], d: x[1], cls: 's ' + (i < step ? 'done' : i === step ? 'now' : 'todo') })),
+      playing: st.playing, playLabel: st.playing ? 'Playing…' : step >= 5 ? 'Play it again' : step ? 'Keep going' : 'Play the day',
+      play: () => {
+        if (st.playing) return; var start = step >= 5 ? 0 : step; this.setState({ playing: true, step: start, stars: 0 });
+        var go = (k) => { this.setState({ step: k }); if (k >= 5) return this.setState({ playing: false }); this.pt = setTimeout(() => go(k + 1), this.reduce ? 400 : 1600); };
+        this.pt = setTimeout(() => go(start + 1), 600);
+      },
+      rateNow: step >= 5, stars: [1, 2, 3, 4, 5].map(n => ({ n: n, on: st.stars >= n, pick: () => this.setState({ stars: n }) })), rated: st.stars > 0,
+      rateMsg: st.stars >= 4 ? 'Thank you! A quick Google review helps more than you know. [Review link]' : 'Thank you. The owner reads every one of these and will be in touch.',
+      rebook: () => { this.say('Held: same time in 3 weeks'); var b = st.booked; var iso = MG.addDays(b ? b.iso : min, 21); var x = { iso: iso, k: 1, tod: 'Afternoon', quiet: false }; holdOn(x, zi); },
+      fulls: fulls.map(w => ({ when: w.when, zone: w.zone, on: !!st.watch[w.key], toggle: () => { var n = Object.assign({}, st.watch, { [w.key]: !st.watch[w.key] }); MG.save('gn-watch', n); this.setState({ watch: n }); this.say(n[w.key] ? 'We’ll text you if it opens' : 'Removed from waitlist'); } })),
+      anyWeek: st.anyWeek, toggleAny: () => this.setState({ anyWeek: !st.anyWeek }),
+      watchCount: watchCount, waitSummary: watchCount ? 'Watching ' + watchCount + (watchCount === 1 ? ' time' : ' times') + '. We’ll text you the moment one opens.' : 'Not watching anything yet.',
+      simulate: () => { var key = Object.keys(st.watch).filter(k => st.watch[k])[0]; var p2 = key ? key.split('|') : [String(zi), min, '0']; this.say('A spot just opened. Holding it for you.'); setTimeout(() => holdOn({ iso: p2[1], k: +p2[2], tod: TOD[+p2[2]], quiet: false }, +p2[0]), 700); },
+      toast: st.toast, toastKey: 't' + st.toastKey
+    };
+  }
+}
+</script>
+</body>
+</html>

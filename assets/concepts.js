@@ -36,7 +36,18 @@ window.MG_PAGE_TYPES = {
   visits: { label: 'My visits', blurb: 'Requests she has sent and their status.' },
   vanity: { label: 'Vanity', blurb: 'An illustrated vanity where every item opens its services.' },
   kit: { label: 'Kit bag', blurb: 'Everything she packed, per person, with a total.' },
-  timeback: { label: 'Time back', blurb: 'How many hours a year she saves by not going out.' }
+  timeback: { label: 'Time back', blurb: 'How many hours a year she saves by not going out.' },
+  membership: { label: 'Membership', blurb: 'Monthly plans that turn into credit.' },
+  fit: { label: 'Fit finder', blurb: 'An honest check of whether a membership saves her money.' },
+  wallet: { label: 'Member card', blurb: 'Her card, credit balance and activity.' },
+  map: { label: 'Live map', blurb: 'Open times by neighbourhood.' },
+  hold: { label: 'Hold + deposit', blurb: 'A held time with a countdown and a deposit.' },
+  tracker: { label: 'Arrival tracker', blurb: 'The day of, from reminder to rebook.' },
+  waitlist: { label: 'Waitlist', blurb: 'Get told first when a full time opens.' },
+  reels: { label: 'Shoppable reels', blurb: 'Full-screen looks with a Book button on each.' },
+  proposal: { label: 'Proposal', blurb: 'A shareable quote document with terms.' },
+  sign: { label: 'E-sign', blurb: 'Sign on the phone and hold the date.' },
+  dayplan: { label: 'Day-of plan', blurb: 'Minute-by-minute schedule for the party.' }
 };
 
 window.MG_CONCEPTS = [
@@ -406,6 +417,96 @@ window.MG_CONCEPTS = [
       { id: 'va-kit', label: 'Kit bag with per-person counts', page: 'kit' },
       { id: 'va-time', label: 'Time-back calculator', page: 'time' },
       { id: 'va-compare', label: 'Salon vs. at home comparison', page: 'vanity' }
+    ]
+  },
+  {
+    batch: 5, app: true,
+    id: 'club', no: '17', name: 'Glow Club', tagline: 'The glow that pays for itself',
+    pitch: 'A membership that turns a monthly payment into more credit than she paid, a holographic member card that tilts under her finger, and an honest fit finder that says so when pay-as-you-go is cheaper. Credit can be gifted, so members bring friends.',
+    lever: 'Recurring monthly revenue and members who rebook',
+    palette: ['#0E211B', '#F1E3C8', '#2C5A4B', '#5A3B23'], fonts: 'Cormorant Garamond + Albert Sans',
+    ink: '#F1E3C8', bg: '#0E211B',
+    pages: [
+      { file: 'club', label: 'Club', type: 'membership' },
+      { file: 'fit', label: 'Fit finder', type: 'fit' },
+      { file: 'card', label: 'Card', type: 'wallet' },
+      { file: 'book', label: 'Book', type: 'booking' },
+      { file: 'gift', label: 'Gift', type: 'gifts' }
+    ],
+    features: [
+      { id: 'gc-card', label: 'Holographic member card you can tilt', page: 'club' },
+      { id: 'gc-tiers', label: 'Three memberships with bonus credit (suggested)', page: 'club' },
+      { id: 'gc-fit', label: 'Honest fit finder with a yearly saving', page: 'fit' },
+      { id: 'gc-wallet', label: 'Credit ring, activity, pause or cancel', page: 'card' },
+      { id: 'gc-credit', label: 'Credit applied automatically at booking', page: 'book' },
+      { id: 'gc-gift', label: 'Gift credit to a friend', page: 'gift' }
+    ]
+  },
+  {
+    batch: 5, app: true,
+    id: 'now', no: '18', name: 'Glow Now', tagline: 'Open chairs, near you',
+    pitch: 'The city as a live map of open times. Tap a neighbourhood, hold the next opening for 10 minutes, pay a deposit that comes off the bill, then watch the artist on her way. Quiet weekday times cost less, and full times get a waitlist.',
+    lever: 'Fills empty hours, cuts no-shows, recovers cancellations',
+    palette: ['#F4F3EF', '#FF5A36', '#121212', '#FFB199'], fonts: 'Sora',
+    ink: '#FF5A36', bg: '#F4F3EF',
+    pages: [
+      { file: 'now', label: 'Now', type: 'map' },
+      { file: 'week', label: 'Week', type: 'times' },
+      { file: 'hold', label: 'Hold', type: 'hold' },
+      { file: 'track', label: 'Track', type: 'tracker' },
+      { file: 'wait', label: 'Waitlist', type: 'waitlist' }
+    ],
+    features: [
+      { id: 'gn-map', label: 'Neighbourhood map of open times', page: 'now' },
+      { id: 'gn-next', label: 'One-tap “hold the next opening”', page: 'now' },
+      { id: 'gn-quiet', label: 'Quiet-time pricing on weekday mornings (suggested)', page: 'week' },
+      { id: 'gn-hold', label: '10-minute hold with a deposit', page: 'hold' },
+      { id: 'gn-track', label: 'Day-of tracker with rating and rebook', page: 'track' },
+      { id: 'gn-wait', label: 'Waitlist that texts when a time opens', page: 'wait' }
+    ]
+  },
+  {
+    batch: 5, app: true,
+    id: 'reels', no: '19', name: 'Glow Reels', tagline: 'Watch the look. Book the look.',
+    pitch: 'A full-screen, swipe-up feed of real looks with a Book button on every reel. Double-tap to save, tap to pause, and a “complete the look” offer in the bag adds a second service at 10% off.',
+    lever: 'Turns scrolling into bookings and raises the average visit',
+    palette: ['#0A0A0B', '#FF3D8B', '#FFFFFF', '#17171A'], fonts: 'Anton + Rubik',
+    ink: '#FF3D8B', bg: '#0A0A0B',
+    pages: [
+      { file: 'feed', label: 'Reels', type: 'reels' },
+      { file: 'explore', label: 'Explore', type: 'lookbook' },
+      { file: 'saved', label: 'Saved', type: 'wishlist' },
+      { file: 'bag', label: 'Looks', type: 'booking' }
+    ],
+    features: [
+      { id: 'rl-feed', label: 'Swipe-up feed of looks', page: 'feed' },
+      { id: 'rl-book', label: 'Book button on every reel', page: 'feed' },
+      { id: 'rl-like', label: 'Double-tap to save, tap to pause', page: 'feed' },
+      { id: 'rl-explore', label: 'Explore grid by service', page: 'explore' },
+      { id: 'rl-bundle', label: '“Complete the look” 10% bundle (suggested)', page: 'bag' }
+    ]
+  },
+  {
+    batch: 5, app: true,
+    id: 'bridal', no: '20', name: 'Bridal Studio', tagline: 'Your wedding morning, quoted in two minutes',
+    pitch: 'Build the bridal party and watch the price and the schedule update. Get a proposal on paper you can share with your planner, sign on your phone, hold the date with a deposit, and get a minute-by-minute plan for the morning.',
+    lever: 'Big-ticket bookings closed in one sitting',
+    palette: ['#FBF8F2', '#1F2A55', '#B08D57', '#1E1B18'], fonts: 'Gilda Display + Jost',
+    ink: '#1F2A55', bg: '#FBF8F2',
+    pages: [
+      { file: 'start', label: 'Start', type: 'home' },
+      { file: 'build', label: 'Party', type: 'group' },
+      { file: 'proposal', label: 'Proposal', type: 'proposal' },
+      { file: 'sign', label: 'Sign', type: 'sign' },
+      { file: 'day', label: 'Morning', type: 'dayplan' }
+    ],
+    features: [
+      { id: 'bs-count', label: 'Wedding countdown', page: 'start' },
+      { id: 'bs-build', label: 'Party builder with live total and artist count', page: 'build' },
+      { id: 'bs-proposal', label: 'Proposal document with terms', page: 'proposal' },
+      { id: 'bs-share', label: 'Share link that opens the exact proposal', page: 'proposal' },
+      { id: 'bs-sign', label: 'Sign on the phone, hold with a deposit', page: 'sign' },
+      { id: 'bs-day', label: 'Minute-by-minute morning by artist', page: 'day' }
     ]
   }
 ];
