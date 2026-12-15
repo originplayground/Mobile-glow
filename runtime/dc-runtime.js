@@ -177,7 +177,8 @@
     var oa = o.attributes;
     for (var i = oa.length - 1; i >= 0; i--) {
       var nm = oa[i].name;
-      if (!n.hasAttribute(nm)) o.removeAttribute(nm);
+      // data-x-* attributes belong to page scripts (scroll reveals, gestures); a re-render leaves them alone.
+      if (!n.hasAttribute(nm) && nm.indexOf('data-x-') !== 0) o.removeAttribute(nm);
     }
     var na = n.attributes;
     for (var j = 0; j < na.length; j++) {
@@ -238,6 +239,11 @@
       // Checkboxes, radios and selects report through 'change' only (they fire both events).
       if (type === 'checkbox' || type === 'radio' || t.localName === 'select') return;
       if (t.__dch && t.__dch.change) t.__dch.change(e);
+    });
+    // Forms submit through onSubmit (Enter / the keyboard's send key); the page never reloads.
+    document.addEventListener('submit', function (e) {
+      var h = findHandler(e.target, 'submit');
+      if (h) { e.preventDefault(); h.fn(e); }
     });
     document.addEventListener('change', function (e) {
       var t = e.target;

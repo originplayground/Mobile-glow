@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1A1320">
+<title>The Arrival — Mobile Glow</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="../shared/shell.css">
+<style>
+/* The Arrival — the evening she doesn't leave home.
+   Radius scale: pills 999 · cards 22 · photos 18 · inputs 14.
+   One accent: lamp amber #F2B661 (primary action, active tab, progress). Warm greys only. */
+:root { --bg: #1A1320; --card: rgba(255, 244, 232, .06); --card-solid: #241A2B; --ink: #F7EEE4; --muted: #B9A9A6; --line: rgba(247, 238, 228, .14); --accent: #F2B661; --accent-ink: #1A1320; --chip: rgba(247, 238, 228, .08); --display: 'Instrument Serif', Georgia, serif; --sans: 'Geist', system-ui, sans-serif; --radius: 22px; --tab-on: #F2B661; --p: 0; color-scheme: dark; }
+body { background: #120D16; }
+.app { background: transparent; isolation: isolate; }
+/* The sky: dusk at the top of the story, a lamp-lit room by the end. --p is scroll progress (0–1). */
+.sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #120D16; }
+.sky::before, .sky::after { content: ''; position: absolute; inset: 0; transition: opacity .2s linear; }
+.sky::before { background: linear-gradient(180deg, #2B2140 0%, #5A3550 38%, #B86A5C 72%, #E9A46B 100%); opacity: calc(1 - var(--p) * 1.1); }
+.sky::after { background: radial-gradient(120% 70% at 50% 108%, rgba(242, 182, 97, calc(.08 + var(--p) * .34)), transparent 62%), linear-gradient(180deg, #120D16, #1E1522 70%, #2A1C24); opacity: calc(var(--p) * 1.3); }
+.stars { position: fixed; inset: 0 0 50% 0; z-index: -1; pointer-events: none; opacity: calc(var(--p) * .9); background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 34% 8%, #fff, transparent), radial-gradient(1.4px 1.4px at 58% 22%, #fff, transparent), radial-gradient(1px 1px at 76% 12%, #fff, transparent), radial-gradient(1.2px 1.2px at 88% 30%, #fff, transparent), radial-gradient(1px 1px at 22% 36%, #fff, transparent), radial-gradient(1px 1px at 66% 40%, #fff, transparent); }
+.bar.glass { background: rgba(26, 19, 32, .55); border-bottom: 1px solid var(--line); }
+.tabs { background: rgba(26, 19, 32, .86); border-top: 1px solid var(--line); }
+.input { background: rgba(247, 238, 228, .06); color: var(--ink); border-color: var(--line); }
+.input::placeholder { color: #8C7F80; }
+.chip { background: var(--chip); color: var(--ink); border-color: var(--line); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.seg { background: var(--chip); } .seg button { color: var(--ink); } .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.btn.line { color: var(--ink); border-color: var(--line); background: transparent; }
+.sheet { background: #241A2B; color: var(--ink); }
+.toast { background: #F7EEE4; color: #1A1320; }
+.d { font-family: var(--display); font-weight: 400; letter-spacing: -.01em; line-height: .98; }
+.d i { font-style: italic; color: var(--accent); }
+.eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.time { font-variant-numeric: tabular-nums; font-family: var(--sans); font-size: 13px; letter-spacing: .12em; color: var(--accent); font-weight: 600; }
+
+/* Act reveals: page script sets data-x-in when an act scrolls into view. */
+.act { padding: 56px 0 8px; }
+.act .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.23, 1, .32, 1), transform .7s cubic-bezier(.23, 1, .32, 1); }
+.act[data-x-in] .rv { opacity: 1; transform: none; }
+.act[data-x-in] .rv:nth-child(2) { transition-delay: .08s; } .act[data-x-in] .rv:nth-child(3) { transition-delay: .16s; } .act[data-x-in] .rv:nth-child(4) { transition-delay: .24s; } .act[data-x-in] .rv:nth-child(5) { transition-delay: .32s; }
+
+/* Hero route: a dot rides from the studio to her door. */
+.route { position: relative; height: 150px; margin: 22px -6px 0; }
+.route svg { width: 100%; height: 100%; overflow: visible; }
+.route .trail { stroke-dasharray: 4 7; }
+.route .car { offset-path: path('M20 118 C 90 118, 92 40, 170 46 S 270 112, 340 36'); offset-rotate: 0deg; animation: drive 6s cubic-bezier(.45, 0, .2, 1) infinite; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px rgba(242, 182, 97, .22), 0 0 24px rgba(242, 182, 97, .8); position: absolute; left: -7px; top: -7px; }
+@keyframes drive { 0% { offset-distance: 0%; } 70%, 100% { offset-distance: 100%; } }
+.eta { position: absolute; right: 0; top: 0; text-align: right; }
+
+/* The door */
+.doorway { position: relative; aspect-ratio: 3 / 4; border-radius: 18px 18px 6px 6px; overflow: hidden; perspective: 1100px; background: #0E0A11; box-shadow: inset 0 0 0 10px #2E2233, 0 30px 60px rgba(0, 0, 0, .45); }
+.doorway img { position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 10px); object-fit: cover; object-position: 50% 15%; border-radius: 10px 10px 0 0; filter: saturate(1.05); }
+.doorway .warm { position: absolute; inset: 0; background: radial-gradient(80% 60% at 50% 30%, rgba(242, 182, 97, .28), transparent 70%); mix-blend-mode: screen; pointer-events: none; }
+.door { position: absolute; inset: 10px 10px 0; transform-origin: 0 50%; transition: transform 1.3s cubic-bezier(.65, 0, .25, 1); background: linear-gradient(90deg, #4A2E3E, #5B3A4C 60%, #4A2E3E); border-radius: 10px 10px 0 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); transform-style: preserve-3d; }
+.door::before, .door::after { content: ''; position: absolute; left: 14%; right: 14%; border: 1.5px solid rgba(255, 255, 255, .12); border-radius: 8px; }
+.door::before { top: 9%; height: 36%; } .door::after { bottom: 9%; height: 36%; }
+.door .knob { position: absolute; right: 11%; top: 52%; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFE3B0, #C08A3E); box-shadow: 0 0 12px rgba(242, 182, 97, .6); }
+.door .num { position: absolute; left: 0; right: 0; top: 47%; text-align: center; font-family: var(--display); font-size: 22px; color: rgba(255, 232, 200, .7); }
+.doorway[data-open="true"] .door { transform: rotateY(-104deg); }
+.bell { position: relative; }
+.bell::after { content: ''; position: absolute; inset: -6px; border-radius: 999px; border: 2px solid var(--accent); opacity: 0; }
+.bell.ringing::after { animation: ring 1s ease-out 2; }
+@keyframes ring { 0% { opacity: .8; transform: scale(.9); } 100% { opacity: 0; transform: scale(1.25); } }
+.hello { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; background: rgba(26, 19, 32, .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 16px; padding: 12px 14px; font-size: 15px; opacity: 0; transform: translateY(10px); transition: opacity .5s .9s, transform .5s .9s cubic-bezier(.23, 1, .32, 1); }
+.doorway[data-open="true"] .hello { opacity: 1; transform: none; }
+
+/* Kit unpacking */
+.kit { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kit div { padding: 16px 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.kit svg { width: 26px; height: 26px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.kit b { display: block; margin-top: 10px; font-weight: 600; }
+.kit span { font-size: 13px; color: var(--muted); }
+
+/* Reel */
+.reel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -18px; padding: 4px 18px 8px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.reel::-webkit-scrollbar { display: none; }
+.reel figure { flex: none; width: 74%; margin: 0; scroll-snap-align: center; }
+.reel img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; display: block; }
+.reel figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.reel figcaption b { color: var(--ink); font-weight: 500; }
+
+/* Mirror */
+.mirror { position: relative; width: 78%; margin: 0 auto; aspect-ratio: 3 / 4; border-radius: 50% 50% 46% 46% / 40% 40% 34% 34%; overflow: hidden; box-shadow: 0 0 0 10px #3A2A30, 0 0 0 12px #C79A5E, 0 40px 80px rgba(0, 0, 0, .5); }
+.mirror img { width: 100%; height: 100%; object-fit: cover; }
+.mirror::after { content: ''; position: absolute; inset: -40%; background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, .45) 50%, transparent 58%); transform: translateX(-60%); }
+.act[data-x-in] .mirror::after { animation: glint 2.4s 1s cubic-bezier(.23, 1, .32, 1) both; }
+@keyframes glint { to { transform: translateX(60%); } }
+
+.lamp-cta { text-align: center; padding: 40px 0 20px; }
+.lamp-cta .bulb { width: 10px; height: 10px; border-radius: 50%; background: #FFE3B0; margin: 0 auto 18px; box-shadow: 0 0 calc(20px + var(--p) * 60px) calc(6px + var(--p) * 20px) rgba(242, 182, 97, .55); }
+
+/* Menu */
+.svc { width: 100%; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); font: inherit; color: inherit; text-align: left; cursor: pointer; transition: transform .12s ease-out, border-color .2s; }
+.svc:active { transform: scale(.98); }
+.svc[aria-pressed="true"] { border-color: var(--accent); }
+.svc img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; }
+.svc .pr { font-variant-numeric: tabular-nums; font-weight: 600; }
+.added { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--accent); font-weight: 600; }
+.addon { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; gap: 10px; align-items: center; min-height: 54px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.box { width: 26px; height: 26px; border-radius: 8px; border: 1.5px solid var(--line); display: grid; place-items: center; transition: background .15s, border-color .15s; }
+.box.on { background: var(--accent); border-color: var(--accent); } .box svg { width: 14px; height: 14px; stroke: #1A1320; stroke-width: 3; fill: none; } .box:not(.on) svg { opacity: 0; }
+.sheet .hero { margin: -10px -18px 0; height: 220px; position: relative; overflow: hidden; border-radius: 28px 28px 0 0; }
+.sheet .hero img { width: 100%; height: 100%; object-fit: cover; }
+.sheet .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, #241A2B); }
+.sheet .grabber { position: absolute; left: 0; right: 0; top: 0; z-index: 2; margin: 0; }
+.sheet-foot { position: sticky; bottom: calc(-24px - var(--safe-b)); margin: 18px -18px calc(-24px - var(--safe-b)); padding: 12px 18px calc(14px + var(--safe-b)); background: #241A2B; border-top: 1px solid var(--line); }
+
+/* Prep ring */
+.ring { position: relative; width: 132px; height: 132px; margin: 0 auto; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 10; }
+.ring .val { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .6s cubic-bezier(.23, 1, .32, 1); }
+.ring .c { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.chk { width: 100%; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: flex-start; padding: 14px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.chk .box { margin-top: 1px; }
+.chk[aria-checked="true"] b { text-decoration: line-through; text-decoration-color: rgba(247, 238, 228, .4); color: var(--muted); }
+.glowup { animation: glowup 1.2s ease-out; }
+@keyframes glowup { 0% { box-shadow: 0 0 0 0 rgba(242, 182, 97, .6); } 100% { box-shadow: 0 0 0 30px rgba(242, 182, 97, 0); } }
+
+/* Gift envelope: the letter slides out once she seals it. */
+.env { position: relative; width: 100%; aspect-ratio: 1.6; margin-top: 26px; perspective: 900px; transition: margin-top .6s cubic-bezier(.23, 1, .32, 1); }
+.env[data-open="true"] { margin-top: 150px; }
+.env .back { position: absolute; inset: 0; background: #CDB394; border-radius: 14px; }
+.env .letter { position: absolute; left: 6%; right: 6%; top: 6%; height: 88%; background: #FFF8EE; color: #2A1E24; border-radius: 10px; padding: 16px 18px; z-index: 1; transition: transform .9s .35s cubic-bezier(.23, 1, .32, 1); box-shadow: 0 6px 20px rgba(0, 0, 0, .18); display: flex; flex-direction: column; gap: 8px; }
+.env .front { position: absolute; inset: 0; z-index: 2; border-radius: 14px; background: #E6D3BA; clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); box-shadow: inset 0 -30px 40px rgba(0, 0, 0, .05); pointer-events: none; }
+.env .flap { position: absolute; left: 0; right: 0; top: 0; height: 56%; z-index: 3; background: #D9C1A2; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; transition: transform .6s cubic-bezier(.65, 0, .35, 1), z-index 0s .3s; border-radius: 14px 14px 0 0; }
+.env .seal { position: absolute; left: 50%; top: 56%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #E5815F, #A9402A); color: #FFE7D6; display: grid; place-items: center; font-family: var(--display); font-size: 22px; z-index: 4; transition: opacity .25s, transform .25s; box-shadow: 0 4px 10px rgba(0, 0, 0, .3); }
+.env[data-open="true"] .flap { transform: rotateX(180deg); z-index: 0; }
+.env[data-open="true"] .seal { opacity: 0; transform: scale(.6); }
+.env[data-open="true"] .letter { transform: translateY(-70%); }
+.env .letter .msg { font-size: 14px; line-height: 1.4; flex: 1; overflow: hidden; }
+/* Door hanger confirmation */
+.hanger { position: relative; width: 230px; margin: 10px auto 0; background: #F7EEE4; color: #1A1320; border-radius: 22px 22px 18px 18px; padding: 70px 20px 24px; text-align: center; transform-origin: 50% 0; animation: swing 2.4s cubic-bezier(.3, 1.6, .5, 1) both; box-shadow: 0 30px 60px rgba(0, 0, 0, .45); }
+.hanger::before { content: ''; position: absolute; left: 50%; top: 18px; width: 54px; height: 54px; margin-left: -27px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .4); }
+.hanger::after { content: ''; position: absolute; left: 50%; top: 0; width: 18px; height: 40px; margin-left: -9px; background: var(--bg); }
+@keyframes swing { 0% { transform: rotate(9deg); } 100% { transform: rotate(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .route .car { animation: none; offset-distance: 100%; }
+  .door { transition: none; } .act .rv { transition: none; opacity: 1; transform: none; }
+  .hanger { animation: none; } .act[data-x-in] .mirror::after { animation: none; }
+}
+</style>
+<script src="../shared/menu.js"></script>
+<script src="../../runtime/dc-runtime.js" defer></script>
+<style>x-dc:not([data-ready]){visibility:hidden}</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div><div class="stars" aria-hidden="true"></div>
+<x-dc><template>
+<div class="app">
+<header class="bar glass">
+<a href="#story" style="text-decoration: none; color: inherit; display: flex; align-items: baseline; gap: 8px"><b class="d" style="font-size: 24px">the arrival</b><span class="eyebrow" style="font-size: 10px">mobile glow</span></a>
+<a href="#book" class="icon" aria-label="Your evening, {{count}} services" style="background: var(--chip); color: var(--ink)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V10a6 6 0 0 1 12 0v10M12 4V2"/></svg><sc-if value="{{count}}"><span class="{{countCls}}" style="background: var(--accent); color: var(--accent-ink)">{{count}}</span></sc-if></a>
+</header>
+
+<main class="screen" data-key="{{screen}}">
+
+<sc-if value="{{isStory}}">
+<section class="rise" style="padding-top: 14px">
+<span class="eyebrow">Toronto + GTA · tonight, at yours</span>
+<h1 class="d" style="font-size: clamp(56px, 17vw, 76px); margin-top: 14px">Stay in.<br><i>We're on<br>our way.</i></h1>
+<p style="margin-top: 18px; font-size: 17px; color: var(--muted); max-width: 34ch">Hair, makeup, nails, massage, brows and skin, done in your own living room. Scroll through the evening.</p>
+</section>
+<div class="route rise d1" aria-hidden="true">
+<svg viewBox="0 0 360 150" preserveAspectRatio="none"><path class="trail" d="M20 118 C 90 118, 92 40, 170 46 S 270 112, 340 36" fill="none" stroke="rgba(247,238,228,.35)" stroke-width="2"/><circle cx="20" cy="118" r="5" fill="#B9A9A6"/><circle cx="340" cy="36" r="9" fill="none" stroke="#F2B661" stroke-width="2"/><circle cx="340" cy="36" r="3.5" fill="#F2B661"/></svg>
+<div class="car"></div>
+<div class="eta"><span class="time">YOUR DOOR</span></div>
+<span class="time" style="position: absolute; left: 6px; bottom: -4px; color: var(--muted)">THE STUDIO</span>
+</div>
+
+<section class="act" data-act="1">
+<span class="time rv">6:40 PM</span>
+<h2 class="d rv" style="font-size: 44px; margin-top: 8px">The knock.</h2>
+<p class="rv" style="color: var(--muted); margin-top: 10px">No parking, no traffic, no salon chair. Just your door, and someone good on the other side of it.</p>
+<div class="doorway rv" data-open="{{doorState}}" style="margin-top: 22px">
+<img src="../../assets/photos/artist-in-uniform.jpg" alt="A Mobile Glow artist at the door, in uniform">
+<div class="warm"></div>
+<div class="door" aria-hidden="true"><span class="num">12</span><span class="knob"></span></div>
+<div class="hello"><b>[Artist name]</b>, your artist tonight.<br><span style="color: var(--muted)">“Hi! Where's the best light?”</span></div>
+</div>
+<button class="{{bellCls}}" onClick="{{ring}}" style="margin-top: 16px" aria-pressed="{{doorOpen}}">{{bellLabel}}</button>
+</section>
+
+<section class="act" data-act="2">
+<span class="time rv">6:45 PM</span>
+<h2 class="d rv" style="font-size: 44px; margin-top: 8px">She brings <i>everything.</i></h2>
+<p class="rv" style="color: var(--muted); margin-top: 10px">You bring a clear spot, good light and an outlet. That's the whole list.</p>
+<div class="kit rv" style="margin-top: 20px">
+<div><svg viewBox="0 0 24 24"><path d="M14 3l7 7-9 9H5v-7z M9 8l7 7"/></svg><b>Pro tools</b><span>For your service</span></div>
+<div><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="3"/><path d="M7 9h10"/></svg><b>Products</b><span>Pro-grade, in her kit</span></div>
+<div><svg viewBox="0 0 24 24"><path d="M3 7h18v10H3z M3 11h18"/></svg><b>Linens</b><span>Towels and covers</span></div>
+<div><svg viewBox="0 0 24 24"><path d="M12 3v4M5 12H3M21 12h-2M6 6l1.5 1.5M18 6l-1.5 1.5"/><circle cx="12" cy="13" r="4"/></svg><b>Calm</b><span>No rushing anywhere</span></div>
+</div>
+</section>
+
+<section class="act" data-act="3">
+<span class="time rv">7:00 PM</span>
+<h2 class="d rv" style="font-size: 44px; margin-top: 8px">The good part.</h2>
+<p class="rv" style="color: var(--muted); margin-top: 10px">Your couch, your playlist, your tea going cold because you forgot it. Swipe through real evenings.</p>
+<div class="reel rv" style="margin-top: 18px">
+<sc-for list="{{reel}}" as="r" hint-placeholder-count="5"><figure><img src="{{r.img}}" alt="{{r.alt}}" loading="lazy"><figcaption><b>{{r.t}}</b> · {{r.s}}</figcaption></figure></sc-for>
+</div>
+</section>
+
+<section class="act" data-act="4">
+<span class="time rv">8:30 PM</span>
+<h2 class="d rv" style="font-size: 44px; margin-top: 8px">The mirror.</h2>
+<div class="mirror rv" style="margin-top: 22px"><img src="../../assets/photos/soft-glam-robe.jpg" alt="A client with finished soft glam makeup, at home in a robe" loading="lazy"></div>
+<p class="rv d" style="font-size: 26px; text-align: center; margin-top: 26px; line-height: 1.15">No drive home.<br>No parking ticket.<br><i>Just you, already home.</i></p>
+</section>
+
+<section class="act lamp-cta" data-act="5">
+<div class="bulb rv"></div>
+<span class="time rv">8:31 PM</span>
+<h2 class="d rv" style="font-size: 46px; margin-top: 8px">Plan your arrival.</h2>
+<p class="rv" style="color: var(--muted); margin-top: 10px">Pick your evening. We reply within 24 hours, Monday to Saturday.</p>
+<div class="stack rv" style="gap: 10px; margin-top: 20px"><a href="#menu" class="btn">Choose your evening</a><a href="#gift" class="btn line">Send an arrival to someone</a></div>
+</section>
+</sc-if>
+
+<sc-if value="{{isMenu}}">
+<section class="rise"><span class="eyebrow">The menu</span><h1 class="d" style="font-size: 48px; margin-top: 8px">Choose your <i>evening.</i></h1></section>
+<div class="chips rise d1" style="margin-top: 14px; flex-wrap: nowrap; overflow-x: auto; margin-left: -18px; margin-right: -18px; padding: 0 18px; scrollbar-width: none"><sc-for list="{{catChips}}" as="c" hint-placeholder-count="8"><button class="chip" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="flex: none">{{c.name}}</button></sc-for></div>
+<div class="stack rise d2" style="gap: 10px; margin-top: 14px" data-key="{{cat}}">
+<sc-for list="{{menu}}" as="s" hint-placeholder-count="6"><button class="svc" onClick="{{s.open}}" aria-pressed="{{s.inBag}}"><img src="{{s.img}}" alt="" loading="lazy"><span style="min-width: 0"><b style="display: block">{{s.name}}</b><span style="font-size: 14px; color: var(--muted); display: block">{{s.line}}</span><sc-if value="{{s.inBag}}"><span class="added">In your evening</span></sc-if></span><span class="pr">{{s.price}}</span></button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isPrep}}">
+<section class="rise" style="text-align: center"><span class="eyebrow">Before she arrives</span><h1 class="d" style="font-size: 46px; margin-top: 8px">Set the <i>scene.</i></h1></section>
+<div class="ring rise d1" style="margin-top: 20px"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" stroke="rgba(247,238,228,.1)"/><circle class="val" cx="66" cy="66" r="56" stroke-dasharray="351.86" stroke-dashoffset="{{prepOffset}}"/></svg><div class="c"><span><b class="d" style="font-size: 38px">{{prepDone}}</b><span style="display: block; font-size: 13px; color: var(--muted)">of {{prepTotal}} ready</span></span></div></div>
+<p class="rise d1" role="status" style="text-align: center; margin-top: 12px; font-weight: 500">{{prepMsg}}</p>
+<div class="rise d2" style="margin-top: 14px">
+<sc-for list="{{prep}}" as="p" hint-placeholder-count="5"><button class="chk" role="checkbox" aria-checked="{{p.on}}" onClick="{{p.toggle}}"><span class="{{p.box}}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b style="font-weight: 500">{{p.t}}</b><span style="display: block; font-size: 13px; color: var(--muted)">{{p.why}}</span></span></button></sc-for>
+</div>
+<p style="font-size: 13px; color: var(--muted); margin-top: 12px">Suggested prep for {{prepFor}}. Mobile Glow confirms anything service-specific when they reply.</p>
+<sc-if value="{{emptyBag}}"><a href="#menu" class="btn line" style="margin-top: 14px">Add services for a tailored list</a></sc-if>
+</sc-if>
+
+<sc-if value="{{isGift}}">
+<section class="rise"><span class="eyebrow">Gift an evening</span><h1 class="d" style="font-size: 46px; margin-top: 8px">Send an <i>arrival.</i></h1><p style="color: var(--muted); margin-top: 8px">For the friend who never sits down. She picks the night, we knock.</p></section>
+<div class="env rise d1" data-open="{{envState}}" aria-hidden="true">
+<div class="back"></div>
+<div class="letter"><span class="d" style="font-size: 24px; line-height: 1.05">{{g.toLine}}</span><span class="msg">{{g.msgShown}}</span><span style="display: flex; justify-content: space-between; gap: 8px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase"><b>{{g.what}}</b><span>mobile glow</span></span></div>
+<div class="front"></div><div class="flap"></div><div class="seal">G</div>
+</div>
+<div class="stack rise d2" style="gap: 16px; margin-top: 26px">
+<div class="field"><span>The evening</span><div class="chips"><sc-for list="{{giftOpts}}" as="o" hint-placeholder-count="5"><button class="chip" onClick="{{o.pick}}" aria-pressed="{{o.on}}">{{o.name}}</button></sc-for></div></div>
+<label class="field">For<input class="input" value="{{g.to}}" onChange="{{setTo}}" placeholder="Her name" autocomplete="off"></label>
+<label class="field">Your note<textarea class="input" rows="3" value="{{g.msg}}" onChange="{{setMsg}}" placeholder="Sit down. Someone's coming to take care of you."></textarea></label>
+<div class="chips"><sc-for list="{{notes}}" as="n" hint-placeholder-count="3"><button class="chip" onClick="{{n.pick}}" style="font-size: 13px">{{n.label}}</button></sc-for></div>
+<label class="field">Your email<input class="input" type="email" inputmode="email" value="{{g.email}}" onChange="{{setGEmail}}" autocomplete="email"></label>
+<sc-if value="{{gErr}}"><p class="error" role="alert">{{gErr}}</p></sc-if>
+<sc-if value="{{giftSent}}"><p role="status" style="text-align: center">Sealed. We'll email {{g.email}} within 24 hours, Monday to Saturday, to arrange payment and delivery.</p><button class="btn line" onClick="{{giftAgain}}">Send another</button></sc-if>
+<sc-if value="{{giftOpen}}"><button class="btn split" onClick="{{sendGift}}">Seal and send<span class="pill-in">{{g.price}}</span></button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isBook}}">
+<sc-if value="{{sent}}">
+<section class="rise" style="text-align: center; padding-top: 6px">
+<div class="hanger"><span class="eyebrow" style="color: #7A6A66">Please disturb</span><p class="d" style="font-size: 34px; margin-top: 8px; line-height: 1">Expecting<br>Mobile Glow</p><p style="margin-top: 12px; font-size: 14px">{{sent.when}}</p><p style="font-size: 14px; color: #7A6A66">{{sent.what}}</p></div>
+<h1 class="d" style="font-size: 40px; margin-top: 30px">Your arrival is <i>requested.</i></h1>
+<p style="color: var(--muted); margin-top: 10px">We'll email {{sent.email}} within 24 hours, Monday to Saturday, with your exact time and your artist.</p>
+<div class="stack" style="gap: 10px; margin-top: 20px"><button class="btn" onClick="{{addCal}}">Add to my calendar</button><a href="#prep" class="btn line">Set the scene</a><button class="btn line" onClick="{{newBooking}}" style="border: 0; color: var(--muted)">Plan another evening</button></div>
+</section>
+</sc-if>
+<sc-if value="{{notSent}}">
+<section class="rise"><span class="eyebrow">Plan your arrival</span><h1 class="d" style="font-size: 46px; margin-top: 8px">Your <i>evening.</i></h1></section>
+<sc-if value="{{emptyBag}}"><div class="rise d1" style="text-align: center; padding: 34px 8px; border: 1px dashed var(--line); border-radius: 22px; margin-top: 16px"><p class="d" style="font-size: 26px">Nothing planned yet.</p><p style="color: var(--muted); margin-top: 6px">Pick a service or two and come back.</p><a href="#menu" class="btn" style="margin-top: 16px">Choose your evening</a></div></sc-if>
+<sc-if value="{{count}}">
+<div class="rise d1" style="margin-top: 14px">
+<sc-for list="{{bagRows}}" as="b" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line)"><img src="{{b.img}}" alt="" style="width: 52px; height: 52px; border-radius: 14px; object-fit: cover"><span style="min-width: 0"><b style="font-weight: 500; display: block">{{b.name}}</b><span style="font-size: 13px; color: var(--muted)">{{b.extras}}</span> <button onClick="{{b.remove}}" style="border: 0; background: none; color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; padding: 4px 0; cursor: pointer; min-height: 32px">Remove</button></span><b style="font-variant-numeric: tabular-nums">{{b.price}}</b></div></sc-for>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0"><span style="color: var(--muted)">Estimated</span><b class="d" style="font-size: 34px">{{total}}</b></div>
+</div>
+<div class="stack rise d2" style="gap: 16px">
+<label class="field">Date <span style="font-weight: 400; color: var(--muted); font-size: 13px">48 h+ away</span><input class="input" type="date" min="{{minDate}}" value="{{f.date}}" onChange="{{setDate}}"></label>
+<div class="field"><span>When should we knock?</span><div class="seg"><sc-for list="{{tods}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.name}}</button></sc-for></div></div>
+<div class="field"><span>Where</span><div class="seg"><sc-for list="{{places}}" as="p" hint-placeholder-count="3"><button onClick="{{p.pick}}" aria-pressed="{{p.on}}">{{p.name}}</button></sc-for></div></div>
+<label class="field">Neighbourhood<input class="input" value="{{f.area}}" onChange="{{setArea}}" placeholder="e.g. The Annex" autocomplete="address-level3"></label>
+<label class="field">Name<input class="input" value="{{f.name}}" onChange="{{setName}}" autocomplete="name"></label>
+<label class="field">Email<input class="input" type="email" inputmode="email" value="{{f.email}}" onChange="{{setEmail}}" autocomplete="email"></label>
+<label class="field">Buzzer, parking, anything else<textarea class="input" rows="2" value="{{f.note}}" onChange="{{setNote}}" placeholder="Buzz 1204, visitor parking on the left"></textarea></label>
+<sc-if value="{{err}}"><p class="error" role="alert">{{err}}</p></sc-if>
+<button class="btn split" onClick="{{send}}">Request my arrival<span class="pill-in">{{total}}</span></button>
+<p style="font-size: 13px; color: var(--muted); text-align: center">No payment to request. 48 hours' notice, so your artist is never rushed.</p>
+</div>
+</sc-if>
+</sc-if>
+</sc-if>
+</main>
+
+<sc-if value="{{showDock}}"><div class="dock"><a href="#book" class="btn split" style="box-shadow: 0 14px 34px rgba(242, 182, 97, .28)">Plan this evening · {{count}}<span class="pill-in">{{total}}</span></a></div></sc-if>
+
+<nav class="tabs" aria-label="Sections">
+<a class="tab" href="#story" aria-current="{{tab.story}}"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>Evening</a>
+<a class="tab" href="#menu" aria-current="{{tab.menu}}"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 12h14M5 19h9"/></svg>Menu</a>
+<a class="tab" href="#prep" aria-current="{{tab.prep}}"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10a6 6 0 0 1 12 0v10"/></svg>Prep</a>
+<a class="tab" href="#gift" aria-current="{{tab.gift}}"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Gift</a>
+<a class="tab" href="#book" aria-current="{{tab.book}}"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Book</a>
+</nav>
+
+<sc-if value="{{d}}">
+<button class="scrim" onClick="{{closeSheet}}" aria-label="Close"></button>
+<div class="sheet" role="dialog" aria-modal="true" aria-label="{{d.name}}">
+<div class="hero"><div class="grabber" aria-hidden="true"></div><img src="{{d.img}}" alt=""></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-top: -24px; position: relative"><h2 class="d" style="font-size: 34px">{{d.name}}</h2><b style="font-variant-numeric: tabular-nums; font-size: 20px">{{d.price}}</b></div>
+<p style="color: var(--muted); margin-top: 8px">{{d.line}}</p>
+<sc-if value="{{d.hasAddons}}"><h3 class="eyebrow" style="margin: 18px 0 2px">Make it longer, make it more</h3>
+<sc-for list="{{d.addons}}" as="a" hint-placeholder-count="3"><button class="addon" onClick="{{a.toggle}}" aria-pressed="{{a.on}}"><span>{{a.name}}</span><span style="color: var(--muted); font-variant-numeric: tabular-nums">+{{a.price}}</span><span class="{{a.box}}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></sc-for></sc-if>
+<div class="sheet-foot"><button class="btn split" onClick="{{d.add}}">{{d.cta}}<span class="pill-in">{{d.total}}</span></button><sc-if value="{{d.inBag}}"><button class="btn line" onClick="{{d.remove}}" style="margin-top: 8px; border: 0; color: var(--muted)">Remove from my evening</button></sc-if></div>
+</div>
+</sc-if>
+<sc-if value="{{toast}}"><div class="toast" role="status" data-key="{{toastKey}}">{{toast}}</div></sc-if>
+</div>
+<p class="desk-note" style="color: var(--muted)">Concept 14 · The Arrival. Open it on your phone and scroll the evening.</p>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  state = { screen: this.readHash(), doorOpen: false, ringing: false, cat: 'all', bag: MG.load('ar-bag', []), detail: null, picks: [], prep: MG.load('ar-prep', {}), g: { opt: 1, to: '', msg: '', email: '' }, envOpen: false, gErr: '', giftSent: false, f: { date: '', tod: 'Evening', place: 'Home', area: '', name: '', email: '', note: '' }, err: '', sent: null, toast: '', toastKey: 0, bump: 0 };
+  readHash() { var h = location.hash.replace('#', ''); return ['story', 'menu', 'prep', 'gift', 'book'].indexOf(h) >= 0 ? h : 'story'; }
+  componentDidMount() {
+    this.onHash = () => { this.setState({ screen: this.readHash(), detail: null }); window.scrollTo(0, 0); this.afterScreen(); };
+    window.addEventListener('hashchange', this.onHash);
+    MG.dragToClose(() => this.setState({ detail: null }));
+    this.onKey = (e) => { if (e.key === 'Escape') this.setState({ detail: null }); };
+    document.addEventListener('keydown', this.onKey);
+    // Scroll drives the sky (CSS var on <html>, outside the render tree, so no re-render per frame).
+    var root = document.documentElement, ticking = false;
+    this.onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; var max = Math.max(1, document.documentElement.scrollHeight - innerHeight); var p = this.state.screen === 'story' ? Math.min(1, scrollY / max) : 1; root.style.setProperty('--p', p.toFixed(3)); }); };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.afterScreen();
+  }
+  afterScreen() {
+    // Wait a frame for the render, then watch acts and set the sky.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      this.onScroll();
+      if (this.io) this.io.disconnect();
+      if (!('IntersectionObserver' in window)) { document.querySelectorAll('.act').forEach(a => a.setAttribute('data-x-in', '')); return; }
+      this.io = new IntersectionObserver((es) => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.setAttribute('data-x-in', '');
+        this.io.unobserve(e.target);
+        if (e.target.getAttribute('data-act') === '1' && !this.state.doorOpen && !this.autoTimer) this.autoTimer = setTimeout(() => { if (!this.state.doorOpen) this.setState({ doorOpen: true }); }, 2600);
+      }), { threshold: .25 });
+      document.querySelectorAll('.act').forEach(a => this.io.observe(a));
+    }));
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); window.removeEventListener('scroll', this.onScroll); document.removeEventListener('keydown', this.onKey); if (this.io) this.io.disconnect(); clearTimeout(this.tt); clearTimeout(this.autoTimer); }
+  say(m) { clearTimeout(this.tt); this.setState({ toast: m, toastKey: this.state.toastKey + 1 }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2000); }
+  chime() {
+    try {
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      var ctx = this.ac || (this.ac = new A()); if (ctx.state === 'suspended') ctx.resume();
+      [[659.25, 0], [523.25, .42]].forEach(n => {
+        var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + n[1];
+        o.type = 'sine'; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + 1.4);
+        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 1.5);
+      });
+    } catch (e) { /* sound is a bonus */ }
+  }
+  renderVals() {
+    var st = this.state, scr = st.screen, tabOf = (k) => scr === k ? 'page' : null;
+    var catName = (id) => MG.cats.filter(c => c.id === id)[0].name;
+    var addOf = (s) => MG.addons[s.cat] || [], lineTotal = (b) => { var s = MG.svc(b.id); return s.price + addOf(s).filter(a => b.a.indexOf(a[0]) >= 0).reduce((t, a) => t + a[2], 0); };
+    var bag = st.bag, total = bag.reduce((t, b) => t + lineTotal(b), 0), count = bag.length;
+    var setBag = (b, m) => { MG.save('ar-bag', b); this.setState({ bag: b, bump: st.bump + 1 }); if (m) this.say(m); };
+    var open = (s) => () => { var ib = bag.filter(b => b.id === s.id)[0]; this.setState({ detail: s.id, picks: ib ? ib.a.slice() : [] }); };
+    var ds = st.detail ? MG.svc(st.detail) : null, dIn = ds && bag.some(b => b.id === ds.id);
+    // Prep list adapts to what's in the evening.
+    var cats = {}; bag.forEach(b => { cats[MG.svc(b.id).cat] = 1; });
+    var P = [['space', 'Clear a spot near an outlet', 'Tools and lights need power.'], ['light', 'Find your best light', 'A window by day, a bright lamp by night.'], ['access', 'Add buzzer and parking notes', 'So your artist walks straight in.']];
+    if (cats.makeup || cats.bridal || cats.brows) P.push(['chair', 'A chair with a back, facing the light', 'Easier on your neck, better for the result.'], ['bare', 'Start with a clean, bare face', 'Moisturiser is fine.']);
+    if (cats.hair || cats.bridal) P.push(['hair', 'Note your hair length when you book', 'Long hair takes longer, and has an add-on.']);
+    if (cats.nails) P.push(['gel', 'Wearing gel? Add gel removal', 'So there’s time to take it off properly.']);
+    if (cats.massage) P.push(['table', 'Room for a massage table', 'Living room, bedroom, wherever you can lie flat.'], ['warm', 'A warm, quiet room', 'Turn the heat up a notch beforehand.']);
+    if (cats.facials) P.push(['skin', 'Arrive with bare skin', 'No makeup on the day of your facial.']);
+    var done = P.filter(p => st.prep[p[0]]).length, pct = P.length ? done / P.length : 0;
+    var GO = [['Blowout', 'blowout'], ['Mani + Pedi', 'manipedi'], ['Relaxing massage', 'relax'], ['Classic facial', 'facial'], ['Special occasion makeup', 'occasion']];
+    var g = st.g, go = GO[g.opt], setG = (k) => (e) => this.setState({ g: Object.assign({}, g, { [k]: e.target.value }), gErr: '' });
+    var f = st.f, setF = (k) => (e) => this.setState({ f: Object.assign({}, f, { [k]: e.target.value }), err: '' }), minDate = MG.minDate();
+    return {
+      screen: scr, isStory: scr === 'story', isMenu: scr === 'menu', isPrep: scr === 'prep', isGift: scr === 'gift', isBook: scr === 'book',
+      tab: { story: tabOf('story'), menu: tabOf('menu'), prep: tabOf('prep'), gift: tabOf('gift'), book: tabOf('book') },
+      count: count, countCls: st.bump % 2 ? 'count bump' : 'count', total: MG.money(total),
+      doorOpen: st.doorOpen, doorState: st.doorOpen ? 'true' : 'false', bellCls: st.ringing ? 'btn line bell ringing' : 'btn line bell', bellLabel: st.doorOpen ? 'Close the door' : 'Ring the doorbell',
+      ring: () => { clearTimeout(this.autoTimer); this.autoTimer = 1; if (st.doorOpen) return this.setState({ doorOpen: false }); this.chime(); this.setState({ ringing: true }); setTimeout(() => this.setState({ doorOpen: true }), 650); setTimeout(() => this.setState({ ringing: false }), 2100); },
+      reel: [['blowout-robe', 'Blowout', 'robe on, tea in hand'], ['nails', 'Mani + Pedi', 'feet up, show on'], ['makeup-at-home', 'Makeup', 'by the window'], ['massage', 'Massage', 'no drive after'], ['hair-and-makeup-duo', 'Hair + makeup', 'two artists, one living room']].map(r => ({ img: MG.photo(r[0]), alt: r[1] + ' at a client’s home', t: r[1], s: r[2] })),
+      cat: st.cat, catChips: [{ id: 'all', name: 'All' }].concat(MG.cats).map(c => ({ name: c.name, on: st.cat === c.id, pick: () => this.setState({ cat: c.id }) })),
+      menu: MG.services.filter(s => st.cat === 'all' || s.cat === st.cat).map(s => ({ name: s.name, line: s.line, img: MG.photo(s.photo), price: MG.money(s.price), inBag: bag.some(b => b.id === s.id), open: open(s) })),
+      d: ds ? { name: ds.name, img: MG.photo(ds.photo), price: MG.money(ds.price), line: ds.line, hasAddons: addOf(ds).length > 0, inBag: dIn,
+        addons: addOf(ds).map(a => { var on = st.picks.indexOf(a[0]) >= 0; return { name: a[1], price: MG.money(a[2]), on: on, box: on ? 'box on' : 'box', toggle: () => this.setState({ picks: on ? st.picks.filter(x => x !== a[0]) : st.picks.concat([a[0]]) }) }; }),
+        total: MG.money(lineTotal({ id: ds.id, a: st.picks })), cta: dIn ? 'Update my evening' : 'Add to my evening',
+        add: () => { setBag(bag.filter(b => b.id !== ds.id).concat([{ id: ds.id, a: st.picks.slice() }]), dIn ? 'Updated' : ds.name + ' added to your evening'); this.setState({ detail: null }); },
+        remove: () => { setBag(bag.filter(b => b.id !== ds.id), ds.name + ' removed'); this.setState({ detail: null }); } } : null,
+      closeSheet: () => this.setState({ detail: null }),
+      showDock: count > 0 && (scr === 'menu' || scr === 'story') && !st.detail,
+      prep: P.map(p => { var on = !!st.prep[p[0]]; return { t: p[1], why: p[2], on: on, box: on ? 'box on' : 'box', toggle: () => { var n = Object.assign({}, st.prep, { [p[0]]: !on }); MG.save('ar-prep', n); this.setState({ prep: n }); if (!on && P.filter(q => n[q[0]]).length === P.length) this.say('Your space is ready'); } }; }),
+      prepDone: done, prepTotal: P.length, prepOffset: (351.86 * (1 - pct)).toFixed(1),
+      prepMsg: done === P.length ? 'All set. Light a candle, she’s on her way.' : done === 0 ? 'A few small things make the evening easy.' : (P.length - done) + ' to go.',
+      prepFor: count ? bag.map(b => MG.svc(b.id).name.toLowerCase()).join(', ') : 'any visit', emptyBag: !count,
+      giftOpts: GO.map((o, i) => ({ name: o[0], on: g.opt === i, pick: () => this.setState({ g: Object.assign({}, g, { opt: i }), envOpen: false }) })),
+      notes: [['Sit down', 'Sit down. Someone’s coming to take care of you.'], ['New mom', 'For the hours you never get to yourself. Take this one.'], ['Birthday', 'Happy birthday. Tonight the glow comes to you.']].map(n => ({ label: n[0], pick: () => this.setState({ g: Object.assign({}, g, { msg: n[1] }) }) })),
+      g: { to: g.to, msg: g.msg, email: g.email, toLine: g.to.trim() ? 'For ' + g.to.trim() + ',' : 'For you,', msgShown: g.msg.trim() || 'Sit down. Someone’s coming to take care of you.', what: go[0], price: MG.money(MG.svc(go[1]).price) },
+      envState: st.envOpen ? 'true' : 'false', setTo: setG('to'), setMsg: setG('msg'), setGEmail: setG('email'), gErr: st.gErr, giftSent: st.giftSent, giftOpen: !st.giftSent,
+      sendGift: () => { var e = !g.to.trim() ? 'Who is it for?' : !MG.emailOk(g.email) ? 'Add your email so we can arrange payment.' : ''; if (e) return this.setState({ gErr: e }); this.setState({ envOpen: true }); setTimeout(() => this.setState({ giftSent: true }), 900); },
+      giftAgain: () => this.setState({ giftSent: false, envOpen: false, g: { opt: g.opt, to: '', msg: '', email: g.email } }),
+      bagRows: bag.map(b => { var s = MG.svc(b.id); return { name: s.name, img: MG.photo(s.photo), price: MG.money(lineTotal(b)), extras: addOf(s).filter(a => b.a.indexOf(a[0]) >= 0).map(a => a[1]).join(', ') || 'No add-ons', remove: () => setBag(bag.filter(x => x.id !== b.id), s.name + ' removed') }; }),
+      f: f, minDate: minDate, setDate: setF('date'), setArea: setF('area'), setName: setF('name'), setEmail: setF('email'), setNote: setF('note'),
+      tods: ['Morning', 'Afternoon', 'Evening'].map(t => ({ name: t, on: f.tod === t, pick: () => this.setState({ f: Object.assign({}, f, { tod: t }), err: '' }) })),
+      places: ['Home', 'Hotel', 'Office'].map(p => ({ name: p, on: f.place === p, pick: () => this.setState({ f: Object.assign({}, f, { place: p }) }) })),
+      err: st.err, sent: st.sent || null, notSent: !st.sent,
+      send: () => { var e = !count ? 'Add at least one service.' : !f.date ? 'Pick a date.' : f.date < minDate ? 'Pick a date at least 48 hours away.' : !f.area.trim() ? 'Which neighbourhood?' : !f.name.trim() ? 'Add your name.' : !MG.emailOk(f.email) ? 'Add a valid email.' : ''; if (e) return this.setState({ err: e }); this.setState({ sent: { what: bag.map(b => MG.svc(b.id).name).join(' + '), when: MG.nice(f.date) + ' · ' + f.tod.toLowerCase(), email: f.email.trim(), date: f.date } }); MG.save('ar-bag', []); this.setState({ bag: [] }); window.scrollTo(0, 0); },
+      addCal: () => MG.ics('Mobile Glow arrives (requested)', st.sent.date, st.sent.what),
+      newBooking: () => { this.setState({ sent: null }); location.hash = '#menu'; },
+      toast: st.toast, toastKey: 't' + st.toastKey
+    };
+  }
+}
+</script>
+</body>
+</html>

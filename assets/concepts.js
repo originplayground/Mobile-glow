@@ -28,7 +28,15 @@ window.MG_PAGE_TYPES = {
   calendar: { label: 'Self-care calendar', blurb: 'Her events and when each service is due.' },
   rhythms: { label: 'Rhythms', blurb: 'How often she keeps up with each service.' },
   loyalty: { label: 'Stamp card', blurb: 'Visits that unlock perks row by row.' },
-  ugc: { label: 'Share your look', blurb: 'A polaroid she makes after her visit and posts.' }
+  ugc: { label: 'Share your look', blurb: 'A polaroid she makes after her visit and posts.' },
+  story: { label: 'Story', blurb: 'The visit told as an evening, from the knock to the mirror.' },
+  prep: { label: 'Prep checklist', blurb: 'What to have ready, tailored to what she booked.' },
+  chat: { label: 'Chat booking', blurb: 'Booking as a conversation, one question at a time.' },
+  faq: { label: 'FAQ', blurb: 'Straight answers to what people worry about first.' },
+  visits: { label: 'My visits', blurb: 'Requests she has sent and their status.' },
+  vanity: { label: 'Vanity', blurb: 'An illustrated vanity where every item opens its services.' },
+  kit: { label: 'Kit bag', blurb: 'Everything she packed, per person, with a total.' },
+  timeback: { label: 'Time back', blurb: 'How many hours a year she saves by not going out.' }
 };
 
 window.MG_CONCEPTS = [
@@ -329,6 +337,75 @@ window.MG_CONCEPTS = [
       { id: 'gw-map', label: 'Neighbourhood map of recent sessions', page: 'around' },
       { id: 'gw-saved', label: 'Saved looks shared with the artist', page: 'saved' },
       { id: 'gw-make', label: 'Make-your-own polaroid to post and tag', page: 'make' }
+    ]
+  },
+  {
+    batch: 4, app: true,
+    id: 'arrival', no: '14', name: 'The Arrival', tagline: 'Stay in. We\u2019re on our way.',
+    pitch: 'The visit told as one evening you scroll through: the sky darkens, a lamp warms the room, the doorbell rings, the door swings open, and you end at the mirror. Then a prep list that fits what she booked, and a gift that arrives in a sealed envelope.',
+    lever: 'Sells the feeling of the visit before the price',
+    palette: ['#1A1320', '#F2B661', '#5A3550', '#F7EEE4'], fonts: 'Instrument Serif + Geist',
+    ink: '#F2B661', bg: '#1A1320',
+    pages: [
+      { file: 'story', label: 'The evening', type: 'story' },
+      { file: 'menu', label: 'Menu', type: 'services' },
+      { file: 'prep', label: 'Prep', type: 'prep' },
+      { file: 'gift', label: 'Gift', type: 'gifts' },
+      { file: 'book', label: 'Book', type: 'booking' }
+    ],
+    features: [
+      { id: 'ar-sky', label: 'Sky that turns to lamplight as she scrolls', page: 'story' },
+      { id: 'ar-door', label: 'Ring the doorbell, the door swings open', page: 'story' },
+      { id: 'ar-mirror', label: 'Mirror moment with a light sweep', page: 'story' },
+      { id: 'ar-prep', label: 'Prep checklist tailored to her services', page: 'prep' },
+      { id: 'ar-gift', label: 'Gift that seals into an envelope', page: 'gift' },
+      { id: 'ar-hanger', label: '“Please disturb” door-hanger confirmation', page: 'book' }
+    ]
+  },
+  {
+    batch: 4, app: true,
+    id: 'concierge', no: '15', name: 'Concierge', tagline: 'Book it like you\u2019d text a friend',
+    pitch: 'Booking as a conversation. One question at a time, with photos, typing dots and a receipt at the end. Tap any answer to change it and the rest is kept. Leave halfway and it picks up where she left off.',
+    lever: 'Fewer half-finished bookings',
+    palette: ['#F6F1EC', '#9E2F4F', '#221A1C', '#FFFFFF'], fonts: 'Young Serif + Onest',
+    ink: '#9E2F4F', bg: '#F6F1EC',
+    pages: [
+      { file: 'chat', label: 'Chat', type: 'chat' },
+      { file: 'menu', label: 'Menu', type: 'services' },
+      { file: 'looks', label: 'Looks', type: 'lookbook' },
+      { file: 'faq', label: 'FAQ', type: 'faq' },
+      { file: 'visits', label: 'Visits', type: 'visits' }
+    ],
+    features: [
+      { id: 'cc-chat', label: 'Guided chat booking with quick replies', page: 'chat' },
+      { id: 'cc-edit', label: 'Tap an answer to change it, the rest is kept', page: 'chat' },
+      { id: 'cc-resume', label: '“Welcome back” resume after leaving', page: 'chat' },
+      { id: 'cc-receipt', label: 'Receipt card before sending', page: 'chat' },
+      { id: 'cc-ask', label: '“Ask” from the menu or a look drops it into the chat', page: 'menu' },
+      { id: 'cc-faq', label: 'Straight-answer FAQ', page: 'faq' }
+    ]
+  },
+  {
+    batch: 4, app: true,
+    id: 'vanity', no: '16', name: 'Glow Vanity', tagline: 'Everything on this table comes to you',
+    pitch: 'A lit vanity where every item is a button: the hairdryer opens hair, the polish opens nails. Tap + and it flies into her kit bag. A time-back calculator shows the hours she gets back by not going out.',
+    lever: 'Makes the menu fun to explore, and puts a number on the convenience',
+    palette: ['#FFF1EA', '#E0405F', '#2A1B1F', '#FFD3BF'], fonts: 'Caprasimo + Gabarito',
+    ink: '#E0405F', bg: '#FFF1EA',
+    pages: [
+      { file: 'vanity', label: 'Vanity', type: 'vanity' },
+      { file: 'menu', label: 'Menu', type: 'services' },
+      { file: 'kit', label: 'Kit', type: 'kit' },
+      { file: 'time', label: 'Time back', type: 'timeback' },
+      { file: 'book', label: 'Book', type: 'booking' }
+    ],
+    features: [
+      { id: 'va-scene', label: 'Illustrated vanity, every item opens its tray', page: 'vanity' },
+      { id: 'va-lights', label: 'Mirror bulbs that light one by one', page: 'vanity' },
+      { id: 'va-fly', label: 'Add flies into the kit bag', page: 'menu' },
+      { id: 'va-kit', label: 'Kit bag with per-person counts', page: 'kit' },
+      { id: 'va-time', label: 'Time-back calculator', page: 'time' },
+      { id: 'va-compare', label: 'Salon vs. at home comparison', page: 'vanity' }
     ]
   }
 ];

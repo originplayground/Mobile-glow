@@ -1,6 +1,6 @@
 # Mobile Glow — website studio
 
-A showcase of thirteen website directions for [mobileglow.ca](https://mobileglow.ca), Toronto's mobile beauty and spa. It lets you click through every concept, react to what you like and build a website brief from your picks.
+A showcase of sixteen website directions for [mobileglow.ca](https://mobileglow.ca), Toronto's mobile beauty and spa. It lets you click through every concept, react to what you like and build a website brief from your picks.
 
 ## What's inside
 
@@ -23,6 +23,14 @@ A showcase of thirteen website directions for [mobileglow.ca](https://mobileglow
 | 08 Main Character | Her big moments: stories, a countdown plan that works backwards from the date, a lookbook | Stories, Moments, Countdown, Lookbook, Book |
 | 09 At Ease | Comfort and trust: a visit walkthrough, a comfort card (quiet or chatty, scent-free, hair texture, access) attached to bookings | Home, Your visit, Comfort, Services, Book |
 | 10 Glow Circle | Her people: everyone picks their own services, choose who pays, chip in for a gift, circle perks | Home, Circle, Chip in, Perks, Book |
+
+### Batch 4 — feel the visit before you book it
+
+| Concept | What it does for the business | Screens |
+|---|---|---|
+| 14 The Arrival | The visit as one evening you scroll through: the sky turns to lamplight, ring the doorbell and the door opens, the mirror moment. Prep checklist that fits what she booked, a gift that seals into an envelope, a “please disturb” door-hanger confirmation | The evening, Menu, Prep, Gift, Book |
+| 15 Concierge | Booking as a text conversation: quick replies, photos, typing dots, a receipt. Tap any answer to change it and later answers are kept. Leave halfway and it says “welcome back” | Chat, Menu, Looks, FAQ, Visits |
+| 16 Glow Vanity | An illustrated vanity: every item opens its services, + flies into her kit bag, mirror bulbs light up, and a time-back calculator puts a number on the convenience | Vanity, Menu, Kit, Time back, Book |
 
 ### Batch 3 — get found, get booked, get shared
 

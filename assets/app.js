@@ -220,8 +220,8 @@
   function home() {
     setNav('home');
     var n = C.filter(function (c) { return reviewed(c.id); }).length;
-    var B3 = C.filter(function (c) { return c.batch === 3; }), RB = C.filter(function (c) { return c.rebuilt; }), B2 = C.filter(function (c) { return c.batch === 2; }), B1 = C.filter(function (c) { return c.batch === 1 && !c.rebuilt; });
-    var ORDER = B3.concat(RB, B2, B1);
+    var B4 = C.filter(function (c) { return c.batch === 4; }), B3 = C.filter(function (c) { return c.batch === 3; }), RB = C.filter(function (c) { return c.rebuilt; }), B2 = C.filter(function (c) { return c.batch === 2; }), B1 = C.filter(function (c) { return c.batch === 1 && !c.rebuilt; });
+    var ORDER = B4.concat(B3, RB, B2, B1);
     var firstUnreviewed = ORDER.filter(function (c) { return !reviewed(c.id); })[0] || ORDER[0];
     var cta = n === 0
       ? '<a class="btn" href="#/c/' + ORDER[0].id + '">Start with ' + esc(ORDER[0].name) + ' →</a>'
@@ -247,7 +247,9 @@
       '<div class="step"><i>2</i><div><b>React</b><span>Rate it, mark what you love, and tick the features you want.</span></div></div>' +
       '<div class="step"><i>3</i><div><b>Build</b><span>Mix your favourite style with features from any concept, then send the brief.</span></div></div>' +
       '</section>' +
-      '<section class="batch-head"><div><span class="pill">New · Batch 3</span><h2>Get found. Get booked. Get shared.</h2><p>Three app-style concepts built from the patterns that winning beauty apps use to bring clients in and back: swipe-to-match with referrals, a self-care calendar with a stamp card, and a polaroid wall clients add to. <a href="#/playbook">See the growth playbook →</a></p></div></section>' +
+      '<section class="batch-head"><div><span class="pill">New · Batch 4</span><h2>Feel the visit before you book it.</h2><p>Three concepts that sell how the evening feels: a scroll-through story from the knock to the mirror, a booking you do like texting a friend, and a vanity where everything on the table comes to you.</p></div></section>' +
+      '<section class="grid" aria-label="Batch 4 concepts">' + B4.map(card).join('') + '</section>' +
+      '<section class="batch-head"><div><span class="pill soft">Batch 3</span><h2>Get found. Get booked. Get shared.</h2><p>Three app-style concepts built from the patterns that winning beauty apps use to bring clients in and back: swipe-to-match with referrals, a self-care calendar with a stamp card, and a polaroid wall clients add to. <a href="#/playbook">See the growth playbook →</a></p></div></section>' +
       '<section class="grid" aria-label="Batch 3 concepts">' + B3.map(card).join('') + '</section>' +
       '<section class="batch-head"><div><span class="pill">Rebuilt phone-first</span><h2>Your three favourites, made for her phone.</h2><p>Glow Lines, Glow Squad and Glow Shop, rebuilt as phone apps with tab bars, sheets you can swipe away, and booking in a few taps.</p></div></section>' +
       '<section class="grid" aria-label="Rebuilt concepts">' + RB.map(card).join('') + '</section>' +
@@ -296,6 +298,9 @@
       ['Gift cards and gift bookings', 'Glamsquad lets you book for someone else at their address or send a gift card; Zeel and Soothe sell gift cards in-app.', 'Glow Shop has a live gift-card builder; Her Hour has ready-made notes for moms and new moms.', ['shop', 'hour']],
       ['Bring her back on a rhythm', 'LeSalon reviews praise “keeps track of my bookings” and a favourite therapist. Soothe and Zeel sell memberships for regular visits.', 'Glow Rhythm knows when nails or lashes are due, offers standing visits, and has a stamp card that unlocks row by row.', ['rhythm']],
       ['Prep her for the first visit', 'Glamsquad publishes what to expect and how to prepare (light, space, a clean face). First-timers are nervous; prep cuts no-shows and surprises.', 'At Ease walks through a visit step by step; every confirmation says what to have ready.', ['ease']],
+      ['Book the way she texts', 'Texting is how she already plans everything else. A short back-and-forth feels like talking to someone, not filling in paperwork.', 'Concierge books in a chat: quick replies, photos, a receipt, and any answer can be changed with a tap.', ['concierge']],
+      ['Never lose a half-finished booking', 'Salon software makers track abandoned online bookings as lost revenue. The simplest fix is to remember where she stopped.', 'Concierge saves every answer and says “welcome back” when she returns; Glow Vanity keeps her kit packed.', ['concierge', 'vanity']],
+      ['Sell the feeling, not the menu', 'She is booking a feeling, not a line on a price list. Her real worry is “will this be awkward in my home?”, so show it going well.', 'The Arrival walks through the evening from the knock to the mirror, then a prep list that removes the guesswork.', ['arrival']],
       ['Let clients do the marketing', 'Every app above leans on ratings and reviews. The strongest proof for a mobile service is real photos in real homes.', 'Glow Wall turns client photos into a polaroid wall and lets her make her own polaroid to post and tag @mobileglow.to.', ['wall', 'moment']]
     ];
     var L = [
@@ -305,7 +310,7 @@
     var cname = function (id) { var c = byId(id); return '<a class="pill soft" href="#/c/' + id + '">' + c.no + ' ' + esc(c.name) + '</a>'; };
     show(
       '<div class="wrap view">' +
-      '<section class="batch-head" style="margin-top:8px"><div><span class="eyebrow">Growth playbook</span><h2>What the best at-home beauty apps do to win clients.</h2><p>Eight patterns from Glamsquad, Priv, Soothe, Zeel, Secret Spa, LeSalon and Blys, which competes for Toronto clients, and where each one shows up in these concepts.</p></div></section>' +
+      '<section class="batch-head" style="margin-top:8px"><div><span class="eyebrow">Growth playbook</span><h2>What the best at-home beauty apps do to win clients.</h2><p>Eleven patterns from Glamsquad, Priv, Soothe, Zeel, Secret Spa, LeSalon and Blys, which competes for Toronto clients, and where each one shows up in these concepts.</p></div></section>' +
       '<section class="playbook">' + P.map(function (p, i) {
         return '<article class="play"><span class="play-no">' + (i + 1) + '</span><div><h3>' + esc(p[0]) + '</h3><p><b>What they do.</b> ' + esc(p[1]) + '</p><p><b>For Mobile Glow.</b> ' + esc(p[2]) + '</p><div class="play-links">' + p[3].map(cname).join('') + '</div></div></article>';
       }).join('') + '</section>' +
